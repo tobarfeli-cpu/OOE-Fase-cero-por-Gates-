@@ -15,6 +15,8 @@ Mantener aquí referencias a las autorizaciones que correspondan a cada gate. Co
 
 La existencia de una referencia o un commit no demuestra por sí sola que la autorización sea válida. Conservar la distinción entre referencia pendiente y evidencia revisada.
 
+Usar la [plantilla de referencia](PLANTILLA.md) para documentar cada autorización. La plantilla no es una evidencia real.
+
 No hay autorizaciones registradas ni verificadas todavía.
 
 [Volver al mapa del repositorio](../README.md)

@@ -15,6 +15,8 @@ Documentar las referencias de revisión y la ubicación de los registros de cust
 
 Antes de afirmar que la custodia funciona, comprobar los registros y permisos reales en su ubicación original.
 
+Usar la [plantilla de referencia](PLANTILLA.md) para cada revisión y sus referencias de custodia.
+
 No hay revisiones ni registros de custodia verificados todavía.
 
 [Volver al mapa del repositorio](../README.md)

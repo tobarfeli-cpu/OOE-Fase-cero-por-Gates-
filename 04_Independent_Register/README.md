@@ -15,6 +15,8 @@ Esta carpeta contiene referencias al registro externo. La copia de un registro d
 
 Queda pendiente identificar el registro original y comprobar quién puede modificarlo, cómo se conserva su historial y qué separación existe respecto de la ejecución y la revisión. Una carpeta separada en OneDrive tampoco demuestra esa separación por sí sola.
 
+Usar la [plantilla de referencia](PLANTILLA.md) para relacionar cada entrada externa con su gate.
+
 No hay entradas externas referenciadas ni independencia verificada todavía.
 
 [Volver al mapa del repositorio](../README.md)

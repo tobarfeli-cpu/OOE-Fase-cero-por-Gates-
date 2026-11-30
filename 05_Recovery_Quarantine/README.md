@@ -15,6 +15,8 @@ Documentar procedimientos y referencias de incidencias relacionadas con recupera
 
 Verificar el procedimiento y su resultado antes de declarar un elemento recuperado. No se han movido, borrado ni restaurado archivos durante esta revisión.
 
+Usar la [plantilla de incidencia](PLANTILLA.md) cuando exista una incidencia real.
+
 No hay incidencias registradas todavía.
 
 [Volver al mapa del repositorio](../README.md)

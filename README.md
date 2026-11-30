@@ -9,15 +9,23 @@ OOE-Fase-cero-por-Gates-/
 ├── README.md
 ├── AUDITORIA.md
 ├── 01_Project_Execution/
-│   └── README.md
+│   ├── README.md
+│   ├── PLANTILLA.md
+│   └── GATE-000-auditoria-inicial.md
 ├── 02_Authorization_Evidence/
-│   └── README.md
+│   ├── README.md
+│   └── PLANTILLA.md
 ├── 03_Reviewer_Custody/
-│   └── README.md
+│   ├── README.md
+│   └── PLANTILLA.md
 ├── 04_Independent_Register/
-│   └── README.md
-└── 05_Recovery_Quarantine/
-    └── README.md
+│   ├── README.md
+│   └── PLANTILLA.md
+├── 05_Recovery_Quarantine/
+│   ├── README.md
+│   └── PLANTILLA.md
+└── scripts/
+    └── auditar_documentacion.py
 ```
 
 ## Correspondencia con OneDrive
@@ -47,20 +55,23 @@ Usar referencias con identificador, ubicación y versión o fecha permite relaci
 
 ## Estado actual
 
-Se ha creado la estructura documental inicial. Todavía no se han registrado gates, autorizaciones, revisiones, entradas externas ni incidencias. Los nombres y propósitos se basan en la captura y deben contrastarse con los archivos reales de OneDrive.
+Las cinco carpetas disponen de guías y plantillas. El primer trabajo está registrado en [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md), abierto por las comprobaciones externas pendientes. Todavía no se han registrado autorizaciones, revisiones externas, entradas del registro independiente ni incidencias. Los nombres y propósitos se basan en la captura y deben contrastarse con los archivos reales de OneDrive.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 
 ## Desarrollo y comprobaciones
 
-El repositorio contiene documentación; actualmente no requiere instalación de dependencias ni arranque de servicios y no dispone de pruebas de aplicación.
+El proyecto contiene documentación y un comprobador que usa la biblioteca estándar de Python 3.9 o posterior. No requiere paquetes externos ni arranque de servicios. No hay aplicación que someter a pruebas funcionales.
 
 Desde la raíz del repositorio:
 
 ```sh
+python3 scripts/auditar_documentacion.py
 git status --short
 git diff --check
 git fsck --full
 ```
 
-Revisar también que los enlaces relativos de los documentos apunten a archivos existentes. Estas comprobaciones verifican el repositorio, pero no el contenido ni los permisos de OneDrive.
+El [comprobador documental](scripts/auditar_documentacion.py) comprueba los documentos requeridos, los destinos de enlaces Markdown locales en formato `[texto](ruta)`, los ID de gates, sus estados y las casillas pendientes en gates cerrados. Devuelve un código distinto de cero si detecta errores y puede ejecutarse desde cualquier directorio.
+
+No comprueba anclas, enlaces Markdown por referencia, URLs remotas ni la veracidad de las evidencias. Estas comprobaciones tampoco verifican el contenido ni los permisos de OneDrive.
