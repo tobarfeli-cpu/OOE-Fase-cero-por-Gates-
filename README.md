@@ -24,8 +24,10 @@ OOE-Fase-cero-por-Gates-/
 ├── 05_Recovery_Quarantine/
 │   ├── README.md
 │   └── PLANTILLA.md
-└── scripts/
-    └── auditar_documentacion.py
+├── scripts/
+│   └── auditar_documentacion.py
+└── tests/
+    └── test_auditar_documentacion.py
 ```
 
 ## Correspondencia con OneDrive
@@ -67,6 +69,7 @@ Desde la raíz del repositorio:
 
 ```sh
 python3 scripts/auditar_documentacion.py
+python3 -B -m unittest discover -s tests -v
 git status --short
 git diff --check
 git fsck --full
@@ -75,3 +78,5 @@ git fsck --full
 El [comprobador documental](scripts/auditar_documentacion.py) comprueba los documentos requeridos, los destinos de enlaces Markdown locales en formato `[texto](ruta)`, los ID de gates, sus estados y las casillas pendientes en gates cerrados. Devuelve un código distinto de cero si detecta errores y puede ejecutarse desde cualquier directorio.
 
 No comprueba anclas, enlaces Markdown por referencia, URLs remotas ni la veracidad de las evidencias. Estas comprobaciones tampoco verifican el contenido ni los permisos de OneDrive.
+
+La [suite de pruebas](tests/test_auditar_documentacion.py) comprueba casos válidos y errores de documentos, enlaces, gates y ejecución por consola. Usa directorios temporales y no modifica los documentos reales ni se conecta a OneDrive. `-B` evita generar archivos de caché durante las pruebas.

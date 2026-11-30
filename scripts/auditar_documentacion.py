@@ -8,6 +8,7 @@ Solo necesita la biblioteca estándar de Python 3.9 o posterior.
 import argparse
 from pathlib import Path
 import re
+import string
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -20,6 +21,67 @@ FOLDERS = (
     "05_Recovery_Quarantine",
 )
 STATES = {"pendiente", "en curso", "en revisión", "cerrado"}
+
+
+def without_code(content):
+    """Omite bloques cercados y código en línea, conservando los saltos de línea."""
+    lines = []
+    fence = None
+    for line in content.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line.rstrip("\r\n"))
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            lines.append("\n")
+        elif marker and (marker[1][0] != "`" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            lines.append("\n")
+        else:
+            lines.append(line)
+    return re.sub(
+        r"(?<!`)(`+)(?!`)(.*?)\1(?!`)",
+        lambda match: " " + "\n" * match[0].count("\n"),
+        "".join(lines), flags=re.DOTALL,
+    )
+
+
+def inline_links(prose):
+    """Extrae destinos de enlaces en línea con paréntesis equilibrados y título opcional."""
+    for opening in re.finditer(r"(?<!\\)\[[^\]\n]*\]\(", prose):
+        cursor = opening.end()
+        while cursor < len(prose) and prose[cursor] in " \t":
+            cursor += 1
+        if cursor < len(prose) and prose[cursor] == "<":
+            end = prose.find(">", cursor + 1)
+            if end < 0 or "\n" in prose[cursor:end]:
+                continue
+            target = prose[cursor + 1:end]
+            cursor = end + 1
+        else:
+            parts = []
+            depth = 0
+            while cursor < len(prose):
+                char = prose[cursor]
+                if char.isspace() or (char == ")" and depth == 0):
+                    break
+                if char == "\\" and cursor + 1 < len(prose) and prose[cursor + 1] in string.punctuation:
+                    cursor += 1
+                    parts.append(prose[cursor])
+                else:
+                    if char == "(":
+                        depth += 1
+                    elif char == ")":
+                        depth -= 1
+                    parts.append(char)
+                cursor += 1
+            if depth:
+                continue
+            target = "".join(parts)
+        suffix = prose[cursor:]
+        if re.match(r"[ \t]*\)", suffix) or re.match(
+            r"[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^\)\n]*\))[ \t]*\)", suffix
+        ):
+            yield target
 
 
 def audit(root):
@@ -46,12 +108,13 @@ def audit(root):
             continue
         if not content.strip():
             errors.append(f"Documento vacío: {label}")
-        # Los ejemplos de código no son enlaces ni metadatos de un registro.
-        prose = re.sub(r"(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1\s*$", "", content)
-        prose = re.sub(r"`[^`\n]*`", "", prose)
-        for target in re.findall(r"\[[^\]\n]+\]\(([^)\n]+)\)", prose):
-            target = target.strip().removeprefix("<").removesuffix(">")
-            parsed = urlsplit(target)
+        prose = without_code(content)
+        for target in inline_links(prose):
+            try:
+                parsed = urlsplit(target)
+            except ValueError:
+                errors.append(f"Enlace inválido en {label}: {target}")
+                continue
             if parsed.scheme or parsed.netloc or not parsed.path:
                 continue
             destination = (path.parent / unquote(parsed.path)).resolve()
@@ -59,23 +122,23 @@ def audit(root):
                 errors.append(f"Enlace local inválido en {label}: {target}")
             links += 1
         if path.parent == root / FOLDERS[0] and path.name.startswith("GATE-"):
-            match = re.search(r"^ID: (GATE-\d{3,})$", content, re.MULTILINE)
-            if not match:
-                errors.append(f"Falta ID de gate válido: {label}")
+            ids = re.findall(r"^ID: (.*)$", prose, re.MULTILINE)
+            if len(ids) != 1 or not re.fullmatch(r"GATE-\d{3,}", ids[0]):
+                errors.append(f"Falta ID de gate válido o hay varios campos ID: {label}")
                 continue
-            gate_id = match.group(1)
+            gate_id = ids[0]
             if gate_id in gates:
                 errors.append(f"ID duplicado: {gate_id} en {label} y {gates[gate_id]}")
             gates[gate_id] = label
             if not re.fullmatch(re.escape(gate_id) + r"(?:-[\w-]+)?\.md", path.name):
                 errors.append(f"El nombre no coincide con el ID: {label}")
-            state = re.search(r"^Estado: (.+)$", content, re.MULTILINE)
-            if not state or state.group(1) not in STATES:
+            states = re.findall(r"^Estado: (.*)$", prose, re.MULTILINE)
+            if len(states) != 1 or states[0] not in STATES:
                 errors.append(f"Estado de gate inválido: {label}")
             for section in ("## Criterios de aceptación", "## Evidencias y referencias", "## Cierre"):
-                if section not in content.splitlines():
+                if section not in prose.splitlines():
                     errors.append(f"Falta sección '{section}' en {label}")
-            if state and state.group(1) == "cerrado" and re.search(r"^- \[ \]", content, re.MULTILINE):
+            if states == ["cerrado"] and re.search(r"^- \[ \]", prose, re.MULTILINE):
                 errors.append(f"Gate cerrado con criterios pendientes: {label}")
     return errors, len(docs), links, len(gates)
 

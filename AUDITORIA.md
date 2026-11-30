@@ -35,7 +35,7 @@ git fsck --full
 
 El [comprobador](scripts/auditar_documentacion.py) revisa estructura requerida, documentos no vacíos en UTF-8, destinos de enlaces Markdown locales en formato `[texto](ruta)`, ID y estados de gates y casillas pendientes en gates cerrados. No analiza anclas, enlaces por referencia, URLs remotas ni la autenticidad o completitud de evidencias. Un resultado correcto no demuestra que los gates estén cerrados.
 
-Resultados de la ejecución local con Python 3.12.14:
+Resultados de la primera corrección, guardada en `607caf6`, con Python 3.12.14:
 
 - Estructura y enlaces: 13 documentos Markdown, 29 enlaces locales y un gate; cero errores.
 - `git diff --check` y `git fsck --full`: correctos.
@@ -44,6 +44,25 @@ Resultados de la ejecución local con Python 3.12.14:
 - Ejecución del comprobador desde `/tmp`: correcta; la ubicación de trabajo no altera la raíz por defecto.
 
 Los casos negativos se ejecutaron en directorios temporales eliminados al terminar; no se alteraron los documentos reales. No hay aplicación ni suite de pruebas funcionales de aplicación. El script es una comprobación documental local.
+
+## Pruebas automatizadas del comprobador
+
+Sobre la versión `607caf6` se añadió una [suite de 31 pruebas](tests/test_auditar_documentacion.py) reutilizable. Para ejecutarla desde la raíz:
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+La primera ejecución obtuvo 22 pruebas correctas, ocho fallos de aserción y un error no controlado. Se corrigieron los nueve casos:
+
+- Ejemplos de código tratados como datos reales: metadatos ficticios aceptados y casillas de ejemplo interpretadas como pendientes; además, falsos enlaces en código con dos acentos graves o bloques cercados con sangría y cierre más largo.
+- Enlaces válidos con paréntesis en la ruta o título opcional rechazados por el análisis del destino.
+- Campos `ID` o `Estado` repetidos aceptados sin detectar la ambigüedad.
+- URL mal formada que interrumpía la auditoría con una excepción en lugar de producir un diagnóstico.
+
+El comprobador omite ahora el código cercado y en línea también al leer metadatos de gates, interpreta los destinos de enlaces equilibrados y sus títulos, exige campos únicos y captura los errores de análisis de URL.
+
+Resultado final: 31 pruebas ejecutadas y correctas, sin fallos, errores ni omisiones. La comprobación del repositorio actual revisó 13 documentos, 31 enlaces locales y un gate, con cero errores. Las pruebas usan archivos temporales; no acceden a servicios externos. Los límites de OneDrive y de la sintaxis Markdown no cubierta siguen vigentes.
 
 ## Pendientes externos y criterio de cierre
 

@@ -27,6 +27,7 @@ No se dispone de los archivos ni permisos de OneDrive. No se asigna a esa instru
 | --- | --- | --- |
 | Informe y hallazgos | [AUDITORIA.md](../AUDITORIA.md) | Auditoría local; pendientes externos identificados. |
 | Comprobación reutilizable | [auditar_documentacion.py](../scripts/auditar_documentacion.py) | Ver instrucciones y resultados en el informe. |
+| Pruebas del comprobador | `tests/test_auditar_documentacion.py`; ejecutar desde la raíz con `python3 -B -m unittest discover -s tests -v` | 31 pruebas correctas tras corregir los nueve casos detectados en la primera ejecución. |
 | Versión entregada | Commit que incorpora este gate, consultable con `git log --follow -- 01_Project_Execution/GATE-000-auditoria-inicial.md` | El commit de partida figura arriba; no se presenta como SHA de la entrega. |
 | Archivos y controles externos | Sin referencias aportadas | Pendiente de verificación. |
 
