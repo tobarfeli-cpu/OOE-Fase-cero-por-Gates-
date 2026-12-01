@@ -8,6 +8,8 @@ Trabajo registrado en [GATE-000](01_Project_Execution/GATE-000-auditoria-inicial
 
 La inspección de `OOE_Project_Control/` en solo lectura estableció el inventario, los metadatos, las versiones y los permisos. El usuario aportó después las tres copias Markdown. Se leyeron y se contrastaron sus nombres, tamaños y huellas `quickXorHash` con los metadatos consultados de nuevo en OneDrive. Las menciones a autorizaciones y acciones operativas dentro de los archivos se evaluaron como parte del contenido del ejercicio.
 
+El usuario confirmó que el trabajo está a cargo de una sola persona y acordó el alcance de auditoría interna unipersonal para GATE-000. C-05 se ajustó a los controles que corresponden a ese alcance. Los hallazgos de la simulación y las observaciones históricas de OneDrive se conservan.
+
 ## Hallazgos y acciones
 
 Las prioridades indican el orden de trabajo documental, no una clasificación de vulnerabilidades de software.
@@ -19,7 +21,7 @@ Las prioridades indican el orden de trabajo documental, no una clasificación de
 | A-03 | Media | El README describía trabajo por gates; no había ningún gate que registrara las acciones y sus criterios. | Corregido para esta revisión: creado GATE-000 con alcance, criterios, evidencias y pendientes. Sigue abierto. |
 | A-04 | Media | La validación de enlaces se había ejecutado como comando temporal; no había comprobador reutilizable en Git. | Corregido: añadido un comprobador sin paquetes externos, con salida de error ante problemas detectados. |
 | A-05 | Alta | El repositorio solo disponía de una captura antes de la primera inspección de OneDrive. | C-04 completado. El [inventario observado](ONEDRIVE_INVENTARIO.md) recoge el contraste de las carpetas y de las tres copias revisadas. |
-| A-06 | Alta | Se esperaba encontrar autorizaciones, registros de custodia y evidencia de independencia en las carpetas externas. | C-05 pendiente. 02 y 03 siguen vacías. Los informes `TEST_ONLY` declaran una reserva provisional y dejan pendientes la aceptación del segundo revisor y los permisos. |
+| A-06 | Alta | Se esperaba encontrar autorizaciones, registros de custodia y evidencia de independencia en las carpetas externas. | C-05 sigue pendiente de autorización interna, custodia y permisos efectivos. 02 y 03 estaban vacías. La aceptación pendiente del segundo revisor es un hallazgo de la simulación. |
 | A-07 | Alta | La raíz de OneDrive tiene un enlace de edición anónima sin caducidad, heredado por las cinco carpetas y los tres archivos. | Registrado, no corregido externamente: el control observado no acredita custodia, integridad ni independencia. El enlace no se reproduce en Git. |
 | A-08 | Media | La raíz contiene `06_Recovery_Backup_2026-11-30/`, fuera del mapa de cinco carpetas, y estaba vacía. | Documentado como elemento adicional pendiente de determinar; no se añadió una sexta carpeta normativa al repositorio sin conocer su función. |
 | A-09 | Media | `04_Independent_Register/` contiene un archivo `CUSTODY_RESERVATION`, mientras `03_Reviewer_Custody/` está vacía. | OP-03 explica la relación. 03 es la ubicación reservada y 04 es el registro provisional del operador. |
@@ -80,11 +82,13 @@ En la revisión de las copias se comprobaron las tres coincidencias de tamaño y
 
 ## Pendientes externos y criterio de cierre
 
-C-04 está completado. Para cerrar C-05 se requiere:
+C-04 está completado. C-05 se evalúa con los siguientes controles internos.
 
-1. Aportar la autorización aplicable al gate y el registro de revisión con aceptación del revisor independiente y evidencia de custodia.
-2. Identificar el registro independiente y verificar su control de escritura, historial y separación de funciones. En el registro provisional se volvió a observar el permiso heredado de edición anónima sin caducidad.
-3. Si se invoca la suite de custodia como evidencia del control, aportar un ancla anterior al ensayo bajo control independiente para el identificador aplicable y documentar la resolución de C12 y C13.
+1. Registrar la autorización interna de GATE-000 con responsable, fecha y alcance.
+2. Identificar al responsable de custodia y la ubicación de los originales.
+3. Identificar el registro y comprobar qué identidades pueden editarlo. En la última inspección se observó edición anónima heredada sin caducidad. Para cerrar C-05 se requiere evidencia de escritura restringida a identidades autorizadas.
+
+Si otra etapa o un tercero requiere revisión independiente, esa verificación se tramita con su propio alcance y evidencia. Los fallos C12 y C13 y el ancla independiente pendiente quedan registrados como hallazgos del ejercicio de simulación.
 
 El propósito de `06_Recovery_Backup_2026-11-30/` sigue por determinar. La carpeta volvió a aparecer vacía en el inventario.
 
@@ -94,4 +98,4 @@ Sobre el commit inicial `9978d1d6a97bde6574174d00206d5ea71211e7ff`, la primera r
 
 ## Resultado y límites
 
-La revisión completó el contraste de los tres documentos inventariados y confirmó su alcance de simulación. GATE-000 sigue en curso por los controles externos de C-05. Las consultas a OneDrive se realizaron en solo lectura.
+La revisión completó el contraste de los tres documentos inventariados y confirmó su alcance de simulación. GATE-000 sigue en curso por los controles internos pendientes de C-05. Las consultas a OneDrive se realizaron en solo lectura.

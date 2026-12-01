@@ -60,7 +60,7 @@ Usar referencias con identificador, ubicación y versión o fecha permite relaci
 
 ## Estado actual
 
-Las cinco carpetas de Git disponen de guías y plantillas. El contraste de inventario y contenido (C-04) está completado. La verificación de autorizaciones, custodia e independencia (C-05) mantiene abierto el [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md). Los archivos de 04 y 05 documentan una simulación y las carpetas previstas para autorización y custodia siguen vacías.
+Las cinco carpetas de Git disponen de guías y plantillas. El [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md) tiene alcance de revisión documental interna unipersonal. El contraste de inventario y contenido (C-04) está completado. El gate sigue en curso a la espera de verificar autorización interna, custodia y permisos de escritura (C-05). Los archivos de 04 y 05 documentan una simulación y las carpetas previstas para autorización y custodia estaban vacías en la inspección.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 

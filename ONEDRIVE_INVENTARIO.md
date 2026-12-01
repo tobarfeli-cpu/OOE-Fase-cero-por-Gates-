@@ -53,7 +53,7 @@ Los tres documentos se refieren al ejercicio `OOE-SIM-WP01-001` y a la reserva `
 
 | Documento | Hallazgo | Aplicación a GATE-000 |
 | --- | --- | --- |
-| OP-03 | La reserva provisional señala `03_Reviewer_Custody/` como ubicación reservada y describe `04_Independent_Register/` como registro provisional bajo control del operador. Declara que la reserva no generó un `HEAD` ni una clave. | Explica la ubicación del documento de reserva en el registro provisional. Falta acreditar la custodia operativa y la aceptación independiente. |
+| OP-03 | La reserva provisional señala `03_Reviewer_Custody/` como ubicación reservada y describe `04_Independent_Register/` como registro provisional bajo control del operador. Declara que la reserva no generó un `HEAD` ni una clave. | Explica la ubicación del documento de reserva. La evidencia de custodia de los originales sigue pendiente. |
 | OP-04 | La comparación simulada se hizo retrospectivamente con observaciones de la prueba. El informe registra 13 de 15 comprobaciones correctas en cada ejecución. C12 y C13 fallaron ante la reversión coordinada y la duplicación de custodia, respectivamente. | Identifica dos fallos declarados y deja pendiente un ancla previa bajo control independiente. |
 | OP-05 | El informe describe un ensayo de recuperación con datos sintéticos. Registra 7 de 7 comprobaciones correctas en C05–C11 y 13 de 15 en total. C12 y C13 volvieron a fallar. | Documenta un ensayo de recuperación. La aceptación operativa y la liberación formal quedan pendientes según el informe. |
 
@@ -68,4 +68,4 @@ La verificación de esta auditoría abarcó los Markdown y su concordancia con e
 - Existe una sexta carpeta de respaldo, vacía en la observación, fuera del mapa vigente.
 - El permiso de edición anónima heredado impide acreditar independencia, custodia e integridad con la evidencia disponible.
 
-C-04 se completó con este contraste. C-05 sigue pendiente de una autorización aplicable, la aceptación y custodia documentadas y un registro con controles de escritura e independencia verificables.
+C-04 se completó con este contraste. En el alcance interno unipersonal de GATE-000, C-05 sigue pendiente de autorización interna, custodia documentada y verificación de los controles de escritura del registro.
