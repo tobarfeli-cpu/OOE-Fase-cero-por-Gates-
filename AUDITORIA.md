@@ -4,9 +4,9 @@ Fecha de actualización: 1 de diciembre de 2026.
 
 ## Revisión actual
 
-Trabajo registrado en [GATE-000](01_Project_Execution/GATE-000-auditoria-inicial.md). Esta continuación parte del commit `0bf8e69d8211c42ae03deebff3462eed8e20ce33`, cabecera del PR #1 al iniciar la revisión, con el checkout limpio. La revisión anterior partió de `9795accb711709fde651d671f856568b8784a236`.
+Trabajo registrado en [GATE-000](01_Project_Execution/GATE-000-auditoria-inicial.md). La revisión de las copias parte del commit `9a89f969078570d639797d6ea6dd3aadcd1a5d25`, cabecera del PR #1 tras el inventario inicial. Las etapas anteriores partieron de `9795accb711709fde651d671f856568b8784a236` para la revisión local y de `0bf8e69d8211c42ae03deebff3462eed8e20ce33` para el primer contraste de OneDrive.
 
-Se inspeccionó la carpeta `OOE_Project_Control/` mediante el conector de OneDrive sin modificarla. Se revisaron su inventario, metadatos, huellas informadas por el proveedor, historiales de versiones y permisos. El cuerpo de los tres Markdown externos no fue extraíble: la descarga quedó bloqueada por la política de salida del entorno y el navegador cloud no pudo abrir OneDrive. Esta auditoría no certifica controles de una organización ni el contenido semántico de esos archivos.
+La inspección de `OOE_Project_Control/` en solo lectura estableció el inventario, los metadatos, las versiones y los permisos. El usuario aportó después las tres copias Markdown. Se leyeron y se contrastaron sus nombres, tamaños y huellas `quickXorHash` con los metadatos consultados de nuevo en OneDrive. Las menciones a autorizaciones y acciones operativas dentro de los archivos se evaluaron como parte del contenido del ejercicio.
 
 ## Hallazgos y acciones
 
@@ -18,11 +18,12 @@ Las prioridades indican el orden de trabajo documental, no una clasificación de
 | A-02 | Media | Las cinco guías pedían campos por registro, pero no existían plantillas para completarlos. | Corregido: añadidas cinco plantillas enlazadas desde sus guías, con campos pendientes explícitos. |
 | A-03 | Media | El README describía trabajo por gates; no había ningún gate que registrara las acciones y sus criterios. | Corregido para esta revisión: creado GATE-000 con alcance, criterios, evidencias y pendientes. Sigue abierto. |
 | A-04 | Media | La validación de enlaces se había ejecutado como comando temporal; no había comprobador reutilizable en Git. | Corregido: añadido un comprobador sin paquetes externos, con salida de error ante problemas detectados. |
-| A-05 | Alta | El repositorio afirmaba que solo se conocía una captura y que no había acceso a inventario o permisos de OneDrive. | Corregido parcialmente: el [inventario observado](ONEDRIVE_INVENTARIO.md) registra seis carpetas, tres archivos, versiones y permisos. Falta revisar el cuerpo de los tres archivos. |
-| A-06 | Alta | Se esperaba encontrar autorizaciones, registros de custodia y evidencia de independencia en las carpetas externas. | Comprobado como pendiente: 02 y 03 están vacías. Los tres archivos de 04 y 05 están marcados `TEST_ONLY`; sus contenidos y aplicabilidad no están verificados. |
+| A-05 | Alta | El repositorio solo disponía de una captura antes de la primera inspección de OneDrive. | C-04 completado. El [inventario observado](ONEDRIVE_INVENTARIO.md) recoge el contraste de las carpetas y de las tres copias revisadas. |
+| A-06 | Alta | Se esperaba encontrar autorizaciones, registros de custodia y evidencia de independencia en las carpetas externas. | C-05 pendiente. 02 y 03 siguen vacías. Los informes `TEST_ONLY` declaran una reserva provisional y dejan pendientes la aceptación del segundo revisor y los permisos. |
 | A-07 | Alta | La raíz de OneDrive tiene un enlace de edición anónima sin caducidad, heredado por las cinco carpetas y los tres archivos. | Registrado, no corregido externamente: el control observado no acredita custodia, integridad ni independencia. El enlace no se reproduce en Git. |
 | A-08 | Media | La raíz contiene `06_Recovery_Backup_2026-11-30/`, fuera del mapa de cinco carpetas, y estaba vacía. | Documentado como elemento adicional pendiente de determinar; no se añadió una sexta carpeta normativa al repositorio sin conocer su función. |
-| A-09 | Media | `04_Independent_Register/` contiene un archivo `CUSTODY_RESERVATION`, mientras `03_Reviewer_Custody/` está vacía. | Documentada la desalineación nominal. No se declara error de ubicación sin leer el contenido ni se mueve el original. |
+| A-09 | Media | `04_Independent_Register/` contiene un archivo `CUSTODY_RESERVATION`, mientras `03_Reviewer_Custody/` está vacía. | OP-03 explica la relación. 03 es la ubicación reservada y 04 es el registro provisional del operador. |
+| A-10 | Alta | OP-04 y OP-05 declaran fallos en C12 y C13 de la suite de custodia del ejercicio. | Hallazgo documental. Los informes registran que la suite aceptó una reversión coordinada y una duplicación de custodia. La comparación retrospectiva de OP-04 deja pendiente un ancla bajo control independiente. |
 
 Las plantillas son documentos por completar. No se han fabricado autorizaciones, revisiones, entradas externas ni incidencias. Los originales se trataron como fuente de solo lectura y no se copiaron al repositorio.
 
@@ -67,7 +68,7 @@ El comprobador omite ahora el código cercado y en línea también al leer metad
 
 Resultado de la versión `0bf8e69`: 31 pruebas ejecutadas y correctas, sin fallos, errores ni omisiones. La comprobación de esa versión revisó 13 documentos, 31 enlaces locales y un gate, con cero errores. Las pruebas usan archivos temporales; no acceden a servicios externos.
 
-Resultado de esta continuación, antes de crear el commit:
+Resultado del inventario inicial, registrado en `9a89f96`:
 
 - 31 pruebas ejecutadas y correctas.
 - Comprobador documental: 14 documentos, 39 enlaces locales, un gate y cero errores.
@@ -75,15 +76,17 @@ Resultado de esta continuación, antes de crear el commit:
 - OneDrive: seis carpetas en la raíz; 01–03 vacías; dos archivos en 04 y uno en 05; los tres con una sola versión `1.0` observada.
 - No se ejecutó ninguna operación de escritura sobre OneDrive.
 
+En la revisión de las copias se comprobaron las tres coincidencias de tamaño y `quickXorHash`. Pasaron las 31 pruebas del repositorio y el comprobador revisó 14 documentos, 39 enlaces locales y un gate con cero errores. Los resultados de la suite de custodia se registran como hallazgos declarados por OP-04 y OP-05.
+
 ## Pendientes externos y criterio de cierre
 
-1. Leer el cuerpo de los tres Markdown originales y comprobar identificadores, afirmaciones, firmas o responsables y aplicabilidad; los metadatos por sí solos no bastan.
-2. Aportar originales de autorización y registros de revisión/custodia aplicables: las carpetas 02 y 03 estaban vacías.
-3. Identificar el registro realmente independiente y demostrar separación de funciones, control de escritura e historial; la edición anónima heredada no satisface ese criterio.
-4. Determinar el propósito y alcance de `06_Recovery_Backup_2026-11-30/` y aclarar la ubicación del archivo `CUSTODY_RESERVATION`.
-5. Tratar los documentos `TEST_ONLY` como pruebas hasta que exista evidencia explícita de que son aplicables a un gate real.
+C-04 está completado. Para cerrar C-05 se requiere:
 
-Las evidencias externas siguen sin verificarse semánticamente. GATE-000 mantiene C-04 y C-05 pendientes; para cerrarlo habrá que aportar y verificar los controles anteriores o justificar explícitamente un cambio del alcance.
+1. Aportar la autorización aplicable al gate y el registro de revisión con aceptación del revisor independiente y evidencia de custodia.
+2. Identificar el registro independiente y verificar su control de escritura, historial y separación de funciones. En el registro provisional se volvió a observar el permiso heredado de edición anónima sin caducidad.
+3. Si se invoca la suite de custodia como evidencia del control, aportar un ancla anterior al ensayo bajo control independiente para el identificador aplicable y documentar la resolución de C12 y C13.
+
+El propósito de `06_Recovery_Backup_2026-11-30/` sigue por determinar. La carpeta volvió a aparecer vacía en el inventario.
 
 ## Antecedente de organización
 
@@ -91,4 +94,4 @@ Sobre el commit inicial `9978d1d6a97bde6574174d00206d5ea71211e7ff`, la primera r
 
 ## Resultado y límites
 
-La continuación corrige las afirmaciones obsoletas del repositorio, añade un inventario externo reproducible y registra el riesgo de edición anónima. La auditoría de evidencias y controles de OneDrive permanece abierta porque no se pudo leer el cuerpo de los tres originales y los permisos observados no demuestran separación. Esta revisión no sincroniza archivos ni altera OneDrive.
+La revisión completó el contraste de los tres documentos inventariados y confirmó su alcance de simulación. GATE-000 sigue en curso por los controles externos de C-05. Las consultas a OneDrive se realizaron en solo lectura.

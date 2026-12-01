@@ -45,7 +45,7 @@ El 1 de diciembre de 2026 se inspeccionó en solo lectura la raíz `OOE_Project_
 
 La raíz externa contiene además `06_Recovery_Backup_2026-11-30/`, vacía en la observación y fuera del mapa vigente. El [inventario de OneDrive](ONEDRIVE_INVENTARIO.md) registra nombres, tamaños, fechas, huellas, versiones, permisos, límites y pendientes sin copiar ni modificar los originales.
 
-No hay sincronización automática. Se comprobaron metadatos y permisos, pero no el cuerpo de los tres archivos: el enlace raíz permite edición anónima sin caducidad y ese permiso se hereda en las cinco carpetas y sus archivos. Por ello, la ubicación por sí sola no acredita custodia, integridad ni independencia.
+Se revisó el contenido de las tres copias aportadas por el usuario. Sus tamaños y huellas `quickXorHash` coinciden con los metadatos de OneDrive. El enlace raíz permite edición anónima sin caducidad y ese permiso se hereda en las carpetas y archivos observados.
 
 ## Flujo de trabajo propuesto
 
@@ -60,7 +60,7 @@ Usar referencias con identificador, ubicación y versión o fecha permite relaci
 
 ## Estado actual
 
-Las cinco carpetas de Git disponen de guías y plantillas. El primer trabajo está registrado en [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md), abierto por las comprobaciones externas pendientes. OneDrive no contiene autorizaciones ni registros de revisión o custodia en las carpetas previstas; sí contiene tres documentos de prueba en 04 y 05, cuyo contenido semántico no se pudo validar.
+Las cinco carpetas de Git disponen de guías y plantillas. El contraste de inventario y contenido (C-04) está completado. La verificación de autorizaciones, custodia e independencia (C-05) mantiene abierto el [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md). Los archivos de 04 y 05 documentan una simulación y las carpetas previstas para autorización y custodia siguen vacías.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 

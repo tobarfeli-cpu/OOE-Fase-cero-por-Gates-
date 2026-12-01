@@ -9,31 +9,31 @@ Fecha de apertura: 2026-11-30
 
 Auditar la estructura y documentación del repositorio, contrastar su relación con las carpetas de OneDrive y corregir las afirmaciones locales que puedan comprobarse.
 
-Entrada de la revisión externa: commit `0bf8e69d8211c42ae03deebff3462eed8e20ce33`. Las etapas anteriores partieron de `9795accb711709fde651d671f856568b8784a236` y añadieron plantillas, comprobador y pruebas.
+La revisión de las copias parte del commit `9a89f969078570d639797d6ea6dd3aadcd1a5d25`, que incorporó el inventario de OneDrive. Las etapas anteriores añadieron plantillas, comprobador y pruebas.
 
-La instrucción de continuación autoriza a inspeccionar los originales sin modificarlos. Se revisaron inventario, metadatos, versiones y permisos mediante el conector de OneDrive; el cuerpo de los tres Markdown no fue extraíble en este entorno. La instrucción no se interpreta como autorización formal de las evidencias ni como permiso para alterar los documentos externos.
+La revisión consultó inventario, metadatos, versiones y permisos de OneDrive en solo lectura. Después se leyeron las tres copias aportadas por el usuario y se compararon sus tamaños y huellas `quickXorHash` con los metadatos externos. Las referencias a autorizaciones dentro de los adjuntos forman parte del ejercicio documentado.
 
 ## Criterios de aceptación
 
 - [x] C-01: actualizar el informe con el alcance actual, hallazgos, correcciones y pendientes.
 - [x] C-02: disponer de una plantilla utilizable en cada una de las cinco carpetas.
 - [x] C-03: ejecutar una comprobación reproducible de estructura, enlaces e identificadores de gates y demostrar que detecta errores introducidos en copias temporales.
-- [ ] C-04: contrastar la correspondencia propuesta con un inventario y el contenido de los archivos originales de OneDrive. El inventario y los metadatos están contrastados; falta el contenido.
-- [ ] C-05: contrastar autorizaciones, custodia e independencia del registro con evidencias externas aplicables. Las carpetas 02 y 03 están vacías y la edición anónima heredada impide acreditar los controles con lo observado.
+- [x] C-04: contrastar la correspondencia propuesta con un inventario y el contenido de los archivos originales de OneDrive. Se revisaron las tres copias aportadas y sus tamaños y huellas `quickXorHash` coinciden con OneDrive.
+- [ ] C-05: contrastar autorizaciones, custodia e independencia del registro con evidencias externas aplicables. Los archivos documentan una simulación. Las carpetas 02 y 03 siguen vacías y el registro provisional hereda edición anónima sin caducidad.
 
 ## Evidencias y referencias
 
 | Tipo | Referencia | Resultado |
 | --- | --- | --- |
-| Informe y hallazgos | [AUDITORIA.md](../AUDITORIA.md) | Auditoría local; pendientes externos identificados. |
-| Inventario externo | [ONEDRIVE_INVENTARIO.md](../ONEDRIVE_INVENTARIO.md) | Seis carpetas en la raíz; tres archivos `TEST_ONLY`; versiones, huellas y permisos registrados sin modificar originales. |
+| Informe y hallazgos | [AUDITORIA.md](../AUDITORIA.md) | Contraste del repositorio con el inventario, clasificación de los tres informes y resultado por criterio. |
+| Inventario externo y lectura de las copias | [ONEDRIVE_INVENTARIO.md](../ONEDRIVE_INVENTARIO.md) | Tres archivos `TEST_ONLY` identificados por nombre, tamaño y huella. Los informes declaran una reserva provisional y fallos en C12/C13 de su suite. |
 | Comprobación reutilizable | [auditar_documentacion.py](../scripts/auditar_documentacion.py) | Ver instrucciones y resultados en el informe. |
 | Pruebas del comprobador | `tests/test_auditar_documentacion.py`; ejecutar desde la raíz con `python3 -B -m unittest discover -s tests -v` | 31 pruebas correctas tras corregir los nueve casos detectados en la primera ejecución. |
 | Versión entregada | Commit que incorpora este gate, consultable con `git log --follow -- 01_Project_Execution/GATE-000-auditoria-inicial.md` | El commit de partida figura arriba; no se presenta como SHA de la entrega. |
-| Archivos y controles externos | Metadatos de OneDrive observados el 2026-12-01 | Contenido semántico pendiente; enlace de edición anónima sin caducidad heredado por las carpetas y archivos. |
+| Controles externos | Permisos de OneDrive consultados el 2026-12-01 | Edición anónima sin caducidad en la raíz, heredada por 04 y 05. Independencia y custodia operativa pendientes. |
 
 ## Cierre
 
-Gate abierto. El inventario parcial no cierra C-04 porque falta revisar el contenido de los tres originales. C-05 tampoco puede cerrarse: no se observaron autorizaciones ni registros de revisión/custodia en 02 o 03, y el permiso de edición anónima no demuestra separación o independencia. El cierre deberá aportar evidencias externas aplicables y controles verificables, o justificar un cambio explícito del alcance.
+Gate en curso con C-04 completado. Para cerrar C-05 se requiere una autorización aplicable, evidencia de aceptación y custodia por el revisor independiente y un registro con separación de funciones y control de escritura verificables. La evidencia disponible documenta el ejercicio simulado y mantiene pendiente la aceptación operativa.
 
 [Guía de ejecución](README.md)
