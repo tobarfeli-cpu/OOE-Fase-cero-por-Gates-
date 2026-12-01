@@ -21,8 +21,8 @@ Las prioridades indican el orden de trabajo documental, no una clasificación de
 | A-03 | Media | El README describía trabajo por gates; no había ningún gate que registrara las acciones y sus criterios. | Corregido para esta revisión: creado GATE-000 con alcance, criterios, evidencias y pendientes. Sigue abierto. |
 | A-04 | Media | La validación de enlaces se había ejecutado como comando temporal; no había comprobador reutilizable en Git. | Corregido: añadido un comprobador sin paquetes externos, con salida de error ante problemas detectados. |
 | A-05 | Alta | El repositorio solo disponía de una captura antes de la primera inspección de OneDrive. | C-04 completado. El [inventario observado](ONEDRIVE_INVENTARIO.md) recoge el contraste de las carpetas y de las tres copias revisadas. |
-| A-06 | Alta | Se esperaba encontrar autorizaciones, registros de custodia y evidencia de independencia en las carpetas externas. | C-05 sigue pendiente de autorización interna, custodia y permisos efectivos. 02 y 03 estaban vacías. La aceptación pendiente del segundo revisor es un hallazgo de la simulación. |
-| A-07 | Alta | La raíz de OneDrive tiene un enlace de edición anónima sin caducidad, heredado por las cinco carpetas y los tres archivos. | Registrado, no corregido externamente: el control observado no acredita custodia, integridad ni independencia. El enlace no se reproduce en Git. |
+| A-06 | Alta | Las carpetas 02 y 03 estaban vacías en la inspección inicial. | C-05 completado para el alcance interno. El titular autorizó la auditoría y confirmó su custodia de los tres originales inventariados. La aceptación pendiente del segundo revisor es un hallazgo de la simulación. |
+| A-07 | Alta | La raíz de OneDrive tenía un enlace de edición anónima sin caducidad, heredado por las cinco carpetas y los tres archivos. | El titular retiró el vínculo. El 1 de diciembre de 2026 se verificó que la raíz, 04, 05 y los tres archivos muestran únicamente acceso de propietario. |
 | A-08 | Media | La raíz contiene `06_Recovery_Backup_2026-11-30/`, fuera del mapa de cinco carpetas, y estaba vacía. | Documentado como elemento adicional pendiente de determinar; no se añadió una sexta carpeta normativa al repositorio sin conocer su función. |
 | A-09 | Media | `04_Independent_Register/` contiene un archivo `CUSTODY_RESERVATION`, mientras `03_Reviewer_Custody/` está vacía. | OP-03 explica la relación. 03 es la ubicación reservada y 04 es el registro provisional del operador. |
 | A-10 | Alta | OP-04 y OP-05 declaran fallos en C12 y C13 de la suite de custodia del ejercicio. | Hallazgo documental. Los informes registran que la suite aceptó una reversión coordinada y una duplicación de custodia. La comparación retrospectiva de OP-04 deja pendiente un ancla bajo control independiente. |
@@ -80,13 +80,13 @@ Resultado del inventario inicial, registrado en `9a89f96`:
 
 En la revisión de las copias se comprobaron las tres coincidencias de tamaño y `quickXorHash`. Pasaron las 31 pruebas del repositorio y el comprobador revisó 14 documentos, 39 enlaces locales y un gate con cero errores. Los resultados de la suite de custodia se registran como hallazgos declarados por OP-04 y OP-05.
 
-## Pendientes externos y criterio de cierre
+## Verificación de cierre
 
-C-04 está completado. C-05 se evalúa con los siguientes controles internos.
+C-04 y C-05 están completados. El cierre de C-05 se apoya en la evidencia registrada en la ficha de GATE-000.
 
-1. Registrar la autorización interna de GATE-000 con responsable, fecha y alcance.
-2. Identificar al responsable de custodia y la ubicación de los originales.
-3. Identificar el registro y comprobar qué identidades pueden editarlo. En la última inspección se observó edición anónima heredada sin caducidad. Para cerrar C-05 se requiere evidencia de escritura restringida a identidades autorizadas.
+1. Felipe Tobar autorizó la auditoría documental interna de GATE-000 el 1 de diciembre de 2026.
+2. Felipe Tobar confirmó que custodia los tres originales en las carpetas 04 y 05 de `OOE_Project_Control/`. El listado del cierre coincide con el inventario por nombre, tamaño y huella `quickXorHash`.
+3. Después del retiro del vínculo de edición anónima, OneDrive mostró únicamente a Felipe Tobar como propietario de la raíz, 04, 05 y los tres originales auditados.
 
 Si otra etapa o un tercero requiere revisión independiente, esa verificación se tramita con su propio alcance y evidencia. Los fallos C12 y C13 y el ancla independiente pendiente quedan registrados como hallazgos del ejercicio de simulación.
 
@@ -98,4 +98,4 @@ Sobre el commit inicial `9978d1d6a97bde6574174d00206d5ea71211e7ff`, la primera r
 
 ## Resultado y límites
 
-La revisión completó el contraste de los tres documentos inventariados y confirmó su alcance de simulación. GATE-000 sigue en curso por los controles internos pendientes de C-05. Las consultas a OneDrive se realizaron en solo lectura.
+GATE-000 queda cerrado para el alcance documental interno unipersonal. La revisión confirmó el alcance de simulación de los tres documentos inventariados. Las consultas de auditoría a OneDrive se realizaron en solo lectura.

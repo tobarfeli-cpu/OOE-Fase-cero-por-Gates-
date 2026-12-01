@@ -45,7 +45,7 @@ El 1 de diciembre de 2026 se inspeccionó en solo lectura la raíz `OOE_Project_
 
 La raíz externa contiene además `06_Recovery_Backup_2026-11-30/`, vacía en la observación y fuera del mapa vigente. El [inventario de OneDrive](ONEDRIVE_INVENTARIO.md) registra nombres, tamaños, fechas, huellas, versiones, permisos, límites y pendientes sin copiar ni modificar los originales.
 
-Se revisó el contenido de las tres copias aportadas por el usuario. Sus tamaños y huellas `quickXorHash` coinciden con los metadatos de OneDrive. El enlace raíz permite edición anónima sin caducidad y ese permiso se hereda en las carpetas y archivos observados.
+Se revisó el contenido de las tres copias aportadas por el usuario. Sus tamaños y huellas `quickXorHash` coinciden con los metadatos de OneDrive. Tras el retiro del vínculo de edición anónima, la comprobación de cierre mostró únicamente acceso de propietario en la raíz, 04, 05 y los tres archivos auditados.
 
 ## Flujo de trabajo propuesto
 
@@ -60,7 +60,7 @@ Usar referencias con identificador, ubicación y versión o fecha permite relaci
 
 ## Estado actual
 
-Las cinco carpetas de Git disponen de guías y plantillas. El [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md) tiene alcance de revisión documental interna unipersonal. El contraste de inventario y contenido (C-04) está completado. El gate sigue en curso a la espera de verificar autorización interna, custodia y permisos de escritura (C-05). Los archivos de 04 y 05 documentan una simulación y las carpetas previstas para autorización y custodia estaban vacías en la inspección.
+Las cinco carpetas de Git disponen de guías y plantillas. El [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md) se cerró el 1 de diciembre de 2026 para el alcance documental interno unipersonal. C-04 registra el contraste del inventario y el contenido. C-05 documenta la autorización interna, la custodia de los originales y los permisos efectivos de escritura. Los archivos de 04 y 05 documentan una simulación.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 

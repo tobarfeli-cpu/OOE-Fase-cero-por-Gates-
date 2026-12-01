@@ -17,6 +17,6 @@ Queda pendiente identificar el registro original y comprobar quién puede modifi
 
 Usar la [plantilla de referencia](PLANTILLA.md) para relacionar cada entrada externa con su gate.
 
-OneDrive contiene `OOE-SIM-WP01-001_CUSTODY_RESERVATION_TEST_ONLY.md` y `OOE-SIM-WP01-001_OP04_ANCHOR_COMPARISON_TEST_ONLY.md`. Las copias revisadas documentan una reserva provisional y una comparación retrospectiva dentro del ejercicio. El ancla bajo control independiente queda pendiente. Ambos archivos heredan edición anónima sin caducidad desde la raíz. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
+OneDrive contiene `OOE-SIM-WP01-001_CUSTODY_RESERVATION_TEST_ONLY.md` y `OOE-SIM-WP01-001_OP04_ANCHOR_COMPARISON_TEST_ONLY.md`. Las copias revisadas documentan una reserva provisional y una comparación retrospectiva dentro del ejercicio. El ancla bajo control independiente queda pendiente en la simulación. Al cierre de GATE-000, OneDrive mostró únicamente acceso de propietario en ambos archivos. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
 
 [Volver al mapa del repositorio](../README.md)

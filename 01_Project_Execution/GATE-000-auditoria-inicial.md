@@ -1,9 +1,10 @@
 # GATE-000 — Auditoría inicial y correcciones del repositorio
 
 ID: GATE-000
-Estado: en curso
-Responsable: titular del proyecto, con apoyo para las correcciones documentales.
+Estado: cerrado
+Responsable: Felipe Tobar, titular del proyecto y custodio de los originales auditados.
 Fecha de apertura: 2026-11-30
+Fecha de cierre: 2026-12-01
 
 ## Objetivo y alcance
 
@@ -23,7 +24,7 @@ La revisión consultó inventario, metadatos, versiones y permisos de OneDrive e
 - [x] C-02: disponer de una plantilla utilizable en cada una de las cinco carpetas.
 - [x] C-03: ejecutar una comprobación reproducible de estructura, enlaces e identificadores de gates y demostrar que detecta errores introducidos en copias temporales.
 - [x] C-04: contrastar la correspondencia propuesta con un inventario y el contenido de los archivos originales de OneDrive. Se revisaron las tres copias aportadas y sus tamaños y huellas `quickXorHash` coinciden con OneDrive.
-- [ ] C-05: verificar la autorización interna de GATE-000, el responsable y la ubicación de custodia de los originales, y los permisos efectivos de escritura del registro. En la inspección, 02 y 03 estaban vacías y el registro provisional heredaba edición anónima sin caducidad.
+- [x] C-05: verificar la autorización interna de GATE-000, el responsable y la ubicación de custodia de los originales, y los permisos efectivos de escritura del registro. El titular confirmó la autorización y la custodia. La consulta de OneDrive confirmó la ubicación de los tres archivos y el acceso exclusivo del propietario en el registro.
 
 ## Evidencias y referencias
 
@@ -34,10 +35,12 @@ La revisión consultó inventario, metadatos, versiones y permisos de OneDrive e
 | Comprobación reutilizable | [auditar_documentacion.py](../scripts/auditar_documentacion.py) | Ver instrucciones y resultados en el informe. |
 | Pruebas del comprobador | `tests/test_auditar_documentacion.py`; ejecutar desde la raíz con `python3 -B -m unittest discover -s tests -v` | 31 pruebas correctas tras corregir los nueve casos detectados en la primera ejecución. |
 | Versión entregada | Commit que incorpora este gate, consultable con `git log --follow -- 01_Project_Execution/GATE-000-auditoria-inicial.md` | El commit de partida figura arriba; no se presenta como SHA de la entrega. |
-| Controles de OneDrive | Permisos consultados el 2026-12-01 | Edición anónima sin caducidad en la raíz, heredada por 04 y 05. Pendiente verificar custodia y escritura restringida. |
+| Autorización interna | Declaración de Felipe Tobar en la conversación de auditoría del 2026-12-01 | Autorizó GATE-000 como auditoría documental interna de la fase cero de OOE. |
+| Custodia | Confirmación del titular y listado de OneDrive del 2026-12-01 | Felipe Tobar custodia los tres originales inventariados. Dos están en `OOE_Project_Control/04_Independent_Register/` y uno en `OOE_Project_Control/05_Recovery_Quarantine/`. Nombres, tamaños y huellas coinciden con el inventario. |
+| Controles de OneDrive | Permisos efectivos consultados el 2026-12-01 tras el retiro del vínculo | OneDrive mostró únicamente a Felipe Tobar como propietario en la raíz, 04, 05 y los tres archivos auditados. |
 
 ## Cierre
 
-Gate en curso con C-04 completado. Para cerrar C-05, el titular debe registrar su decisión de autorización con fecha y alcance, identificar la ubicación y el responsable de los originales, y aportar los permisos efectivos del registro que acrediten escritura restringida a identidades autorizadas. Los tres archivos `TEST_ONLY` quedan como antecedentes de simulación.
+GATE-000 se cierra el 1 de diciembre de 2026 con C-01 a C-05 completados para el alcance documental interno unipersonal. Los tres archivos `TEST_ONLY` y los fallos reportados en C12 y C13 quedan como antecedentes del ejercicio. La aceptación operativa y cualquier revisión independiente que exija un tercero corresponden a sus propios procesos de aprobación.
 
 [Guía de ejecución](README.md)

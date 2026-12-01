@@ -17,6 +17,6 @@ La existencia de una referencia o un commit no demuestra por sí sola que la aut
 
 Usar la [plantilla de referencia](PLANTILLA.md) para documentar cada autorización. La plantilla no es una evidencia real.
 
-La carpeta externa correspondiente estaba vacía en la inspección del 1 de diciembre de 2026. No hay autorizaciones registradas ni verificadas. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
+La carpeta externa correspondiente estaba vacía en la inspección del 1 de diciembre de 2026. La autorización aportada por el titular en la conversación de auditoría quedó documentada en [GATE-000](../01_Project_Execution/GATE-000-auditoria-inicial.md).
 
 [Volver al mapa del repositorio](../README.md)

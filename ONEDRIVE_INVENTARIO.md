@@ -6,7 +6,7 @@ Fecha de observación: 2026-12-01. Las fechas y horas de elementos se conservan 
 
 Se inspeccionó mediante el conector de OneDrive la carpeta `OOE_Project_Control` aportada para esta auditoría. La revisión se limitó a listar elementos y leer metadatos, permisos e historiales de versiones. No se crearon, editaron, movieron, restauraron ni eliminaron elementos externos.
 
-El enlace compartido no se reproduce en el repositorio porque concede edición anónima. La identificación estable de los elementos se conserva en los registros del proveedor; este informe publica solo los datos necesarios para reproducir el contraste documental sin ampliar la exposición del enlace.
+La identificación estable de los elementos se conserva en los registros del proveedor. Este informe usa rutas relativas, nombres, versiones y huellas para identificar los archivos revisados.
 
 ## Inventario de la raíz
 
@@ -33,9 +33,9 @@ Los nombres identifican expresamente los tres archivos como `TEST_ONLY`. `quickX
 
 ## Permisos y control
 
-La raíz tiene un enlace de tipo `edit`, alcance `anonymous`, rol de escritura y sin fecha de caducidad. Las cinco carpetas y los tres archivos heredan ese permiso. También se observó una cuenta propietaria única en el OneDrive personal.
+En la inspección inicial, la raíz tenía un vínculo de tipo `edit`, alcance `anonymous`, rol de escritura y sin fecha de caducidad. Las cinco carpetas y los tres archivos heredaban ese permiso. Se observó una cuenta propietaria única en el OneDrive personal.
 
-Por tanto, cualquier persona que obtenga el enlace puede modificar los elementos mientras el permiso permanezca vigente. La separación por carpetas no establece control de custodia ni independencia, y la ubicación `04_Independent_Register/` no puede considerarse un registro independiente basándose en estos permisos. No se cambió el enlace ni ningún permiso durante la auditoría.
+El titular retiró el vínculo. La comprobación de cierre del 1 de diciembre de 2026 mostró únicamente el rol de propietario de Felipe Tobar en `OOE_Project_Control/`, `04_Independent_Register/`, `05_Recovery_Quarantine/` y los tres archivos inventariados. El nuevo listado de los archivos conserva los nombres, tamaños y valores de `quickXorHash` de la inspección inicial.
 
 ## Contraste de las copias adjuntas
 
@@ -53,7 +53,7 @@ Los tres documentos se refieren al ejercicio `OOE-SIM-WP01-001` y a la reserva `
 
 | Documento | Hallazgo | Aplicación a GATE-000 |
 | --- | --- | --- |
-| OP-03 | La reserva provisional señala `03_Reviewer_Custody/` como ubicación reservada y describe `04_Independent_Register/` como registro provisional bajo control del operador. Declara que la reserva no generó un `HEAD` ni una clave. | Explica la ubicación del documento de reserva. La evidencia de custodia de los originales sigue pendiente. |
+| OP-03 | La reserva provisional señala `03_Reviewer_Custody/` como ubicación reservada y describe `04_Independent_Register/` como registro provisional bajo control del operador. Declara que la reserva no generó un `HEAD` ni una clave. | Explica la ubicación del documento de reserva. La custodia de los originales de esta auditoría se documentó en GATE-000. |
 | OP-04 | La comparación simulada se hizo retrospectivamente con observaciones de la prueba. El informe registra 13 de 15 comprobaciones correctas en cada ejecución. C12 y C13 fallaron ante la reversión coordinada y la duplicación de custodia, respectivamente. | Identifica dos fallos declarados y deja pendiente un ancla previa bajo control independiente. |
 | OP-05 | El informe describe un ensayo de recuperación con datos sintéticos. Registra 7 de 7 comprobaciones correctas en C05–C11 y 13 de 15 en total. C12 y C13 volvieron a fallar. | Documenta un ensayo de recuperación. La aceptación operativa y la liberación formal quedan pendientes según el informe. |
 
@@ -66,6 +66,6 @@ La verificación de esta auditoría abarcó los Markdown y su concordancia con e
 - Las carpetas 04 y 05 contienen tres documentos de prueba que se contrastaron con las copias adjuntas.
 - OP-03 identifica 03 como ubicación reservada y 04 como registro provisional. El listado actualizado volvió a mostrar 03 vacía.
 - Existe una sexta carpeta de respaldo, vacía en la observación, fuera del mapa vigente.
-- El permiso de edición anónima heredado impide acreditar independencia, custodia e integridad con la evidencia disponible.
+- El titular retiró el vínculo de edición anónima y el acceso exclusivo del propietario se verificó en las carpetas y archivos auditados para el cierre.
 
-C-04 se completó con este contraste. En el alcance interno unipersonal de GATE-000, C-05 sigue pendiente de autorización interna, custodia documentada y verificación de los controles de escritura del registro.
+C-04 se completó con este contraste. C-05 se cerró con la autorización interna, la confirmación de custodia y la verificación de permisos descritas en la ficha de GATE-000.

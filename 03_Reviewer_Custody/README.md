@@ -17,6 +17,6 @@ Antes de afirmar que la custodia funciona, comprobar los registros y permisos re
 
 Usar la [plantilla de referencia](PLANTILLA.md) para cada revisión y sus referencias de custodia.
 
-La carpeta externa correspondiente estaba vacía en la inspección del 1 de diciembre de 2026. La reserva `CUSTODY_RESERVATION` figura en el registro provisional de 04 y designa 03 como ubicación reservada para la simulación. La aceptación del segundo revisor y los permisos siguen pendientes según los informes. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
+La carpeta externa correspondiente estaba vacía en la inspección del 1 de diciembre de 2026. La reserva `CUSTODY_RESERVATION` figura en el registro provisional de 04 y designa 03 como ubicación reservada para la simulación. La confirmación de custodia de los tres originales en 04 y 05 quedó documentada en [GATE-000](../01_Project_Execution/GATE-000-auditoria-inicial.md).
 
 [Volver al mapa del repositorio](../README.md)
