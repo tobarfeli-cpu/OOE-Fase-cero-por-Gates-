@@ -17,4 +17,6 @@ Estados propuestos: pendiente, en curso, en revisión y cerrado. El cierre debe 
 
 Primer gate registrado: [GATE-000 — Auditoría inicial](GATE-000-auditoria-inicial.md). Estado: en curso, con comprobaciones externas pendientes.
 
+En la inspección de OneDrive del 1 de diciembre de 2026, la carpeta externa `01_Project_Execution/` estaba vacía. Los documentos de esta carpeta Git son control documental local y no copias de originales externos. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
+
 [Volver al mapa del repositorio](../README.md)

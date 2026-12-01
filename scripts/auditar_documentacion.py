@@ -20,6 +20,7 @@ FOLDERS = (
     "04_Independent_Register",
     "05_Recovery_Quarantine",
 )
+ROOT_DOCUMENTS = ("README.md", "AUDITORIA.md", "ONEDRIVE_INVENTARIO.md")
 STATES = {"pendiente", "en curso", "en revisión", "cerrado"}
 
 
@@ -86,7 +87,7 @@ def inline_links(prose):
 
 def audit(root):
     errors = []
-    required = [root / "README.md", root / "AUDITORIA.md"]
+    required = [root / name for name in ROOT_DOCUMENTS]
     for folder in FOLDERS:
         required.extend(root / folder / name for name in ("README.md", "PLANTILLA.md"))
     for path in required:

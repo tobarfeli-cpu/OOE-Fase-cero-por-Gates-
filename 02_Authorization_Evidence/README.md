@@ -17,6 +17,6 @@ La existencia de una referencia o un commit no demuestra por sí sola que la aut
 
 Usar la [plantilla de referencia](PLANTILLA.md) para documentar cada autorización. La plantilla no es una evidencia real.
 
-No hay autorizaciones registradas ni verificadas todavía.
+La carpeta externa correspondiente estaba vacía en la inspección del 1 de diciembre de 2026. No hay autorizaciones registradas ni verificadas. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
 
 [Volver al mapa del repositorio](../README.md)

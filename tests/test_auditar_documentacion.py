@@ -12,6 +12,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "auditar_documentacio
 SPEC = importlib.util.spec_from_file_location("auditor", SCRIPT)
 auditor = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(auditor)
+BASE_DOCUMENT_COUNT = len(auditor.ROOT_DOCUMENTS) + len(auditor.FOLDERS) * 2 + 1
 
 GATE = """# Gate de prueba
 
@@ -38,7 +39,7 @@ class AuditTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         self.readme = self.root / "README.md"
-        for name in ("README.md", "AUDITORIA.md"):
+        for name in auditor.ROOT_DOCUMENTS:
             (self.root / name).write_text("# Documento\n", encoding="utf-8")
         for folder in auditor.FOLDERS:
             directory = self.root / folder
@@ -55,10 +56,10 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(any(expected in error for error in self.errors()), self.errors())
 
     def test_valid_project(self):
-        self.assertEqual(auditor.audit(self.root), ([], 13, 0, 1))
+        self.assertEqual(auditor.audit(self.root), ([], BASE_DOCUMENT_COUNT, 0, 1))
 
     def test_required_document_missing(self):
-        (self.root / auditor.FOLDERS[1] / "PLANTILLA.md").unlink()
+        (self.root / "ONEDRIVE_INVENTARIO.md").unlink()
         self.assert_error("Falta documento requerido")
 
     def test_empty_document(self):
@@ -71,7 +72,7 @@ class AuditTests(unittest.TestCase):
 
     def test_valid_relative_link(self):
         self.readme.write_text("[Informe](AUDITORIA.md)\n", encoding="utf-8")
-        self.assertEqual(auditor.audit(self.root), ([], 13, 1, 1))
+        self.assertEqual(auditor.audit(self.root), ([], BASE_DOCUMENT_COUNT, 1, 1))
 
     def test_broken_local_link(self):
         self.readme.write_text("[Falta](ausente.md)\n", encoding="utf-8")
@@ -106,7 +107,7 @@ class AuditTests(unittest.TestCase):
 
     def test_external_links_and_anchors_are_not_fetched(self):
         self.readme.write_text("[Web](https://example.invalid/x) [Sección](#sin-comprobar)\n", encoding="utf-8")
-        self.assertEqual(auditor.audit(self.root), ([], 13, 0, 1))
+        self.assertEqual(auditor.audit(self.root), ([], BASE_DOCUMENT_COUNT, 0, 1))
 
     def test_malformed_url_has_diagnostic(self):
         self.readme.write_text("[URL inválida](https://[)\n", encoding="utf-8")
@@ -114,7 +115,7 @@ class AuditTests(unittest.TestCase):
 
     def test_fenced_code_is_not_a_link(self):
         self.readme.write_text("```md\n[Ejemplo](ausente.md)\n```\n", encoding="utf-8")
-        self.assertEqual(auditor.audit(self.root), ([], 13, 0, 1))
+        self.assertEqual(auditor.audit(self.root), ([], BASE_DOCUMENT_COUNT, 0, 1))
 
     def test_longer_indented_closing_fence(self):
         self.readme.write_text("  ```md\n[Ejemplo](ausente.md)\n  ````\n", encoding="utf-8")
@@ -122,7 +123,7 @@ class AuditTests(unittest.TestCase):
 
     def test_inline_code_with_two_backticks(self):
         self.readme.write_text("Ejemplo: ``[Ejemplo](ausente.md)``.\n", encoding="utf-8")
-        self.assertEqual(auditor.audit(self.root), ([], 13, 0, 1))
+        self.assertEqual(auditor.audit(self.root), ([], BASE_DOCUMENT_COUNT, 0, 1))
 
     def test_gate_metadata_inside_code_is_not_real(self):
         self.gate.write_text("```md\n" + GATE + "```\n", encoding="utf-8")
@@ -170,7 +171,7 @@ class AuditTests(unittest.TestCase):
         directory = self.root / ".git"
         directory.mkdir()
         (directory / "ignorar.md").write_bytes(b"\xff")
-        self.assertEqual(auditor.audit(self.root), ([], 13, 0, 1))
+        self.assertEqual(auditor.audit(self.root), ([], BASE_DOCUMENT_COUNT, 0, 1))
 
     def test_symlink_to_external_document(self):
         with tempfile.TemporaryDirectory(prefix="ooe-external-") as external:

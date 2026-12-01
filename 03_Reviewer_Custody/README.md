@@ -17,6 +17,6 @@ Antes de afirmar que la custodia funciona, comprobar los registros y permisos re
 
 Usar la [plantilla de referencia](PLANTILLA.md) para cada revisión y sus referencias de custodia.
 
-No hay revisiones ni registros de custodia verificados todavía.
+La carpeta externa correspondiente estaba vacía en la inspección del 1 de diciembre de 2026. No hay revisiones ni registros de custodia verificados. Un archivo cuyo nombre contiene `CUSTODY_RESERVATION` fue observado en `04_Independent_Register/`; su contenido y relación con esta carpeta siguen pendientes. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
 
 [Volver al mapa del repositorio](../README.md)

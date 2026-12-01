@@ -8,6 +8,7 @@ Proyecto organizado en desarrollos cortos. Cada gate debe definir su objetivo, p
 OOE-Fase-cero-por-Gates-/
 ├── README.md
 ├── AUDITORIA.md
+├── ONEDRIVE_INVENTARIO.md
 ├── 01_Project_Execution/
 │   ├── README.md
 │   ├── PLANTILLA.md
@@ -32,17 +33,19 @@ OOE-Fase-cero-por-Gates-/
 
 ## Correspondencia con OneDrive
 
-La raíz lógica observada en la captura es `OOE_Project_Control/`. Se conservan sus cinco nombres en este repositorio para facilitar la correspondencia:
+El 1 de diciembre de 2026 se inspeccionó en solo lectura la raíz `OOE_Project_Control/`. La correspondencia nominal de las cinco carpetas está confirmada, pero Git no es un espejo de OneDrive:
 
-| Carpeta en OneDrive | Carpeta en el repositorio | Contenido previsto en Git |
+| Carpeta en OneDrive | Estado externo observado | Carpeta documental en Git |
 | --- | --- | --- |
-| `OOE_Project_Control/01_Project_Execution/` | [01_Project_Execution](01_Project_Execution/README.md) | Objetivos, prompts, entregables y criterios de aceptación por gate. |
-| `OOE_Project_Control/02_Authorization_Evidence/` | [02_Authorization_Evidence](02_Authorization_Evidence/README.md) | Referencias a autorizaciones y a sus evidencias originales. |
-| `OOE_Project_Control/03_Reviewer_Custody/` | [03_Reviewer_Custody](03_Reviewer_Custody/README.md) | Referencias de revisión, responsables y ubicación de registros de custodia. |
-| `OOE_Project_Control/04_Independent_Register/` | [04_Independent_Register](04_Independent_Register/README.md) | Referencias a entradas de un registro externo cuya independencia debe verificarse. |
-| `OOE_Project_Control/05_Recovery_Quarantine/` | [05_Recovery_Quarantine](05_Recovery_Quarantine/README.md) | Procedimientos y referencias de recuperación y cuarentena. |
+| `01_Project_Execution/` | Vacía. | [01_Project_Execution](01_Project_Execution/README.md): objetivos, entregables y criterios por gate. |
+| `02_Authorization_Evidence/` | Vacía. | [02_Authorization_Evidence](02_Authorization_Evidence/README.md): referencias a autorizaciones. |
+| `03_Reviewer_Custody/` | Vacía. | [03_Reviewer_Custody](03_Reviewer_Custody/README.md): referencias de revisión y custodia. |
+| `04_Independent_Register/` | Dos Markdown `TEST_ONLY`. | [04_Independent_Register](04_Independent_Register/README.md): referencias cuya independencia debe verificarse. |
+| `05_Recovery_Quarantine/` | Un Markdown `TEST_ONLY`. | [05_Recovery_Quarantine](05_Recovery_Quarantine/README.md): incidencias de recuperación y cuarentena. |
 
-La correspondencia es documental. No hay sincronización automática ni acceso a los archivos de OneDrive configurados. El contenido y los permisos de esas carpetas siguen pendientes de revisión.
+La raíz externa contiene además `06_Recovery_Backup_2026-11-30/`, vacía en la observación y fuera del mapa vigente. El [inventario de OneDrive](ONEDRIVE_INVENTARIO.md) registra nombres, tamaños, fechas, huellas, versiones, permisos, límites y pendientes sin copiar ni modificar los originales.
+
+No hay sincronización automática. Se comprobaron metadatos y permisos, pero no el cuerpo de los tres archivos: el enlace raíz permite edición anónima sin caducidad y ese permiso se hereda en las cinco carpetas y sus archivos. Por ello, la ubicación por sí sola no acredita custodia, integridad ni independencia.
 
 ## Flujo de trabajo propuesto
 
@@ -57,7 +60,7 @@ Usar referencias con identificador, ubicación y versión o fecha permite relaci
 
 ## Estado actual
 
-Las cinco carpetas disponen de guías y plantillas. El primer trabajo está registrado en [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md), abierto por las comprobaciones externas pendientes. Todavía no se han registrado autorizaciones, revisiones externas, entradas del registro independiente ni incidencias. Los nombres y propósitos se basan en la captura y deben contrastarse con los archivos reales de OneDrive.
+Las cinco carpetas de Git disponen de guías y plantillas. El primer trabajo está registrado en [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md), abierto por las comprobaciones externas pendientes. OneDrive no contiene autorizaciones ni registros de revisión o custodia en las carpetas previstas; sí contiene tres documentos de prueba en 04 y 05, cuyo contenido semántico no se pudo validar.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 
@@ -77,6 +80,6 @@ git fsck --full
 
 El [comprobador documental](scripts/auditar_documentacion.py) comprueba los documentos requeridos, los destinos de enlaces Markdown locales en formato `[texto](ruta)`, los ID de gates, sus estados y las casillas pendientes en gates cerrados. Devuelve un código distinto de cero si detecta errores y puede ejecutarse desde cualquier directorio.
 
-No comprueba anclas, enlaces Markdown por referencia, URLs remotas ni la veracidad de las evidencias. Estas comprobaciones tampoco verifican el contenido ni los permisos de OneDrive.
+No comprueba anclas, enlaces Markdown por referencia, URLs remotas ni la veracidad de las evidencias. Tampoco repite la inspección externa registrada en el inventario ni verifica el contenido o los permisos actuales de OneDrive.
 
 La [suite de pruebas](tests/test_auditar_documentacion.py) comprueba casos válidos y errores de documentos, enlaces, gates y ejecución por consola. Usa directorios temporales y no modifica los documentos reales ni se conecta a OneDrive. `-B` evita generar archivos de caché durante las pruebas.

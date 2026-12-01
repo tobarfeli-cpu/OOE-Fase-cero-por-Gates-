@@ -17,6 +17,6 @@ Queda pendiente identificar el registro original y comprobar quién puede modifi
 
 Usar la [plantilla de referencia](PLANTILLA.md) para relacionar cada entrada externa con su gate.
 
-No hay entradas externas referenciadas ni independencia verificada todavía.
+OneDrive contiene dos Markdown identificados como `TEST_ONLY`: `OOE-SIM-WP01-001_CUSTODY_RESERVATION_TEST_ONLY.md` y `OOE-SIM-WP01-001_OP04_ANCHOR_COMPARISON_TEST_ONLY.md`. Solo se verificaron sus metadatos; el cuerpo no fue extraíble. Ambos heredan edición anónima sin caducidad desde la raíz, de modo que su ubicación no acredita independencia. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
 
 [Volver al mapa del repositorio](../README.md)

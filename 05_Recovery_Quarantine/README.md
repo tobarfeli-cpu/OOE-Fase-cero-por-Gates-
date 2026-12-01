@@ -17,6 +17,6 @@ Verificar el procedimiento y su resultado antes de declarar un elemento recupera
 
 Usar la [plantilla de incidencia](PLANTILLA.md) cuando exista una incidencia real.
 
-No hay incidencias registradas todavía.
+OneDrive contiene `OOE-SIM-WP01-001_OP05_RECOVERY_TEST_ONLY.md`. Solo se verificaron sus metadatos; el cuerpo no fue extraíble y el archivo hereda edición anónima sin caducidad desde la raíz. No se considera una incidencia real ni una recuperación verificada basándose únicamente en su nombre. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
 
 [Volver al mapa del repositorio](../README.md)
