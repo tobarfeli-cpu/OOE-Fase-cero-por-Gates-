@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprueba estructura documental, destinos locales e identidad de gates.
+"""Comprueba estructura, enlaces locales e identificadores de gates y controles.
 
 No verifica el contenido ni los permisos de OneDrive, ni acredita evidencias.
 Solo necesita la biblioteca estándar de Python 3.9 o posterior.
@@ -30,8 +30,8 @@ ROOT_DOCUMENTS = (
 STATES = {"pendiente", "en curso", "en revisión", "cerrado"}
 
 
-def without_code(content):
-    """Omite bloques cercados y código en línea, conservando los saltos de línea."""
+def without_fenced_code(content):
+    """Omite bloques cercados conservando los saltos de línea."""
     lines = []
     fence = None
     for line in content.splitlines(keepends=True):
@@ -45,10 +45,15 @@ def without_code(content):
             lines.append("\n")
         else:
             lines.append(line)
+    return "".join(lines)
+
+
+def without_inline_code(content):
+    """Omite código en línea conservando los saltos de línea."""
     return re.sub(
         r"(?<!`)(`+)(?!`)(.*?)\1(?!`)",
         lambda match: " " + "\n" * match[0].count("\n"),
-        "".join(lines), flags=re.DOTALL,
+        content, flags=re.DOTALL,
     )
 
 
@@ -91,6 +96,32 @@ def inline_links(prose):
             yield target
 
 
+def audit_control_register(document, label):
+    """Comprueba la unicidad del ID inicial de cada fila del registro."""
+    first_rows = {}
+    errors = []
+    in_register = False
+    for number, line in enumerate(document.splitlines(), start=1):
+        if re.match(r"^ {0,3}#{1,2}(?:[ \t]|$)", line):
+            in_register = line.strip() == "## Registro de controles"
+        if not in_register or line.startswith(("    ", "\t")):
+            continue
+        first_cell, separator, _ = line.lstrip().removeprefix("|").partition("|")
+        if not separator:
+            continue
+        row = re.match(
+            r"(?P<ticks>`*)(?P<id>CAL-[0-9]{3,})(?P=ticks)(?=[, \t]|$)",
+            first_cell.strip(),
+        )
+        if not row:
+            continue
+        control_id = row["id"]
+        first = first_rows.setdefault(control_id, number)
+        if first != number:
+            errors.append(f"ID de control duplicado: {control_id} en {label}, líneas {first} y {number}")
+    return errors
+
+
 def audit(root):
     errors = []
     required = [root / name for name in ROOT_DOCUMENTS]
@@ -115,7 +146,10 @@ def audit(root):
             continue
         if not content.strip():
             errors.append(f"Documento vacío: {label}")
-        prose = without_code(content)
+        document = without_fenced_code(content)
+        if label == Path("CONTROL_DOCUMENTAL.md"):
+            errors.extend(audit_control_register(document, label))
+        prose = without_inline_code(document)
         for target in inline_links(prose):
             try:
                 parsed = urlsplit(target)
