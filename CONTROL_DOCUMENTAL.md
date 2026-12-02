@@ -26,7 +26,7 @@ Los originales y la evidencia privada se conservan en OneDrive. En este reposito
 | ID y fecha de verificación | Criterio | Acción | Evidencia y decisión |
 | --- | --- | --- | --- |
 | `CAL-001`, 1 de diciembre de 2026 | La carpeta de entrega y los dos Excel de prueba deben tener escritura restringida al propietario. | Felipe retiró el vínculo de edición anónima de la carpeta de entrega. | OneDrive mostró a Felipe como único propietario de la carpeta y de los dos archivos. Control interno completado. Véase [GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md). |
-| `CAL-002`, 1 de diciembre de 2026 | El Excel de ensayo debe coincidir con la referencia ficticia de GATE-001 y recuperarse íntegro. | Se comprobó el SHA-256 del adjunto, se repitió la restauración local y se consultaron las versiones de OneDrive. | La recuperación dio `PASS` y el original conservó su huella. El caso queda en revisión para que Felipe confirme el uso del adjunto en ensayos internos. Véase [GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md#repetir-el-ensayo-local). |
+| `CAL-002`, 1 de diciembre de 2026 | El Excel de ensayo debe coincidir con la referencia ficticia de GATE-001 y recuperarse íntegro. | Se comprobó el SHA-256 del adjunto, se repitió la restauración local y se consultaron las versiones de OneDrive. | La recuperación dio `PASS` y el original conservó su huella. Felipe Tobar aprobó el uso del adjunto para ensayos internos el 1 de diciembre de 2026. Control cerrado. Véase [GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md#repetir-el-ensayo-local). |
 
 El cierre de `CAL-001` verifica el control de acceso. La evaluación del piloto WP01 conserva sus propios criterios de vigencia, custodia y recuperación en GATE-001.
 
