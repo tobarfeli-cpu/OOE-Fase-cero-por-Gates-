@@ -27,9 +27,11 @@ OOE-Fase-cero-por-Gates-/
 │   ├── README.md
 │   └── PLANTILLA.md
 ├── scripts/
-│   └── auditar_documentacion.py
+│   ├── auditar_documentacion.py
+│   └── ensayar_recuperacion_wp01.py
 └── tests/
-    └── test_auditar_documentacion.py
+    ├── test_auditar_documentacion.py
+    └── test_ensayar_recuperacion_wp01.py
 ```
 
 ## Correspondencia con OneDrive
@@ -71,7 +73,7 @@ La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales
 
 ## Desarrollo y comprobaciones
 
-El proyecto contiene documentación y un comprobador que usa la biblioteca estándar de Python 3.9 o posterior. No requiere paquetes externos ni arranque de servicios. No hay aplicación que someter a pruebas funcionales.
+El proyecto contiene documentación y comprobadores que usan la biblioteca estándar de Python 3.9 o posterior. Las comprobaciones se ejecutan localmente.
 
 Desde la raíz del repositorio:
 
@@ -88,3 +90,5 @@ El [comprobador documental](scripts/auditar_documentacion.py) comprueba los docu
 No comprueba anclas, enlaces Markdown por referencia, URLs remotas ni la veracidad de las evidencias. Tampoco repite la inspección externa registrada en el inventario ni verifica el contenido o los permisos actuales de OneDrive.
 
 La [suite de pruebas](tests/test_auditar_documentacion.py) comprueba casos válidos y errores de documentos, enlaces, gates y ejecución por consola. Usa directorios temporales y no modifica los documentos reales ni se conecta a OneDrive. `-B` evita generar archivos de caché durante las pruebas.
+
+La [ficha de GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md#repetir-el-ensayo-local) incluye el comando para repetir la recuperación local con el Excel ficticio verificado.

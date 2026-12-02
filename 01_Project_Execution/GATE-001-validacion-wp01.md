@@ -34,6 +34,18 @@ La lectura de G0 y la restauración local pasaron. La vigencia de la versión y 
 
 Los informes OP-04 y OP-05 de la simulación se describen en el [inventario de OneDrive](../ONEDRIVE_INVENTARIO.md).
 
+## Repetir el ensayo local
+
+El [comprobador de recuperación](../scripts/ensayar_recuperacion_wp01.py) acepta el Excel identificado por el SHA-256 de la tabla. Lee el archivo original, lo empaqueta y lo restaura en una carpeta temporal. `PASS` indica que la copia restaurada coincide byte por byte y que su contenido comprimido es legible. La comprobación cubre el archivo local del ensayo.
+
+Desde la raíz del repositorio, indica la ruta de la copia ficticia adjunta al chat.
+
+```sh
+python3 scripts/ensayar_recuperacion_wp01.py /ruta/OOE_Project_Execution_Workbook_DRAFT03_WP01_TEST_ONLY.xlsx
+```
+
+Para solicitar la comprobación desde el chat de OOE, escribe «repite la recuperación de GATE-001».
+
 ## Evidencia para el piloto
 
 En la comprobación del `2026-12-02` (UTC), el registro de OneDrive contenía dos documentos `TEST_ONLY` y mostraba acceso exclusivo del propietario. La carpeta de custodia y la carpeta de respaldo `06_Recovery_Backup_2026-11-30/` estaban vacías. En recuperación figuraba el informe de simulación OP-05.
