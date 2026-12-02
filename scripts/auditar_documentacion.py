@@ -20,7 +20,13 @@ FOLDERS = (
     "04_Independent_Register",
     "05_Recovery_Quarantine",
 )
-ROOT_DOCUMENTS = ("README.md", "AUDITORIA.md", "ONEDRIVE_INVENTARIO.md")
+ROOT_DOCUMENTS = (
+    "README.md",
+    "AUDITORIA.md",
+    "CONTROL_DOCUMENTAL.md",
+    "ONEDRIVE_INVENTARIO.md",
+    "SISTEMA_CALIDAD.md",
+)
 STATES = {"pendiente", "en curso", "en revisión", "cerrado"}
 
 
