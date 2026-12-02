@@ -37,7 +37,9 @@ Los informes OP-04 y OP-05 de la simulación se describen en el [inventario de O
 
 En la comprobación del `2026-12-02` (UTC), el registro de OneDrive contenía dos documentos `TEST_ONLY` y mostraba acceso exclusivo del propietario. La carpeta de custodia y la carpeta de respaldo `06_Recovery_Backup_2026-11-30/` estaban vacías. En recuperación figuraba el informe de simulación OP-05.
 
-Las dos copias `TEST_ONLY` consultadas en la entrega de OneDrive tienen tamaños y huellas de proveedor distintos. La copia de fuentes tiene 305.845 bytes y la del paquete recuperable, 265.233. El Excel adjunto de 307.674 bytes se mantiene como referencia del ensayo local, identificado por su SHA-256.
+Se seleccionó el Excel adjunto de 307.674 bytes como referencia del ensayo local. Su SHA-256 se volvió a verificar y coincide con el registrado en la tabla de evidencias.
+
+La copia de fuentes de OneDrive está en la versión `2.0`, con 305.845 bytes. La del paquete recuperable está en la versión `1.0`, con 265.233 bytes. Sus huellas de proveedor difieren. Ambas heredan un vínculo de edición anónima de la carpeta raíz de la entrega de prueba. Ese permiso es distinto del acceso exclusivo del propietario observado en el registro de `OOE_Project_Control/`. Las copias de la entrega quedan como material de comparación para el ensayo.
 
 | Criterio | Evidencia que falta | Resultado necesario |
 | --- | --- | --- |
@@ -49,6 +51,6 @@ Las dos copias `TEST_ONLY` consultadas en la entrega de OneDrive tienen tamaños
 
 GATE-001 permanece en revisión. Los resultados permiten continuar los ensayos internos con la copia ficticia. La decisión operativa es **piloto en espera**.
 
-El siguiente paso hacia un piloto es identificar a quien mantendrá la referencia de versión y el registro de custodias con permisos separados del operador. Ese control permite seleccionar el respaldo que se verificará en el entorno autorizado.
+El siguiente paso hacia un piloto es retirar el vínculo de edición anónima de la entrega y verificar los permisos efectivos de las copias. Luego corresponde identificar a quien mantendrá la referencia de versión y el registro de custodias con permisos separados del operador. Con ese control se podrá seleccionar el respaldo que se verificará en el entorno autorizado.
 
 [Guía de ejecución](README.md)
