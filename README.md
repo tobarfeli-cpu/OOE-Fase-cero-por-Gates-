@@ -12,7 +12,8 @@ OOE-Fase-cero-por-Gates-/
 ├── 01_Project_Execution/
 │   ├── README.md
 │   ├── PLANTILLA.md
-│   └── GATE-000-auditoria-inicial.md
+│   ├── GATE-000-auditoria-inicial.md
+│   └── GATE-001-validacion-wp01.md
 ├── 02_Authorization_Evidence/
 │   ├── README.md
 │   └── PLANTILLA.md
@@ -61,6 +62,10 @@ Usar referencias con identificador, ubicación y versión o fecha permite relaci
 ## Estado actual
 
 Las cinco carpetas de Git disponen de guías y plantillas. El [GATE-000 — Auditoría inicial](01_Project_Execution/GATE-000-auditoria-inicial.md) se cerró el 1 de diciembre de 2026 para el alcance documental interno unipersonal. C-04 registra el contraste del inventario y el contenido. C-05 documenta la autorización interna, la custodia de los originales y los permisos efectivos de escritura. Los archivos de 04 y 05 documentan una simulación.
+
+[GATE-001 — Validación interna de WP01](01_Project_Execution/GATE-001-validacion-wp01.md) está en revisión. Pasaron la lectura de G0 y la recuperación local del libro ficticio. La ficha registra las condiciones pendientes para evaluar un piloto.
+
+Para retomar el trabajo en el chat de OOE, escribe «siguiente» e indica el ID del gate si hay más de uno en curso. La ficha en GitHub conserva el estado, los resultados y la siguiente comprobación. OneDrive conserva los originales.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 
