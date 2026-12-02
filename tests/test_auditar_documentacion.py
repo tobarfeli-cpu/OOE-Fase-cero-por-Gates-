@@ -68,6 +68,39 @@ class AuditTests(unittest.TestCase):
                 (self.root / name).unlink(missing_ok=True)
                 self.assert_error(f"Falta documento requerido: {name}")
 
+    def test_duplicate_control_id_reports_both_rows(self):
+        register = self.root / "CONTROL_DOCUMENTAL.md"
+        register.write_text(
+            "# Control documental\n"
+            "## Registro de controles\n"
+            "| ID y fecha | Decisión |\n"
+            "| --- | --- |\n"
+            "| `CAL-004`, 1 de diciembre | En revisión |\n"
+            "CAL-004, 2 de diciembre | Cerrado |\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.errors(), [
+            "ID de control duplicado: CAL-004 en CONTROL_DOCUMENTAL.md, líneas 5 y 6",
+        ])
+
+    def test_control_references_and_examples_do_not_count_as_rows(self):
+        register = self.root / "CONTROL_DOCUMENTAL.md"
+        register.write_text(
+            "# Control documental\n"
+            "## Registro de controles\n"
+            "| ID y fecha | Evidencia |\n"
+            "| --- | --- |\n"
+            "| `CAL-001`, 1 de diciembre | Ver `CAL-002` |\n"
+            "| `CAL-002`, 1 de diciembre | Control cerrado |\n"
+            "```markdown\n"
+            "| `CAL-001`, ejemplo | En revisión |\n"
+            "```\n"
+            "## Otras referencias\n"
+            "| `CAL-001` | Evidencia previamente revisada |\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.errors(), [])
+
     def test_empty_document(self):
         self.readme.write_text(" \n", encoding="utf-8")
         self.assert_error("Documento vacío")
