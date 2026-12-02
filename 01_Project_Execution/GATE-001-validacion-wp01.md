@@ -27,15 +27,28 @@ La lectura de G0 y la restauración local pasaron. La vigencia de la versión y 
 | Paquete evaluado | `OOE_WP01_REMEDIATION_R3.zip`, SHA-256 `b7b8634ce05d71c4740e3ad0ddc544bfe8eaf9dc7550ccc143c5b463c655d716` | El ZIP adjunto pasó la comprobación de integridad y coincidió con OneDrive en tamaño y `quickXorHash`. |
 | Libro de ensayo | `OOE_Project_Execution_Workbook_DRAFT03_WP01_TEST_ONLY.xlsx`, SHA-256 `23b093605e095ef40dc8b43533c4d431b4152c32d710077a7cfdf57e8cb2edf9` | R3 leyó `SIM-WP01`, revisión `REV00`, y validó la consistencia interna de su registro G0 ficticio. |
 | Restauración local | Ensayo del `2026-12-02T00:29:58Z` con el libro adjunto | Se recuperaron 307.674 bytes con el mismo SHA-256 del libro de ensayo. R3 volvió a leerlo y a validar G0. |
+| Autenticidad del respaldo de ensayo | Ensayo local del `2026-12-02T00:40:55Z` con `SIM-WP01`, revisión `REV00` | Las funciones de R3 autenticaron el manifiesto restaurado con una clave temporal de prueba. El SHA-256 indicado en el manifiesto coincidió con el libro restaurado. |
 | Resultados incluidos en R3 | `TEST_RESULTS.csv` y `CUSTODY_RECOVERY_TESTS.csv` | Los informes registran 43 de 43 regresiones y 13 de 15 comprobaciones de custodia correctas. Los dos fallos son C12 y C13. |
 | Control de escritura | Permisos efectivos de `OOE_Project_Control/04_Independent_Register/` | OneDrive mostró únicamente acceso de propietario. La separación de funciones para un piloto requiere evidencia adicional. |
 
 Los informes OP-04 y OP-05 de la simulación se describen en el [inventario de OneDrive](../ONEDRIVE_INVENTARIO.md).
 
+## Evidencia para el piloto
+
+En la comprobación del `2026-12-02` (UTC), el registro de OneDrive contenía dos documentos `TEST_ONLY` y mostraba acceso exclusivo del propietario. La carpeta de custodia y la carpeta de respaldo `06_Recovery_Backup_2026-11-30/` estaban vacías. En recuperación figuraba el informe de simulación OP-05.
+
+Las dos copias `TEST_ONLY` consultadas en la entrega de OneDrive tienen tamaños y huellas de proveedor distintos. La copia de fuentes tiene 305.845 bytes y la del paquete recuperable, 265.233. El Excel adjunto de 307.674 bytes se mantiene como referencia del ensayo local, identificado por su SHA-256.
+
+| Criterio | Evidencia que falta | Resultado necesario |
+| --- | --- | --- |
+| C-04, vigencia (C12) | Referencia de versión emitida por el custodio independiente, con revisión, huella, fecha y permisos de escritura verificables. | La revisión puede identificar la versión vigente y vincularla al archivo evaluado. |
+| C-05, custodia única (C13) | Entrada del expediente en el registro autorizado y evidencia de que su control admite una sola custodia activa. | La revisión confirma una única custodia activa para el expediente. |
+| C-06, recuperación | Respaldo aprobado, destino autorizado y constancia de recuperación con huellas, resultado y decisión del responsable. | La copia recuperada coincide con la referencia aprobada y pasa la revisión correspondiente en ese entorno. |
+
 ## Cierre
 
 GATE-001 permanece en revisión. Los resultados permiten continuar los ensayos internos con la copia ficticia. La decisión operativa es **piloto en espera**.
 
-Para evaluar el piloto, hace falta identificar quién mantendrá la referencia de versión vigente y el registro de custodias, verificar la separación de permisos prevista en el protocolo R3 y documentar una recuperación aprobada en el entorno autorizado. Con esas evidencias se podrán resolver C-04 a C-06.
+El siguiente paso hacia un piloto es identificar a quien mantendrá la referencia de versión y el registro de custodias con permisos separados del operador. Ese control permite seleccionar el respaldo que se verificará en el entorno autorizado.
 
 [Guía de ejecución](README.md)
