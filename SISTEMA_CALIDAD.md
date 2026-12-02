@@ -6,9 +6,11 @@ La puesta en marcha interna se completó el 1 de diciembre de 2026 con la verifi
 
 ## Responsabilidad y lugares de trabajo
 
-- **Felipe Tobar** custodia los originales y toma las decisiones de uso, aprobación y cierre interno.
+- **Felipe Tobar** es el único operador. Custodia los originales, puede registrar y revisar la evidencia y toma las decisiones de uso, aprobación y cierre.
 - **Codex**, desde el chat de OOE, prioriza la siguiente tarea, verifica la evidencia disponible, prepara las correcciones del repositorio y deja una acción concreta cuando queda algo pendiente. Solicita a Felipe una decisión o un dato cuando hace falta para avanzar.
 - **OneDrive** conserva los originales y las evidencias privadas. **GitHub** conserva las fichas de seguimiento, los cambios y las referencias aptas para publicación. Para retomar el trabajo, el chat consulta esas fichas.
+
+Para evaluar un piloto unipersonal, Felipe comprueba la versión vigente mediante revisión y SHA-256 con historial trazable, una sola custodia activa por expediente y la recuperación en el entorno autorizado. Registra cada resultado y la decisión en [GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md#regla-para-el-operador-único).
 
 ## Ciclo de trabajo
 
@@ -23,7 +25,7 @@ La puesta en marcha interna se completó el 1 de diciembre de 2026 con la verifi
 | --- | --- |
 | Corregir un permiso | En [CAL-001](CONTROL_DOCUMENTAL.md#registro-de-controles), Felipe retiró un vínculo que permitía la edición anónima. La comprobación posterior verificó el acceso de propietario en la carpeta de entrega y en los dos Excel de prueba. |
 | Aprobar un uso acotado | En [CAL-002](CONTROL_DOCUMENTAL.md#registro-de-controles), se identificó el Excel adjunto por su huella, se recuperó una copia idéntica y se registró la aprobación de Felipe para ensayos internos. |
-| Conservar una decisión pendiente | En [GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md#cierre), el ensayo interno pasó y el piloto sigue en espera. C-04 a C-06 requieren evidencia de vigencia y custodia bajo control separado del operador, y de recuperación en el entorno autorizado. |
+| Conservar una decisión pendiente | En [GATE-001](01_Project_Execution/GATE-001-validacion-wp01.md#cierre), el ensayo interno pasó y el piloto sigue en espera. C-04 a C-06 requieren evidencia verificable de vigencia, custodia única y recuperación en el entorno autorizado, registrada por el operador único. |
 
 ## Cómo retomar el trabajo
 
