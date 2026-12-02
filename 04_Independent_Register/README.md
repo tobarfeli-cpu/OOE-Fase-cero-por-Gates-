@@ -19,4 +19,10 @@ Usar la [plantilla de referencia](PLANTILLA.md) para relacionar cada entrada ext
 
 OneDrive contiene `OOE-SIM-WP01-001_CUSTODY_RESERVATION_TEST_ONLY.md` y `OOE-SIM-WP01-001_OP04_ANCHOR_COMPARISON_TEST_ONLY.md`. Las copias revisadas documentan una reserva provisional y una comparación retrospectiva dentro del ejercicio. El ancla bajo control independiente queda pendiente en la simulación. Al cierre de GATE-000, OneDrive mostró únicamente acceso de propietario en ambos archivos. Véase el [inventario observado](../ONEDRIVE_INVENTARIO.md).
 
+## Seguimiento de GATE-001
+
+El 1 de diciembre de 2026 (21:49 PST) se volvió a consultar el listado y los permisos de OneDrive en solo lectura. El registro contenía los mismos dos archivos `TEST_ONLY`, con tamaños y huellas `quickXorHash` iguales a los del inventario. OneDrive mostró únicamente a Felipe Tobar como propietario de la carpeta y de ambos archivos.
+
+C-04 sigue pendiente. La próxima comprobación es contrastar la revisión, la huella y los permisos de una referencia de versión bajo control separado del operador, cuando esté disponible. El piloto sigue en espera. [Evidencia pendiente de GATE-001](../01_Project_Execution/GATE-001-validacion-wp01.md#evidencia-para-el-piloto)
+
 [Volver al mapa del repositorio](../README.md)
