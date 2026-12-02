@@ -36,6 +36,8 @@ Los informes OP-04 y OP-05 de la simulación se describen en el [inventario de O
 
 ## Repetir el ensayo local
 
+La copia autorizada para ensayos internos es el adjunto `TEST_ONLY` de 307.674 bytes identificado en la tabla de evidencias. La decisión y la huella se pueden consultar en el [índice de autorizaciones internas](../02_Authorization_Evidence/README.md#autorizaciones-internas-registradas).
+
 El [comprobador de recuperación](../scripts/ensayar_recuperacion_wp01.py) acepta el Excel identificado por el SHA-256 de la tabla. Lee el archivo original, lo empaqueta y lo restaura en una carpeta temporal. `PASS` indica que la copia restaurada coincide byte por byte y que su contenido comprimido es legible. La comprobación cubre el archivo local del ensayo.
 
 Desde la raíz del repositorio, indica la ruta de la copia ficticia adjunta al chat.
@@ -65,5 +67,7 @@ La copia de fuentes de OneDrive está en la versión `2.0`, con 305.845 bytes. L
 GATE-001 permanece en revisión. Los tres criterios del ensayo interno están completados. Felipe puede repetir el ensayo por su cuenta con la copia ficticia, identificarla por su SHA-256 y registrar el resultado de lectura y recuperación.
 
 La decisión operativa es **piloto en espera**. El titular confirmó que el proyecto tiene un solo operador. El protocolo R3 exige una referencia de versión y un registro de custodias bajo control separado del operador para evaluar un piloto. C-04 a C-06 quedan pendientes para ese alcance.
+
+Para retomar la evaluación del piloto, la primera acción es comprobar C-04 cuando haya una referencia de versión bajo control separado del operador. Contrastar su revisión y huella con las del archivo propuesto para el piloto y registrar el resultado en esta ficha.
 
 [Guía de ejecución](README.md)
