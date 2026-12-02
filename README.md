@@ -2,12 +2,15 @@
 
 Proyecto organizado en desarrollos cortos. Cada gate debe definir su objetivo, producir un entregable y registrar la evidencia necesaria para evaluar su cierre.
 
+El [procedimiento de control documental](CONTROL_DOCUMENTAL.md) explica cómo gestionar documentos, evidencias y decisiones de calidad con un solo responsable.
+
 ## Estructura del proyecto
 
 ```text
 OOE-Fase-cero-por-Gates-/
 ├── README.md
 ├── AUDITORIA.md
+├── CONTROL_DOCUMENTAL.md
 ├── ONEDRIVE_INVENTARIO.md
 ├── 01_Project_Execution/
 │   ├── README.md
