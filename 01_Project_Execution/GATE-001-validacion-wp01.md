@@ -2,7 +2,7 @@
 
 ID: GATE-001
 Estado: en revisión
-Responsable: Felipe Tobar, titular del proyecto.
+Responsable: Felipe Tobar, titular y único operador del proyecto.
 Fecha de apertura: 2026-12-01
 
 ## Objetivo y alcance
@@ -30,6 +30,7 @@ La lectura de G0 y la restauración local pasaron. La vigencia de la versión y 
 | Autenticidad del respaldo de ensayo | Ensayo local del `2026-12-02T00:40:55Z` con `SIM-WP01`, revisión `REV00` | Las funciones de R3 autenticaron el manifiesto restaurado con una clave temporal de prueba. El SHA-256 indicado en el manifiesto coincidió con el libro restaurado. |
 | Resultados incluidos en R3 | `TEST_RESULTS.csv` y `CUSTODY_RECOVERY_TESTS.csv` | Los informes registran 43 de 43 regresiones y 13 de 15 comprobaciones de custodia correctas. Los dos fallos son C12 y C13. |
 | Control de escritura | Permisos efectivos de `OOE_Project_Control/04_Independent_Register/` | OneDrive mostró únicamente acceso de propietario. La separación de funciones para un piloto requiere evidencia adicional. |
+| Retiro de la edición anónima de la entrega | Permisos efectivos de la carpeta raíz de entrega y de los dos libros `TEST_ONLY` | OneDrive mostró únicamente a Felipe Tobar como propietario de los tres elementos tras el retiro del vínculo. |
 
 Los informes OP-04 y OP-05 de la simulación se describen en el [inventario de OneDrive](../ONEDRIVE_INVENTARIO.md).
 
@@ -39,7 +40,7 @@ En la comprobación del `2026-12-02` (UTC), el registro de OneDrive contenía do
 
 Se seleccionó el Excel adjunto de 307.674 bytes como referencia del ensayo local. Su SHA-256 se volvió a verificar y coincide con el registrado en la tabla de evidencias.
 
-La copia de fuentes de OneDrive está en la versión `2.0`, con 305.845 bytes. La del paquete recuperable está en la versión `1.0`, con 265.233 bytes. Sus huellas de proveedor difieren. Ambas heredan un vínculo de edición anónima de la carpeta raíz de la entrega de prueba. Ese permiso es distinto del acceso exclusivo del propietario observado en el registro de `OOE_Project_Control/`. Las copias de la entrega quedan como material de comparación para el ensayo.
+La copia de fuentes de OneDrive está en la versión `2.0`, con 305.845 bytes. La del paquete recuperable está en la versión `1.0`, con 265.233 bytes. Sus huellas de proveedor difieren. Ambas heredaban un vínculo de edición anónima de la raíz de la entrega. Tras su retiro, se verificó el acceso exclusivo del propietario en la carpeta y en ambos archivos. Las copias de la entrega quedan como material de comparación para el ensayo.
 
 | Criterio | Evidencia que falta | Resultado necesario |
 | --- | --- | --- |
@@ -49,8 +50,8 @@ La copia de fuentes de OneDrive está en la versión `2.0`, con 305.845 bytes. L
 
 ## Cierre
 
-GATE-001 permanece en revisión. Los resultados permiten continuar los ensayos internos con la copia ficticia. La decisión operativa es **piloto en espera**.
+GATE-001 permanece en revisión. Los tres criterios del ensayo interno están completados. Felipe puede repetir el ensayo por su cuenta con la copia ficticia, identificarla por su SHA-256 y registrar el resultado de lectura y recuperación.
 
-El siguiente paso hacia un piloto es retirar el vínculo de edición anónima de la entrega y verificar los permisos efectivos de las copias. Luego corresponde identificar a quien mantendrá la referencia de versión y el registro de custodias con permisos separados del operador. Con ese control se podrá seleccionar el respaldo que se verificará en el entorno autorizado.
+La decisión operativa es **piloto en espera**. El titular confirmó que el proyecto tiene un solo operador. El protocolo R3 exige una referencia de versión y un registro de custodias bajo control separado del operador para evaluar un piloto. C-04 a C-06 quedan pendientes para ese alcance.
 
 [Guía de ejecución](README.md)
