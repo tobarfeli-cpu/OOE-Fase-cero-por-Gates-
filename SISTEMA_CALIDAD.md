@@ -2,6 +2,8 @@
 
 La versión 1 cubre el trabajo documental interno de la fase cero. Su objetivo es que Felipe pueda saber qué versión está en uso, qué se comprobó y qué decisión falta, incluso al retomar el trabajo después de una pausa.
 
+La puesta en marcha interna se completó el 1 de diciembre de 2026 con la verificación, aprobación de uso interno y cierre del primer ciclo aplicado a la ficha de GATE-001. La decisión quedó registrada en [CAL-004](CONTROL_DOCUMENTAL.md#registro-de-controles).
+
 ## Responsabilidad y lugares de trabajo
 
 - **Felipe Tobar** custodia los originales y toma las decisiones de uso, aprobación y cierre interno.
