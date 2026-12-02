@@ -62,6 +62,12 @@ class AuditTests(unittest.TestCase):
         (self.root / "ONEDRIVE_INVENTARIO.md").unlink()
         self.assert_error("Falta documento requerido")
 
+    def test_quality_system_documents_are_required(self):
+        for name in ("CONTROL_DOCUMENTAL.md", "SISTEMA_CALIDAD.md"):
+            with self.subTest(name=name):
+                (self.root / name).unlink(missing_ok=True)
+                self.assert_error(f"Falta documento requerido: {name}")
+
     def test_empty_document(self):
         self.readme.write_text(" \n", encoding="utf-8")
         self.assert_error("Documento vacío")

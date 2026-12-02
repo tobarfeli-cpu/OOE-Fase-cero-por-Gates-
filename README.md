@@ -77,7 +77,7 @@ La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales
 
 ## Desarrollo y comprobaciones
 
-El proyecto contiene documentación y comprobadores que usan la biblioteca estándar de Python 3.9 o posterior. Las comprobaciones se ejecutan localmente.
+El proyecto contiene documentación y comprobadores que usan la biblioteca estándar de Python 3.9 o posterior. El [flujo Calidad documental](.github/workflows/calidad-documental.yml) ejecuta el comprobador y las pruebas en propuestas dirigidas a `main` y en cambios integrados en esa rama. El resultado aparece en las comprobaciones del PR y en [GitHub Actions](https://github.com/tobarfeli-cpu/OOE-Fase-cero-por-Gates-/actions/workflows/calidad-documental.yml).
 
 Desde la raíz del repositorio:
 
