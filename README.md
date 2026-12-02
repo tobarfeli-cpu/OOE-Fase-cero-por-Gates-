@@ -47,7 +47,7 @@ El 1 de diciembre de 2026 se inspeccionó en solo lectura la raíz `OOE_Project_
 | `01_Project_Execution/` | Vacía. | [01_Project_Execution](01_Project_Execution/README.md): objetivos, entregables y criterios por gate. |
 | `02_Authorization_Evidence/` | Vacía. | [02_Authorization_Evidence](02_Authorization_Evidence/README.md): referencias a autorizaciones. |
 | `03_Reviewer_Custody/` | Vacía. | [03_Reviewer_Custody](03_Reviewer_Custody/README.md): referencias de revisión y custodia. |
-| `04_Independent_Register/` | Dos Markdown `TEST_ONLY`. | [04_Independent_Register](04_Independent_Register/README.md): referencias cuya independencia debe verificarse. |
+| `04_Independent_Register/` | Dos Markdown `TEST_ONLY`. | [04_Independent_Register](04_Independent_Register/README.md): referencias de vigencia y custodia bajo la regla de operador único. |
 | `05_Recovery_Quarantine/` | Un Markdown `TEST_ONLY`. | [05_Recovery_Quarantine](05_Recovery_Quarantine/README.md): incidencias de recuperación y cuarentena. |
 
 La raíz externa contiene además `06_Recovery_Backup_2026-11-30/`, vacía en la observación y fuera del mapa vigente. El [inventario de OneDrive](ONEDRIVE_INVENTARIO.md) registra nombres, tamaños, fechas, huellas, versiones, permisos, límites y pendientes sin copiar ni modificar los originales.
@@ -63,7 +63,7 @@ Se revisó el contenido de las tres copias aportadas por el usuario. Sus tamaño
 5. Referenciar la entrada externa correspondiente en `04_Independent_Register/`. Si hay una incidencia, documentar su seguimiento en `05_Recovery_Quarantine/`.
 6. Registrar el resultado de cada criterio de aceptación y las referencias que justifican el cierre. Si falta una autorización o evidencia requerida, mantener el gate pendiente.
 
-Usar referencias con identificador, ubicación y versión o fecha permite relacionar los documentos sin copiar todos los originales. Un SHA identifica una versión en Git; por sí solo no acredita autorización, custodia ni independencia.
+Usar referencias con identificador, ubicación y versión o fecha permite relacionar los documentos sin copiar todos los originales. El SHA de un commit identifica la versión de un registro. Para vincularlo al archivo evaluado, cotejar la revisión y el SHA-256 del archivo y registrar el resultado.
 
 ## Estado actual
 
