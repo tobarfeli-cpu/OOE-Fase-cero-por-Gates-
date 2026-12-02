@@ -2,7 +2,7 @@
 
 Proyecto organizado en desarrollos cortos. Cada gate debe definir su objetivo, producir un entregable y registrar la evidencia necesaria para evaluar su cierre.
 
-El [procedimiento de control documental](CONTROL_DOCUMENTAL.md) explica cómo gestionar documentos, evidencias y decisiones de calidad con un solo responsable.
+Empieza por el [sistema de gestión de calidad](SISTEMA_CALIDAD.md) para conocer el alcance, las responsabilidades y cómo retomar el trabajo. El [procedimiento de control documental](CONTROL_DOCUMENTAL.md) contiene los campos y el registro de controles.
 
 ## Estructura del proyecto
 
@@ -12,6 +12,7 @@ OOE-Fase-cero-por-Gates-/
 ├── AUDITORIA.md
 ├── CONTROL_DOCUMENTAL.md
 ├── ONEDRIVE_INVENTARIO.md
+├── SISTEMA_CALIDAD.md
 ├── 01_Project_Execution/
 │   ├── README.md
 │   ├── PLANTILLA.md
@@ -53,7 +54,7 @@ La raíz externa contiene además `06_Recovery_Backup_2026-11-30/`, vacía en la
 
 Se revisó el contenido de las tres copias aportadas por el usuario. Sus tamaños y huellas `quickXorHash` coinciden con los metadatos de OneDrive. Tras el retiro del vínculo de edición anónima, la comprobación de cierre mostró únicamente acceso de propietario en la raíz, 04, 05 y los tres archivos auditados.
 
-## Flujo de trabajo propuesto
+## Flujo de trabajo por gate
 
 1. Asignar al gate un identificador único y registrar su objetivo, alcance y criterios de aceptación en `01_Project_Execution/`.
 2. Desarrollar el entregable y registrar el SHA completo del commit que se revisará.
@@ -70,7 +71,7 @@ Las cinco carpetas de Git disponen de guías y plantillas. El [GATE-000 — Audi
 
 [GATE-001 — Validación interna de WP01](01_Project_Execution/GATE-001-validacion-wp01.md) está en revisión. Pasaron la lectura de G0 y la recuperación local del libro ficticio. La ficha registra las condiciones pendientes para evaluar un piloto.
 
-Para retomar el trabajo en el chat de OOE, escribe «siguiente» e indica el ID del gate si hay más de uno en curso. La ficha en GitHub conserva el estado, los resultados y la siguiente comprobación. OneDrive conserva los originales.
+Para retomar el trabajo en el chat de OOE, escribe «siguiente». El [sistema de gestión de calidad](SISTEMA_CALIDAD.md#cómo-retomar-el-trabajo) indica cómo se elige la próxima tarea.
 
 La [auditoría del repositorio](AUDITORIA.md) distingue las correcciones locales de las comprobaciones externas pendientes.
 
