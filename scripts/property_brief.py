@@ -1,0 +1,271 @@
+"""Generate the G1 Word and chat presentation from one read-only W05."""
+import argparse
+import re
+from property_brief_actions import ACTION_COLUMNS, MODES, action_markdown, details, save_panel
+from io import BytesIO
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Pt, RGBColor
+from docx.text.paragraph import Paragraph
+from openpyxl import load_workbook
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATE = ROOT / '01_Project_Execution/property_brief/OOE_Property_Brief_Template_EN_V2.1_DRAFT09_TEST_ONLY.docx'
+PENDING = ('ID','Status','Priority','Missing','Why','Evidence','Coordinator','Action','Link','Revision')
+CODES = ('ID','System','Title','Type','Jurisdiction','Code','Edition','Section','Table',
+         'Amendment','Trigger','Applicability','Rationale','Source','Consulted','Instruction',
+         'Verification','Controls','DR ID','Evidence ID','Pending ID')
+FIGURES = ('Slot','Title','Image','Evidence','Revision','Units','Scale','Link','Condition','Pending ID')
+META = ('Case','Revision','Date','Language','Jurisdiction','G1','Address','Scope','Summary')
+
+def rows(book, sheet, columns):
+    stream = iter(book[sheet].values)
+    if tuple(next(stream)) != columns:
+        raise ValueError(f'Unexpected fields in {sheet}')
+    return [dict(zip(columns, (str(v).strip() if v is not None else '' for v in row)))
+            for row in stream if any(v is not None for v in row)]
+
+def validate_link(url):
+    return not url or (urlsplit(url).scheme in ('http','https') and bool(urlsplit(url).hostname) and not re.search(r'[\s<>]',url))
+
+def hyperlink(p, url, label):
+    if not url:
+        return
+    node = OxmlElement('w:hyperlink')
+    node.set(qn('r:id'), p.part.relate_to(
+        url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',
+        is_external=True))
+    run = OxmlElement('w:r')
+    props = OxmlElement('w:rPr')
+    style = OxmlElement('w:rStyle')
+    style.set(qn('w:val'), 'Hyperlink')
+    props.append(style)
+    run.append(props)
+    txt = OxmlElement('w:t')
+    txt.text = label
+    run.append(txt)
+    node.append(run)
+    p._p.append(node)
+
+def remove(element):
+    element.getparent().remove(element)
+
+def add(p, text, style=None):
+    return p.insert_paragraph_before(text, style)
+
+def status_card(p, label, value, open_status):
+    line = add(p, '', 'PB Field')
+    symbol = line.add_run('◆  ' if open_status else '●  ')
+    symbol.font.color.rgb = RGBColor.from_string('9A5A00' if open_status else '23764B')
+    line.add_run(label + ' · ').bold = True
+    line.add_run(value)
+
+def figure(p, row, case_path, section):
+    if not row['Image']:
+        add(p, f"{row['Title']} · {row['Pending ID']}", 'PB Field')
+        return
+    title = add(p, row['Title'], 'Heading 2')
+    title.paragraph_format.page_break_before = True
+    imgpath = (case_path / row['Image']).resolve()
+    if not imgpath.is_relative_to(case_path.resolve()):
+        raise ValueError('Evidence images must be inside the W05 folder')
+    with Image.open(imgpath) as img:
+        w, h = img.size
+    width = section.page_width - section.left_margin - section.right_margin
+    height = section.page_height - section.top_margin - section.bottom_margin - Pt(105)
+    drawing = add(p, '')
+    drawing.paragraph_format.keep_with_next = True
+    drawing.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    drawing.add_run().add_picture(str(imgpath), width=int(min(width, height*w/h)))
+    caption = add(p, ' · '.join(row[k] for k in ('Evidence','Revision','Units','Scale','Condition') if row[k]), 'PB Field')
+    if row['Link']:
+        caption.add_run(' · ')
+        hyperlink(caption,row['Link'],'Source')
+
+def chart(anchor, measures):
+    labels, values, evidence, revisions, units, limitations = zip(*measures)
+    if (not all(isinstance(v,(int,float)) and 0 < v <= 100 for v in values)
+            or abs(sum(values)-100) > .01 or set(units) != {'%'}
+            or not all(evidence + revisions + limitations)):
+        raise ValueError('Chart requires positive measured percentages, provenance and limitations')
+    canvas = Image.new('RGB',(1050,70),'white')
+    draw = ImageDraw.Draw(canvas)
+    colors = ('#547A91','#C5913D','#447D67','#6E6593')
+    start = 0
+    for i,v in enumerate(values):
+        end = start + 10*v
+        draw.rectangle((round(start),2,round(end)-1,37),fill=colors[i%len(colors)])
+        start = end
+    data = BytesIO()
+    canvas.crop((0,0,1000,40)).save(data,format='PNG')
+    data.seek(0)
+    p = add(anchor,'','PB Field')
+    p.paragraph_format.keep_with_next = True
+    p.add_run().add_picture(data,width=Pt(260))
+    legend = add(anchor,'','PB Field')
+    for i,(label,value) in enumerate(zip(labels,values)):
+        run = legend.add_run(f"{'   ' if i else ''}■ {label} {value:g}%")
+        run.font.color.rgb = RGBColor.from_string(colors[i%len(colors)][1:])
+    add(anchor,' · '.join(dict.fromkeys(evidence + revisions + limitations)),'PB Field')
+
+
+def prepare(meta, template):
+    doc = Document(template)
+    body = list(doc.element.body)
+    for element in body[4:-1]:
+        if element.tag == qn('w:p'):
+            p = Paragraph(element,doc)
+            if p.style.name.startswith('Heading'):
+                p.paragraph_format.page_break_before = False
+                continue
+            if p.text.startswith('{{'):
+                continue
+        remove(element)
+    doc.paragraphs[1].text = f"{meta['Case']} · {meta['Address']}\n{meta['Date']} · {meta['Revision']}"
+    remove(doc.paragraphs[3]._p)
+    return doc
+
+def generate(w05, output, template=TEMPLATE):
+    book = load_workbook(w05,read_only=True)
+    meta = dict(book['PB Issue'].values)
+    if set(meta) != set(META) or not all(meta.values()) or meta['Language'] != 'EN':
+        raise ValueError('Expected complete PB Issue metadata and the EN template')
+    pending = rows(book,'PB Pending',PENDING)
+    routes = rows(book,'PB Actions',ACTION_COLUMNS) if 'PB Actions' in book else []
+    actions = {}
+    pending_ids = {r['ID'] for r in pending}
+    for r in routes:
+        if (r['ID'] not in pending_ids or r['ID'] in actions or r['Mode'] not in MODES
+                or (r['Mode'] == 'External' and not r['Limitation'])):
+            raise ValueError(f"Invalid pending action route: {r['ID']}")
+        actions[r['ID']] = (r['Mode'],r['Limitation'],r['Copy text'])
+
+    codes = rows(book,'PB Codes',CODES)
+    figures = rows(book,'PB Figures',FIGURES)
+    narrative = list(book['PB Narrative'].values)[1:]
+    measures = list(book['PB Measures'].values)[1:] if 'PB Measures' in book else []
+    history = list(book['PB History'].values)[1:]
+    dr = {str(r[0]):r for r in book['Design Requirements'].values if r[0]}
+    ar = {str(r[0]) for r in book['AR Checklist'].values if isinstance(r[0],str) and r[0].startswith('AR-')}
+    p_controls = {str(r[0]) for r in book['Permit Readiness'].values if r[0]}
+    book.close()
+    for records in (pending,codes):
+        ids = [r['ID'] for r in records]
+        prefix = 'PB' if records is pending else 'CODE'
+        if not all(re.fullmatch(prefix + r'-[0-9]{2,}', i) for i in ids) or len(ids) != len(set(ids)):
+            raise ValueError('Missing or duplicate record ID')
+    for r in pending:
+        if (r['Status'] not in ('Open','Pending','In progress','Received','Verified','Closed','N/A')
+                or r['Priority'] not in ('1','2','3') or not all(r[k] for k in PENDING if k != 'Link')
+                or not validate_link(r['Link']) or (r['ID'],r['Revision'],r['Status']) not in {h[:3] for h in history}):
+            raise ValueError(f"Incomplete pending record or absent history: {r['ID']}")
+    active = sorted((r for r in pending if r['Status'] not in ('Verified','Closed','N/A')),
+                    key=lambda r:(r['Priority'],r['ID']))
+    active_ids = {r['ID'] for r in active}
+    for r in codes:
+        if (r['Jurisdiction'] != meta['Jurisdiction'] or not r['Source'] or not validate_link(r['Source'])
+                or r['Type'] not in ('Normative','Municipal correction','Design decision')
+                or r['Applicability'] not in ('Confirmed','Conditional','Validate','N/A')
+                or not all(r[k] for k in CODES[:15] if k not in ('Pending ID',))
+                or (r['Applicability'] in ('Conditional','Validate') and r['Pending ID'] not in active_ids)):
+            raise ValueError(f"Invalid code record {r['ID']}")
+        if r['Instruction'] and (not r['Verification'] or not r['Controls'] or r['DR ID'] not in dr
+                or not set(r['Controls'].split()) <= ar | p_controls
+                or dr[r['DR ID']][4:7] != (r['Instruction'],r['Verification'],r['Controls'])
+                or r['ID'] not in str(dr[r['DR ID']][3])):
+            raise ValueError(f"Unlinked design instruction {r['ID']}")
+    for f in figures:
+        if (not validate_link(f['Link']) or
+            (f['Image'] and not all(f[k] for k in ('Evidence','Revision','Units','Scale'))) or
+            (not f['Image'] and f['Pending ID'] not in active_ids)):
+            raise ValueError(f"Missing figure provenance: {f['Title']}")
+    doc = prepare(meta,template)
+    for section in doc.sections:
+        if not section.header.is_linked_to_previous:
+            section.header.paragraphs[0].runs[0].text = f"ONE O EIGHT CONSULTING  |  PROPERTY BRIEF  |  {meta['Case']}"
+        if not section.footer.is_linked_to_previous:
+            section.footer.paragraphs[0].runs[0].text = f"{meta['Case']}  |  {meta['Revision']}  |  {meta['Date']}  |  "
+
+    anchors = {p.text[2:-2]:p for p in doc.paragraphs if p.text.startswith('{{')}
+    by_heading = {p.text:p for p in doc.paragraphs if p.style.name.startswith('Heading')}
+    for heading, value in narrative:
+        p = by_heading[heading]
+        line = doc.add_paragraph(value,'PB Field')
+        p._p.addnext(line._p)
+    executive = anchors['EXEC']
+    add(executive,meta['Summary'])
+    add(executive,'◉ Evidence  →  ◇ Property Brief  →  ▣ Design Requirements  →  ▣ Architectural Design Brief  →  ▷ Plan review','PB Field')
+    status_card(executive,'G1',meta['G1'],not meta['G1'].startswith('Released'))
+    status_card(executive,'Open items',str(len(active)),bool(active))
+    if active:
+        status_card(executive,'Next priority',f"{active[0]['ID']} · {active[0]['Missing']}",True)
+    if measures:
+        chart(executive,measures)
+    code_anchor = anchors['CODES']
+    if not codes:
+        add(code_anchor,'Applicable codes remain to be established from project evidence.' if active else 'No code records in this issue.','PB Field')
+    last = None
+    for r in sorted(codes,key=lambda r:(r['System'],r['ID'])):
+        if r['System'] != last:
+            add(code_anchor,re.sub(r'^\d+ \| ','',r['System']),'Heading 2')
+            last = r['System']
+        add(code_anchor,f"{r['ID']} · {r['Title']} · {r['Applicability']}",'PB Record')
+        add(code_anchor,f"{r['Type']} · {r['Jurisdiction']} · {r['Code']} · {r['Edition']} · {r['Section']} · Table: {r['Table']} · Amendment: {r['Amendment']}",'PB Field')
+        add(code_anchor,f"Trigger: {r['Trigger']} · Basis: {r['Rationale']}",'PB Field')
+        source = add(code_anchor,f"Consulted {r['Consulted']} · {r['Evidence ID']} · ",'PB Field')
+        hyperlink(source,r['Source'],'Official source' if r['Type']=='Normative' else 'Authority lookup')
+        if r['Instruction']:
+            add(code_anchor,f"Show: {r['Instruction']}",'PB Field')
+            add(code_anchor,f"Verify: {r['Verification']} · {r['Controls']} · {r['DR ID']}"+(f" · {r['Pending ID']}" if r['Pending ID'] else ''),'PB Field')
+    p = anchors['PENDING']
+    add(p,'Property Brief Pending Items | Before closing research','Heading 2').paragraph_format.page_break_before = True
+    if not active:
+        add(p,'No open Property Brief items.','PB Field')
+    presentation = [f"**{meta['Case']} · {meta['Revision']}**",f"**G1:** {meta['G1']}",f"[Word](<{output.name}>)",
+                    f"[Barra y textos copiables](<{output.with_suffix('.actions.html').name}>)",
+                    f"**Open Property Brief items ({len(active)})**"]
+    if not active:
+        presentation.append('No open Property Brief items.')
+    infos = [details(r,meta['Case'],meta['Revision'],actions) for r in active]
+    for index,(r,info) in enumerate(zip(active,infos,strict=True)):
+        label = f"{r['ID']} · {r['Status']} · {r['Missing']}"
+        if index == 0:
+            label += ' · Next priority'
+        add(p,label,'PB Record')
+        fields = [f"{k}: {r[k]}" for k in ('Why','Evidence','Coordinator','Action')]
+        for field in fields:
+            add(p,field,'PB Field').paragraph_format.keep_with_next = field != fields[-1] or bool(r['Link'])
+        if r['Link']:
+            hyperlink(add(p,'','PB Field'),r['Link'],'Official / evidence link')
+        if info[1]:
+            add(p,f"Access / dependency: {info[1]}",'PB Field')
+        presentation.append(f"- **{label}**  \n  "+'  \n  '.join(fields)+
+                            (f"  \n  [Official / evidence link]({r['Link']})" if r['Link'] else '')+'\n\n'+action_markdown(r,info))
+    for f in figures:
+        figure(anchors[f['Slot']],f,w05.parent,doc.sections[0])
+    for anchor in anchors.values():
+        remove(anchor._p)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    doc.save(output)
+    handoff = ['DR ID\tProperty Brief ID\tEvidence\tDesign instruction\tPlanned verification\tControls\tAcceptance evidence\tApplicability']
+    for r in codes:
+        if r['DR ID']:
+            fields = (r['DR ID'],r['ID'],r['Evidence ID'],r['Instruction'],r['Verification'],r['Controls'],str(dr[r['DR ID']][8]),r['Applicability'])
+            handoff.append('\t'.join(re.sub(r'[\t\r\n]+',' ',f) for f in fields))
+    output.with_suffix('.handoff.tsv').write_text('\n'.join(handoff)+'\n',encoding='utf-8')
+    save_panel(output.with_suffix('.actions.html'),output.name,meta,active,infos)
+    output.with_suffix('.chat.md').write_text('\n\n'.join(presentation)+'\n',encoding='utf-8')
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('w05',type=Path)
+    cli.add_argument('output',type=Path)
+    cli.add_argument('--template',type=Path,default=TEMPLATE)
+    args = cli.parse_args()
+    generate(args.w05,args.output,args.template)
