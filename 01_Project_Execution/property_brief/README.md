@@ -13,6 +13,8 @@ python scripts/property_brief.py /ruta/privada/W05.xlsx /ruta/privada/Property_B
 
 El generador lee el W05 y produce el Word, el Markdown para presentar en chat, un panel HTML local y un TSV para el Architectural Design Brief. Abrir el HTML junto al Word. El botón copia la solicitud que se puede pegar en el chat de OOE. Antes de entregar el Markdown, sustituir sus rutas relativas por los enlaces de los archivos entregados. Conservar la evidencia, el libro y las salidas del expediente en la carpeta privada autorizada.
 
+El Word usa emojis a color en portada, resumen, etapas, capítulos, imágenes de evidencia, requisitos, fuentes y pendientes. Los estados también se identifican por escrito. Los emojis se incrustan en el Word para que se conserven al renderizarlo como PDF.
+
 ## Campos del W05
 
 Los encabezados del código son el esquema de entrada. Las secciones de G1 se alimentan así:

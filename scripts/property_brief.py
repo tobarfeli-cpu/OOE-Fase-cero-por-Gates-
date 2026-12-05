@@ -56,21 +56,52 @@ def hyperlink(p, url, label):
 def remove(element):
     element.getparent().remove(element)
 
-def add(p, text, style=None):
-    return p.insert_paragraph_before(text, style)
+CHAPTER_ICONS = {
+    '1': 'property', '2': 'planning', '3': 'envelope', '4': 'codes',
+    '5': 'plans', '6': 'hazard', '7': 'constraints', '8': 'risks', '9': 'sources',
+}
+SUBSECTION_ICONS = {
+    'Jurisdiction and Agency Contacts': 'contacts',
+    'Existing Improvements Inventory': 'improvements',
+    'Certificate of Occupancy Record': 'occupancy',
+    'Evidence checklist and active item': 'evidence',
+}
+FIGURE_ICONS = {'ENVELOPE': 'envelope', 'PLANS': 'plans', 'MAPS': 'planning'}
+STATUS_ICONS = {
+    'Open': 'pending', 'Pending': 'pending', 'In progress': 'action', 'Received': 'received',
+    'Confirmed': 'verified', 'Conditional': 'hazard', 'Validate': 'review', 'N/A': 'note',
+}
+FIELD_ICONS = {'Why': 'why', 'Evidence': 'evidence', 'Coordinator': 'contacts', 'Action': 'action'}
 
-def status_card(p, label, value, open_status):
+
+def add_emoji(paragraph, name, *, prefix=False):
+    run = paragraph.add_run()
+    image = run.add_picture(str(TEMPLATE.parent / 'emoji' / f'{name}.png'), width=Pt(12))
+    image._inline.docPr.set('descr', name.replace('_', ' '))
+    run.add_text(' ')
+    if prefix and len(paragraph.runs) > 1:
+        paragraph.runs[0]._r.addprevious(run._r)
+
+
+def add(p, text, style=None, icon=None):
+    line = p.insert_paragraph_before(text, style)
+    if icon:
+        add_emoji(line, icon, prefix=True)
+    return line
+
+
+def status_card(p, label, value, icon):
     line = add(p, '', 'PB Field')
-    symbol = line.add_run('◆  ' if open_status else '●  ')
-    symbol.font.color.rgb = RGBColor.from_string('9A5A00' if open_status else '23764B')
+    add_emoji(line, icon)
     line.add_run(label + ' · ').bold = True
     line.add_run(value)
 
+
 def figure(p, row, case_path, section):
     if not row['Image']:
-        add(p, f"{row['Title']} · {row['Pending ID']}", 'PB Field')
+        add(p, f"{row['Title']} · {row['Pending ID']}", 'PB Field', 'pending')
         return
-    title = add(p, row['Title'], 'Heading 2')
+    title = add(p, row['Title'], 'Heading 2', FIGURE_ICONS[row['Slot']])
     title.paragraph_format.page_break_before = True
     imgpath = (case_path / row['Image']).resolve()
     if not imgpath.is_relative_to(case_path.resolve()):
@@ -83,7 +114,7 @@ def figure(p, row, case_path, section):
     drawing.paragraph_format.keep_with_next = True
     drawing.alignment = WD_ALIGN_PARAGRAPH.CENTER
     drawing.add_run().add_picture(str(imgpath), width=int(min(width, height*w/h)))
-    caption = add(p, ' · '.join(row[k] for k in ('Evidence','Revision','Units','Scale','Condition') if row[k]), 'PB Field')
+    caption = add(p, ' · '.join(row[k] for k in ('Evidence','Revision','Units','Scale','Condition') if row[k]), 'PB Field', 'evidence')
     if row['Link']:
         caption.add_run(' · ')
         hyperlink(caption,row['Link'],'Source')
@@ -112,7 +143,7 @@ def chart(anchor, measures):
     for i,(label,value) in enumerate(zip(labels,values)):
         run = legend.add_run(f"{'   ' if i else ''}■ {label} {value:g}%")
         run.font.color.rgb = RGBColor.from_string(colors[i%len(colors)][1:])
-    add(anchor,' · '.join(dict.fromkeys(evidence + revisions + limitations)),'PB Field')
+    add(anchor,' · '.join(dict.fromkeys(evidence + revisions + limitations)),'PB Field','metrics')
 
 
 def prepare(meta, template):
@@ -198,13 +229,25 @@ def generate(w05, output, template=TEMPLATE):
         p = by_heading[heading]
         line = doc.add_paragraph(value,'PB Field')
         p._p.addnext(line._p)
+    for name,p in by_heading.items():
+        chapter = name.partition(' | ')[0]
+        add_emoji(p, SUBSECTION_ICONS.get(name, CHAPTER_ICONS.get(chapter, 'appendix')), prefix=True)
+    add_emoji(doc.paragraphs[0], 'brief', prefix=True)
+    add_emoji(doc.paragraphs[2], 'summary', prefix=True)
     executive = anchors['EXEC']
-    add(executive,meta['Summary'])
-    add(executive,'◉ Evidence  →  ◇ Property Brief  →  ▣ Design Requirements  →  ▣ Architectural Design Brief  →  ▷ Plan review','PB Field')
-    status_card(executive,'G1',meta['G1'],not meta['G1'].startswith('Released'))
-    status_card(executive,'Open items',str(len(active)),bool(active))
+    add(executive,meta['Summary'],icon='note')
+    process = add(executive, '', 'PB Field')
+    stages = [('evidence','Evidence'), ('brief','Property Brief'), ('handoff','Design Requirements'),
+              ('plans','Architectural Design Brief'), ('review','Plan review')]
+    for index,(icon,label) in enumerate(stages):
+        if index:
+            process.add_run('  →  ')
+        add_emoji(process, icon)
+        process.add_run(label)
+    status_card(executive,'G1',meta['G1'],'verified' if meta['G1'].startswith('Released') else 'pending')
+    status_card(executive,'Open items',str(len(active)),'pending' if active else 'verified')
     if active:
-        status_card(executive,'Next priority',f"{active[0]['ID']} · {active[0]['Missing']}",True)
+        status_card(executive,'Next priority',f"{active[0]['ID']} · {active[0]['Missing']}",'priority')
     if measures:
         chart(executive,measures)
     code_anchor = anchors['CODES']
@@ -213,20 +256,20 @@ def generate(w05, output, template=TEMPLATE):
     last = None
     for r in sorted(codes,key=lambda r:(r['System'],r['ID'])):
         if r['System'] != last:
-            add(code_anchor,re.sub(r'^\d+ \| ','',r['System']),'Heading 2')
+            add(code_anchor,re.sub(r'^\d+ \| ','',r['System']),'Heading 2','codes')
             last = r['System']
-        add(code_anchor,f"{r['ID']} · {r['Title']} · {r['Applicability']}",'PB Record')
+        add(code_anchor,f"{r['ID']} · {r['Title']} · {r['Applicability']}",'PB Record',STATUS_ICONS[r['Applicability']])
         add(code_anchor,f"{r['Type']} · {r['Jurisdiction']} · {r['Code']} · {r['Edition']} · {r['Section']} · Table: {r['Table']} · Amendment: {r['Amendment']}",'PB Field')
-        add(code_anchor,f"Trigger: {r['Trigger']} · Basis: {r['Rationale']}",'PB Field')
-        source = add(code_anchor,f"Consulted {r['Consulted']} · {r['Evidence ID']} · ",'PB Field')
+        add(code_anchor,f"Trigger: {r['Trigger']} · Basis: {r['Rationale']}",'PB Field','why')
+        source = add(code_anchor,f"Consulted {r['Consulted']} · {r['Evidence ID']} · ",'PB Field','sources')
         hyperlink(source,r['Source'],'Official source' if r['Type']=='Normative' else 'Authority lookup')
         if r['Instruction']:
-            add(code_anchor,f"Show: {r['Instruction']}",'PB Field')
-            add(code_anchor,f"Verify: {r['Verification']} · {r['Controls']} · {r['DR ID']}"+(f" · {r['Pending ID']}" if r['Pending ID'] else ''),'PB Field')
+            add(code_anchor,f"Show: {r['Instruction']}",'PB Field','plans')
+            add(code_anchor,f"Verify: {r['Verification']} · {r['Controls']} · {r['DR ID']}"+(f" · {r['Pending ID']}" if r['Pending ID'] else ''),'PB Field','review')
     p = anchors['PENDING']
-    add(p,'Property Brief Pending Items | Before closing research','Heading 2').paragraph_format.page_break_before = True
+    add(p,'Property Brief Pending Items | Before closing research','Heading 2','pending').paragraph_format.page_break_before = True
     if not active:
-        add(p,'No open Property Brief items.','PB Field')
+        add(p,'No open Property Brief items.','PB Field','verified')
     presentation = [f"**{meta['Case']} · {meta['Revision']}**",f"**G1:** {meta['G1']}",f"[Word](<{output.name}>)",
                     f"[Barra y textos copiables](<{output.with_suffix('.actions.html').name}>)",
                     f"**Open Property Brief items ({len(active)})**"]
@@ -237,14 +280,14 @@ def generate(w05, output, template=TEMPLATE):
         label = f"{r['ID']} · {r['Status']} · {r['Missing']}"
         if index == 0:
             label += ' · Next priority'
-        add(p,label,'PB Record')
+        add(p,label,'PB Record','priority' if index == 0 else STATUS_ICONS[r['Status']])
         fields = [f"{k}: {r[k]}" for k in ('Why','Evidence','Coordinator','Action')]
-        for field in fields:
-            add(p,field,'PB Field').paragraph_format.keep_with_next = field != fields[-1] or bool(r['Link'])
+        for key,field in zip(FIELD_ICONS,fields):
+            add(p,field,'PB Field',FIELD_ICONS[key]).paragraph_format.keep_with_next = field != fields[-1] or bool(r['Link'])
         if r['Link']:
-            hyperlink(add(p,'','PB Field'),r['Link'],'Official / evidence link')
+            hyperlink(add(p,'','PB Field','sources'),r['Link'],'Official / evidence link')
         if info[1]:
-            add(p,f"Access / dependency: {info[1]}",'PB Field')
+            add(p,f"Access / dependency: {info[1]}",'PB Field','external')
         presentation.append(f"- **{label}**  \n  "+'  \n  '.join(fields)+
                             (f"  \n  [Official / evidence link]({r['Link']})" if r['Link'] else '')+'\n\n'+action_markdown(r,info))
     for f in figures:
