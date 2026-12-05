@@ -28,3 +28,7 @@ La puesta en marcha interna se completó el 1 de diciembre de 2026 con la verifi
 ## Cómo retomar el trabajo
 
 Escribe «siguiente» en el chat de OOE. Codex consulta los registros, elige la primera tarea que puede avanzar y deja el resultado en la ficha correspondiente. Si falta una intervención de Felipe, le indica la acción concreta y la evidencia que hace falta. Para incorporar un documento que todavía carece de registro, usa «Nueva revisión de calidad» y añade su nombre o referencia.
+
+## G1 Property Brief · candidato hacia V4
+
+El [módulo Property Brief](01_Project_Execution/property_brief/README.md) genera el informe Word, la presentación en chat y el inventario de acciones desde el W05 designado. Consulta las instrucciones G1 antes de cerrar una investigación. Felipe decide el avance del expediente.
