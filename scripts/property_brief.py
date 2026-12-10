@@ -1,6 +1,10 @@
 """Generate the G1 Word and chat presentation from one read-only W05."""
 import argparse
+from contextlib import closing
+import os
 import re
+import shutil
+import tempfile
 from property_brief_actions import ACTION_COLUMNS, MODES, action_markdown, details, save_panel
 from io import BytesIO
 from pathlib import Path
@@ -23,12 +27,112 @@ CODES = ('ID','System','Title','Type','Jurisdiction','Code','Edition','Section',
          'Verification','Controls','DR ID','Evidence ID','Pending ID')
 FIGURES = ('Slot','Title','Image','Evidence','Revision','Units','Scale','Link','Condition','Pending ID')
 META = ('Case','Revision','Date','Language','Jurisdiction','G1','Address','Scope','Summary')
+OUTPUT_SUFFIXES = ('.docx', '.handoff.tsv', '.actions.html', '.chat.md')
+
+
+def cell_text(value):
+    return '' if value is None else str(value).strip()
+
+
+def design_requirements(book):
+    stream = iter(book['Design Requirements'].values)
+    header = next(stream, ())
+    if len(header) < 9:
+        raise ValueError('Design Requirements needs a header with at least nine columns')
+    records, locations = {}, {}
+    for row_number, row in enumerate(stream, 2):
+        if not any(cell_text(value) for value in row):
+            continue
+        if len(row) < 9 or not cell_text(row[0]):
+            raise ValueError(f'Incomplete Design Requirements row {row_number}')
+        record = tuple(cell_text(value) for value in row)
+        identifier = record[0]
+        if identifier in records:
+            raise ValueError(
+                f'Duplicate Design Requirements ID {identifier}: '
+                f'rows {locations[identifier]} and {row_number}'
+            )
+        records[identifier] = record
+        locations[identifier] = row_number
+    return records
+
+
+def code_identifiers(source):
+    return set(re.findall(r'(?<![\w-])CODE-[0-9]{2,}(?![\w-])', source))
+
+
+def output_paths(output):
+    return (output,) + tuple(output.with_suffix(suffix) for suffix in OUTPUT_SUFFIXES[1:])
+
+
+def validate_output_paths(output, protected):
+    if output.suffix.lower() != '.docx':
+        raise ValueError('The Property Brief output must have a .docx extension')
+    for target in output_paths(output):
+        if target.is_symlink() or (target.exists() and not target.is_file()):
+            raise ValueError(f'Output must be a regular file, not a link or directory: {target}')
+        for source in protected:
+            if (target.resolve() == source.resolve()
+                    or (target.exists() and source.exists() and target.samefile(source))):
+                raise ValueError(f'Output must not replace an input file: {target}')
+
+
+def commit_outputs(output, render):
+    """Stage the complete set; restore earlier files on a handled publication failure."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f'.{output.stem}-', dir=output.parent))
+    preserve_staging = False
+    try:
+        staged_output = staging / output.name
+        render(staged_output)
+        staged_paths = output_paths(staged_output)
+        if not all(path.is_file() and path.stat().st_size for path in staged_paths):
+            raise ValueError('The staged Property Brief output set is incomplete')
+        targets = output_paths(output)
+        backups = {}
+        backup_dir = staging / 'previous'
+        backup_dir.mkdir()
+        for staged, target in zip(staged_paths, targets, strict=True):
+            if target.is_symlink() or (target.exists() and not target.is_file()):
+                raise ValueError(f'Output must be a regular file: {target}')
+            if target.exists():
+                backup = backup_dir / target.name
+                shutil.copy2(target, backup)
+                shutil.copymode(target, staged)
+                backups[target] = backup
+        published = []
+        try:
+            for staged, target in zip(staged_paths, targets, strict=True):
+                os.replace(staged, target)
+                published.append(target)
+        except BaseException as error:
+            # Keep recoverable originals if a second failure prevents rollback.
+            preserve_staging = True
+            failures = []
+            for target in reversed(published):
+                try:
+                    if target in backups:
+                        os.replace(backups[target], target)
+                    else:
+                        target.unlink(missing_ok=True)
+                except Exception as rollback_error:
+                    failures.append(f'{target.name}: {rollback_error}')
+            if failures:
+                raise RuntimeError(
+                    f'Output publication and recovery failed; backups retained at {staging}. '
+                    + '; '.join(failures)
+                ) from error
+            preserve_staging = False
+            raise
+    finally:
+        if not preserve_staging:
+            shutil.rmtree(staging, ignore_errors=True)
 
 def rows(book, sheet, columns):
     stream = iter(book[sheet].values)
     if tuple(next(stream)) != columns:
         raise ValueError(f'Unexpected fields in {sheet}')
-    return [dict(zip(columns, (str(v).strip() if v is not None else '' for v in row)))
+    return [dict(zip(columns, (cell_text(v) for v in row)))
             for row in stream if any(v is not None for v in row)]
 
 def validate_link(url):
@@ -163,29 +267,29 @@ def prepare(meta, template):
     return doc
 
 def generate(w05, output, template=TEMPLATE):
-    book = load_workbook(w05,read_only=True)
-    meta = dict(book['PB Issue'].values)
-    if set(meta) != set(META) or not all(meta.values()) or meta['Language'] != 'EN':
-        raise ValueError('Expected complete PB Issue metadata and the EN template')
-    pending = rows(book,'PB Pending',PENDING)
-    routes = rows(book,'PB Actions',ACTION_COLUMNS) if 'PB Actions' in book else []
-    actions = {}
-    pending_ids = {r['ID'] for r in pending}
-    for r in routes:
-        if (r['ID'] not in pending_ids or r['ID'] in actions or r['Mode'] not in MODES
-                or (r['Mode'] == 'External' and not r['Limitation'])):
-            raise ValueError(f"Invalid pending action route: {r['ID']}")
-        actions[r['ID']] = (r['Mode'],r['Limitation'],r['Copy text'])
+    validate_output_paths(output, (w05, template))
+    with closing(load_workbook(w05,read_only=True)) as book:
+        meta = dict(book['PB Issue'].values)
+        if set(meta) != set(META) or not all(meta.values()) or meta['Language'] != 'EN':
+            raise ValueError('Expected complete PB Issue metadata and the EN template')
+        pending = rows(book,'PB Pending',PENDING)
+        routes = rows(book,'PB Actions',ACTION_COLUMNS) if 'PB Actions' in book else []
+        actions = {}
+        pending_ids = {r['ID'] for r in pending}
+        for r in routes:
+            if (r['ID'] not in pending_ids or r['ID'] in actions or r['Mode'] not in MODES
+                    or (r['Mode'] == 'External' and not r['Limitation'])):
+                raise ValueError(f"Invalid pending action route: {r['ID']}")
+            actions[r['ID']] = (r['Mode'],r['Limitation'],r['Copy text'])
 
-    codes = rows(book,'PB Codes',CODES)
-    figures = rows(book,'PB Figures',FIGURES)
-    narrative = list(book['PB Narrative'].values)[1:]
-    measures = list(book['PB Measures'].values)[1:] if 'PB Measures' in book else []
-    history = list(book['PB History'].values)[1:]
-    dr = {str(r[0]):r for r in book['Design Requirements'].values if r[0]}
-    ar = {str(r[0]) for r in book['AR Checklist'].values if isinstance(r[0],str) and r[0].startswith('AR-')}
-    p_controls = {str(r[0]) for r in book['Permit Readiness'].values if r[0]}
-    book.close()
+        codes = rows(book,'PB Codes',CODES)
+        figures = rows(book,'PB Figures',FIGURES)
+        narrative = list(book['PB Narrative'].values)[1:]
+        measures = list(book['PB Measures'].values)[1:] if 'PB Measures' in book else []
+        history = list(book['PB History'].values)[1:]
+        dr = design_requirements(book)
+        ar = {str(r[0]) for r in book['AR Checklist'].values if isinstance(r[0],str) and r[0].startswith('AR-')}
+        p_controls = {str(r[0]) for r in book['Permit Readiness'].values if r[0]}
     for records in (pending,codes):
         ids = [r['ID'] for r in records]
         prefix = 'PB' if records is pending else 'CODE'
@@ -206,16 +310,26 @@ def generate(w05, output, template=TEMPLATE):
                 or not all(r[k] for k in CODES[:15] if k not in ('Pending ID',))
                 or (r['Applicability'] in ('Conditional','Validate') and r['Pending ID'] not in active_ids)):
             raise ValueError(f"Invalid code record {r['ID']}")
+        if r['DR ID'] and r['DR ID'] not in dr:
+            raise ValueError(f"Unknown Design Requirements ID {r['DR ID']} for {r['ID']}")
+        if r['DR ID'] and r['ID'] not in code_identifiers(dr[r['DR ID']][3]):
+            raise ValueError(f"Unlinked design instruction {r['ID']}: no exact CODE reference in {r['DR ID']}")
+        if r['DR ID'] and dr[r['DR ID']][4:7] != (r['Instruction'],r['Verification'],r['Controls']):
+            raise ValueError(f"Unlinked design instruction {r['ID']}: fields differ from {r['DR ID']}")
         if r['Instruction'] and (not r['Verification'] or not r['Controls'] or r['DR ID'] not in dr
-                or not set(r['Controls'].split()) <= ar | p_controls
-                or dr[r['DR ID']][4:7] != (r['Instruction'],r['Verification'],r['Controls'])
-                or r['ID'] not in str(dr[r['DR ID']][3])):
+                or not set(r['Controls'].split()) <= ar | p_controls):
             raise ValueError(f"Unlinked design instruction {r['ID']}")
     for f in figures:
         if (not validate_link(f['Link']) or
             (f['Image'] and not all(f[k] for k in ('Evidence','Revision','Units','Scale'))) or
             (not f['Image'] and f['Pending ID'] not in active_ids)):
             raise ValueError(f"Missing figure provenance: {f['Title']}")
+    # Validate and prepare the handoff before any output file is written.
+    handoff = ['DR ID\tProperty Brief ID\tEvidence\tDesign instruction\tPlanned verification\tControls\tAcceptance evidence\tApplicability']
+    for r in codes:
+        if r['DR ID']:
+            fields = (r['DR ID'],r['ID'],r['Evidence ID'],r['Instruction'],r['Verification'],r['Controls'],dr[r['DR ID']][8],r['Applicability'])
+            handoff.append('\t'.join(re.sub(r'[\t\r\n]+',' ',field) for field in fields))
     doc = prepare(meta,template)
     for section in doc.sections:
         if not section.header.is_linked_to_previous:
@@ -294,16 +408,12 @@ def generate(w05, output, template=TEMPLATE):
         figure(anchors[f['Slot']],f,w05.parent,doc.sections[0])
     for anchor in anchors.values():
         remove(anchor._p)
-    output.parent.mkdir(parents=True,exist_ok=True)
-    doc.save(output)
-    handoff = ['DR ID\tProperty Brief ID\tEvidence\tDesign instruction\tPlanned verification\tControls\tAcceptance evidence\tApplicability']
-    for r in codes:
-        if r['DR ID']:
-            fields = (r['DR ID'],r['ID'],r['Evidence ID'],r['Instruction'],r['Verification'],r['Controls'],str(dr[r['DR ID']][8]),r['Applicability'])
-            handoff.append('\t'.join(re.sub(r'[\t\r\n]+',' ',f) for f in fields))
-    output.with_suffix('.handoff.tsv').write_text('\n'.join(handoff)+'\n',encoding='utf-8')
-    save_panel(output.with_suffix('.actions.html'),output.name,meta,active,infos)
-    output.with_suffix('.chat.md').write_text('\n\n'.join(presentation)+'\n',encoding='utf-8')
+    def render(staged):
+        doc.save(staged)
+        staged.with_suffix('.handoff.tsv').write_text('\n'.join(handoff)+'\n',encoding='utf-8')
+        save_panel(staged.with_suffix('.actions.html'),output.name,meta,active,infos)
+        staged.with_suffix('.chat.md').write_text('\n\n'.join(presentation)+'\n',encoding='utf-8')
+    commit_outputs(output, render)
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)

@@ -36,3 +36,30 @@ Los encabezados del código son el esquema de entrada. Las secciones de G1 se al
 5. Mantén G1 según la decisión documentada de Felipe. Continúa por la primera acción autorizada y formula una sola pregunta si una decisión de Felipe es indispensable.
 
 La revisión de integración de V4 queda sujeta a verificar la aplicación en un W05 operativo y documentar la decisión de Felipe.
+
+## Validaciones del traspaso
+
+La primera fila de **Design Requirements** es el encabezado. Las primeras nueve columnas conservan este orden: `DR ID`, tema, aplicabilidad, fuente o decisión, instrucción de diseño, verificación prevista, controles, responsable y evidencia de aceptación. Se admiten columnas adicionales después de estas. Las filas totalmente vacías se omiten; una fila poblada debe tener ID y al menos nueve columnas.
+
+- Los DR ID deben ser únicos. Se eliminan espacios exteriores para cotejarlos y cualquier duplicado detiene la generación con el ID y las dos filas que deben conciliarse.
+- Toda referencia DR no vacía en PB Codes debe existir, incluso cuando la instrucción esté vacía. La instrucción, verificación y controles deben coincidir entre ambos registros también en ese caso. La fuente del DR debe contener el ID CODE completo: `CODE-01` no coincide con `CODE-010`. Se admiten varias referencias completas separadas por espacios, comas, punto y coma o barras.
+- Una evidencia de aceptación no aportada se exporta como campo vacío, nunca como el texto `None`. El borrador puede generarse con ese vacío; la ausencia sigue pendiente de documentar y verificar en el W05. No se inventa evidencia ni se modifica un estado de cierre o G1.
+- El traspaso TSV se prepara y valida antes de guardar las salidas. Los controles AR/P y la instrucción y verificación mantienen sus comprobaciones de correspondencia.
+
+## Emisión y conservación de salidas
+
+Usar una ruta con extensión `.docx` y un nombre de revisión nuevo para conservar el historial. El generador prepara DOCX, TSV, HTML y Markdown completos en una carpeta temporal dentro del directorio de salida. Solo después publica los cuatro archivos con sus nombres definitivos. Los enlaces conservan esos nombres.
+
+Si una escritura o publicación produce un error capturado, se retiran los archivos nuevos y se restauran las salidas anteriores que ya se hubieran sustituido. Las salidas existentes se respaldan antes de publicar y se conservan sus permisos. Si la restauración también falla, se conserva la carpeta temporal con los respaldos y el error indica dónde recuperarlos. Este mecanismo no garantiza una transacción indivisible entre cuatro archivos frente a una interrupción abrupta del proceso o del sistema; ejecutar una generación a la vez por destino.
+
+Se rechazan destinos que sean enlaces o directorios, y los que coincidan con el W05 o la plantilla, incluidos enlaces físicos. El W05 se abre solo para lectura y se cierra también cuando falla una validación. La generación no registra decisiones de Gate.
+
+## Pruebas de regresión
+
+Con las dependencias declaradas instaladas, ejecutar desde la raíz:
+
+```bash
+python -B -m unittest discover -s tests -v
+```
+
+Las pruebas del Property Brief usan datos TEST_ONLY y la plantilla del repositorio. Cubren los cuatro defectos de integridad, los rechazos existentes, la salida completa y la recuperación frente a fallos de escritura/publicación. La CI instala las mismas dependencias antes de ejecutarlas. La interacción del portapapeles del panel sigue requiriendo una comprobación en navegador.
