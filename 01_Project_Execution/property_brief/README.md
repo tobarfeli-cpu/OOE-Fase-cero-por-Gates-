@@ -1,6 +1,8 @@
 # G1 Property Brief · candidato hacia OOE IPD V4
 
-Esta revisión incorpora la estructura del ensayo DRAFT09 al flujo de G1. Felipe Tobar conserva la decisión de avance. El informe presenta evidencia y pendientes del W05 designado del expediente.
+Esta revisión conserva la definición técnica de Property Brief DRAFT08 contenida en DRAFT09 TEST_ONLY. La mejora de presentación usa tablas, gráficos, imágenes y emojis cuando ayudan a documentar el contenido, sin reducir requisitos, fuentes, cálculos, limitaciones ni pendientes. Felipe Tobar conserva la decisión de avance. El informe presenta evidencia y pendientes del W05 designado del expediente.
+
+La instrucción de Felipe del 10 de diciembre de 2026 queda desarrollada en [Presentación y preparación de pendientes](PRESENTACION_Y_PENDIENTES.md): ChatGPT investiga primero y solicita la intervención necesaria un ítem por vez, con enlace, instrucciones detalladas y texto copiable.
 
 ## Generación
 
@@ -11,9 +13,17 @@ python -m pip install -r 01_Project_Execution/property_brief/requirements.txt
 python scripts/property_brief.py /ruta/privada/W05.xlsx /ruta/privada/Property_Brief.docx
 ```
 
-El generador lee el W05 y produce el Word, el Markdown para presentar en chat, un panel HTML local y un TSV para el Architectural Design Brief. Abrir el HTML junto al Word. El botón copia la solicitud que se puede pegar en el chat de OOE. Antes de entregar el Markdown, sustituir sus rutas relativas por los enlaces de los archivos entregados. Conservar la evidencia, el libro y las salidas del expediente en la carpeta privada autorizada.
+Por defecto, la ficha de chat y del panel muestra el primer pendiente activo según prioridad e ID. Si Felipe difiere expresamente ese ítem, registrar esa indicación y seleccionar el siguiente pendiente activo que pueda avanzar. Por ejemplo, si `PB-02` sigue activo:
 
-El Word usa emojis a color en portada, resumen, etapas, capítulos, imágenes de evidencia, requisitos, fuentes y pendientes. Los estados también se identifican por escrito. Los emojis se incrustan en el Word para que se conserven al renderizarlo como PDF.
+```bash
+python scripts/property_brief.py /ruta/privada/W05.xlsx /ruta/privada/Property_Brief_REV01.docx --pending-id PB-02
+```
+
+La llamada Python equivalente admite `generate(w05, output, pending_id='PB-02')`; `pending_id=None` conserva la selección por defecto. La opción solo selecciona la ficha presentada: no cambia prioridades, estados, historial, W05 ni decisiones de Gate. El Word conserva todos los pendientes activos. Un ID inexistente o que ya no está activo se rechaza. La constancia de haber diferido el ítem se conserva durante el trabajo del expediente; el generador no la escribe por seleccionar otro ID.
+
+El generador lee el W05 y produce el Word, el Markdown para presentar en chat, un panel HTML local y un TSV para el Architectural Design Brief. El Word conserva el inventario completo de pendientes activos, y el W05 conserva sus registros e historial. El chat y el panel guían la atención de un ítem por vez; el panel permite consultar el inventario en un bloque desplegable. Abrir el HTML junto al Word. Sus controles permiten copiar datos o textos preparados; el inicio de una investigación ya autorizada no depende de que Felipe pulse un botón. Antes de entregar el Markdown, sustituir sus rutas relativas por los enlaces de los archivos entregados. Conservar la evidencia, el libro y las salidas del expediente en la carpeta privada autorizada.
+
+El Word usa emojis a color en portada, resumen, etapas, capítulos, imágenes de evidencia, requisitos, fuentes y pendientes. Los estados también se identifican por escrito. Los emojis se incrustan en el Word para que se conserven al renderizarlo como PDF. Las tablas y gráficos mantienen datos, unidades, procedencia y limitaciones; un gráfico de ensayo no sustituye la evidencia del expediente.
 
 ## Campos del W05
 
@@ -25,15 +35,22 @@ Los encabezados del código son el esquema de entrada. Las secciones de G1 se al
 - **PB Measures**. Opcional. Etiqueta, porcentaje, evidencia, revisión, unidades y limitación. Incluir solo porcentajes medidos sobre una base común que sumen 100.
 - **PB Codes y Design Requirements**. Registrar disposiciones por sistema, emitir su ID estable y documentar jurisdicción, fuente, aplicabilidad, ubicación y control AR/P. Mantener el vínculo Property Brief → Design Requirements Register → Architectural Design Brief → revisión del plano.
 - **PB Pending y PB History**. Registrar cada pendiente por ID, prioridad 1–3, estado, motivo, evidencia, coordinador, acción y enlace. Agregar una fila al historial con ID, revisión y estado por cambio. Mantener el pasado y verificar cierres con evidencia.
-- **PB Actions**. Opcional para libros existentes. Columnas `ID, Mode, Limitation, Copy text`. Usar `Research` cuando ChatGPT pueda avanzar con fuentes autorizadas. Usar `External` cuando haga falta acceso, evidencia de campo, una solicitud formal o una intervención profesional. En ese caso registrar el motivo de la limitación, la ruta oficial en PB Pending y los datos exactos para copiar, por ejemplo una consulta por APN. Si aún no hay ruta, avisar en la presentación y dejar la acción registrada. El modo describe el próximo paso, sin cambiar el estado del pendiente.
+- **PB Actions**. Opcional para libros existentes. Columnas `ID, Mode, Limitation, Copy text`. Usar `Research` cuando ChatGPT pueda avanzar con fuentes autorizadas. Usar `External` cuando haga falta acceso, evidencia de campo, una solicitud formal o una intervención profesional. Para presentar una intervención de Felipe, registrar una limitación explícita, un texto copiable explícito y la ruta oficial en `PB Pending.Link`, además de la guía vigente descrita a continuación. Una etiqueta `External` por sí sola no acredita el intento previo. Si aún no hay ruta o datos suficientes, conservar la investigación como trabajo de ChatGPT. El modo describe el próximo paso, sin cambiar el estado del pendiente.
+- **PB Guidance**. Hoja opcional del mismo W05, con columnas exactas `ID, Revision, Checked on, Sources checked, Attempt, Result, Steps, Return evidence`. Mantener una fila vigente por ID de pendiente. `Revision` debe coincidir con la revisión de ese registro en PB Pending; `Checked on` usa fecha ISO `AAAA-MM-DD`. Registrar las fuentes o archivos revisados, la búsqueda o comprobación realizada y el resultado realmente observado. `Steps` contiene al menos dos líneas no vacías de instrucciones específicas, separadas por saltos de línea dentro de la celda. `Return evidence` indica el dato o archivo concreto que Felipe debe aportar. Conservar los intentos y revisiones anteriores en el historial y las evidencias del expediente.
+
+La guía vigente y completa, el enlace y el texto copiable permiten presentar la intervención cuando la ruta es `External`. Una guía ausente, incompleta o de otra revisión no impide producir un borrador; mantiene el ítem en investigación de ChatGPT y evita presentar una solicitud incompleta a Felipe. La generación no realiza búsquedas ni escribe estas hojas: muestra lo registrado y comprueba su estructura. ChatGPT debe verificar las fuentes y el resultado antes de registrarlos.
 
 ## Instrucciones para el chat de OOE
 
-1. Lee el W05 del expediente. Usa emoji y texto para mostrar el paso actual y los estados, por ejemplo 🔎 investigación, 📎 evidencia documental, ⚠️ pendiente y ✅ verificado cuando el registro lo respalde.
-2. Antes de cerrar la investigación, presenta expediente, revisión, Word, estado G1 y el inventario completo. Destaca la prioridad y muestra ID, estado, motivo, evidencia, coordinador, acción y enlace en cada pendiente. Indica explícitamente cuando no queden abiertos.
-3. En cada fila con ruta `Research`, muestra **🤖 Desarrollar con ChatGPT** y el bloque de solicitud. Cuando el usuario seleccione o pegue esa solicitud, intenta resolver el pendiente con las fuentes autorizadas, registra lo obtenido en el W05 y vuelve a presentar el inventario. No envíes solicitudes externas sin autorización.
-4. En cada fila `External`, explica por qué debe conseguirse la información, muestra **Abrir fuente** en la barra y ofrece burbujas copiables con los datos exactos. Si el chat solo admite Markdown, usa una barra de enlaces en una línea y bloques de texto.
-5. Mantén G1 según la decisión documentada de Felipe. Continúa por la primera acción autorizada y formula una sola pregunta si una decisión de Felipe es indispensable.
+1. Lee el W05 y la última constancia del expediente. Identifica etapa, revisión y fuentes. Revisa tanto los pendientes registrados como la cobertura de los capítulos y apéndices requeridos. Usa emoji y texto: 🔎 investigación, 📎 evidencia, ⚠️ pendiente y ✅ verificado solo cuando el registro lo respalde.
+2. Intenta resolver cada pendiente con los documentos disponibles y las fuentes oficiales autorizadas antes de pedir ayuda. Registra fecha, fuentes consultadas, consulta, resultado y evidencia. La ruta `Research` inicia trabajo de ChatGPT dentro del alcance; no exige una confirmación adicional de Felipe.
+3. Cuando el intento no resuelva el dato o se confirme una barrera de acceso o intervención, muestra **un solo ítem**: qué falta, por qué importa, qué se revisó y cuál fue el límite. Presenta una barra con el enlace pertinente, pasos detallados y una burbuja con los datos exactos para copiar. Solicita un único dato o archivo de retorno. El [protocolo completo](PRESENTACION_Y_PENDIENTES.md) define el contenido de esa ficha.
+4. Espera la respuesta o evidencia antes de pedir el siguiente ítem. Si Felipe indica «siguiente» y el anterior no se ha resuelto, consérvalo abierto, registra que se difiere y su efecto, y continúa por la siguiente acción autorizada. Usa `--pending-id` para presentar el siguiente pendiente activo sin repetir el primero diferido ni alterar su prioridad o estado. Conserva el inventario completo en el Word y en el W05.
+5. Verifica el resultado recibido, prepara su incorporación al expediente y conserva el historial de revisión. Mantén G1 según la decisión documentada de Felipe y las aprobaciones profesionales según el alcance. No envíes solicitudes externas sin autorización.
+
+El enlace debe corresponder a una fuente o procedimiento realmente localizado por ChatGPT; el generador valida su formato, no su vigencia ni su contenido. Si no se conoce una ruta oficial verificable, declarar la limitación y continuar buscando una alternativa; nunca inventar la URL ni instrucciones de una pantalla no observada.
+
+El contador de PB Pending representa **pendientes registrados**. Cero registros abiertos no demuestra que todos los requisitos estén cubiertos. Antes de entregar el Property Brief, ChatGPT coteja el contenido con la definición DRAFT08 conservada en DRAFT09, identifica la cobertura y declara sus limitaciones. Antes de presentarlo como completo, cada contenido aplicable debe tener su dato/evidencia o un N/A fundamentado. Una omisión se registra como pendiente en el mismo W05. El generador no sustituye esta revisión por requisito.
 
 La revisión de integración de V4 queda sujeta a verificar la aplicación en un W05 operativo y documentar la decisión de Felipe.
 
@@ -62,4 +79,4 @@ Con las dependencias declaradas instaladas, ejecutar desde la raíz:
 python -B -m unittest discover -s tests -v
 ```
 
-Las pruebas del Property Brief usan datos TEST_ONLY y la plantilla del repositorio. Cubren los cuatro defectos de integridad, los rechazos existentes, la salida completa y la recuperación frente a fallos de escritura/publicación. La CI instala las mismas dependencias antes de ejecutarlas. La interacción del portapapeles del panel sigue requiriendo una comprobación en navegador.
+Las pruebas del Property Brief usan datos TEST_ONLY y la plantilla del repositorio. Cubren los cuatro defectos de integridad, los rechazos existentes, la salida completa y la recuperación frente a fallos de escritura/publicación. También comprueban conservación de campos y orden al presentar tablas, selección de un ítem, guía vigente antes de pedir ayuda, burbujas copiables y el conteo de pendientes sin certificar cobertura. La CI instala las mismas dependencias antes de ejecutarlas. La [verificación de esta revisión](VALIDACION_PRESENTACION.md) documenta resultados y límites; la interacción real del portapapeles sigue requiriendo una comprobación en navegador.

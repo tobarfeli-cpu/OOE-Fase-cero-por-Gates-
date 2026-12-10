@@ -1,11 +1,12 @@
 """Generate the G1 Word and chat presentation from one read-only W05."""
 import argparse
 from contextlib import closing
+from datetime import date
 import os
 import re
 import shutil
 import tempfile
-from property_brief_actions import ACTION_COLUMNS, MODES, action_markdown, details, save_panel
+from property_brief_actions import ACTION_COLUMNS, GUIDE_COLUMNS, MODES, action_markdown, details, save_panel
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -201,12 +202,47 @@ def status_card(p, label, value, icon):
     line.add_run(value)
 
 
+def field_table(anchor, records):
+    """Present source fields without shortening their text or splitting rows."""
+    table = anchor.part.document.add_table(rows=1, cols=2)
+    table.style = 'Table Grid'
+    table.autofit = False
+    section = anchor.part.document.sections[0]
+    width = section.page_width - section.left_margin - section.right_margin
+    table.columns[0].width = Pt(118)
+    table.columns[1].width = width - Pt(118)
+    table.rows[0].cells[0].text = 'Field'
+    table.rows[0].cells[1].text = 'Recorded information'
+    header = OxmlElement('w:tblHeader')
+    table.rows[0]._tr.get_or_add_trPr().append(header)
+    for label, value, url in records:
+        cells = table.add_row().cells
+        cells[0].text = label
+        if url:
+            hyperlink(cells[1].paragraphs[0], url, value or url)
+        else:
+            cells[1].text = value
+    for index, row in enumerate(table.rows):
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+        for column, cell in enumerate(row.cells):
+            cell.width = table.columns[column].width
+            for paragraph in cell.paragraphs:
+                paragraph.paragraph_format.space_after = Pt(3)
+                paragraph.paragraph_format.keep_with_next = index < len(table.rows) - 1
+                for run in paragraph.runs:
+                    run.font.name = 'Arial'
+                    run.font.size = Pt(9)
+                    run.bold = index == 0
+    anchor._p.addprevious(table._tbl)
+    return table
+
+
 def figure(p, row, case_path, section):
     if not row['Image']:
         add(p, f"{row['Title']} · {row['Pending ID']}", 'PB Field', 'pending')
         return
     title = add(p, row['Title'], 'Heading 2', FIGURE_ICONS[row['Slot']])
-    title.paragraph_format.page_break_before = True
+    title.paragraph_format.keep_with_next = True
     imgpath = (case_path / row['Image']).resolve()
     if not imgpath.is_relative_to(case_path.resolve()):
         raise ValueError('Evidence images must be inside the W05 folder')
@@ -266,7 +302,7 @@ def prepare(meta, template):
     remove(doc.paragraphs[3]._p)
     return doc
 
-def generate(w05, output, template=TEMPLATE):
+def generate(w05, output, template=TEMPLATE, pending_id=None):
     validate_output_paths(output, (w05, template))
     with closing(load_workbook(w05,read_only=True)) as book:
         meta = dict(book['PB Issue'].values)
@@ -281,6 +317,19 @@ def generate(w05, output, template=TEMPLATE):
                     or (r['Mode'] == 'External' and not r['Limitation'])):
                 raise ValueError(f"Invalid pending action route: {r['ID']}")
             actions[r['ID']] = (r['Mode'],r['Limitation'],r['Copy text'])
+
+        guidance = {}
+        for r in rows(book,'PB Guidance',GUIDE_COLUMNS) if 'PB Guidance' in book else []:
+            if r['ID'] not in pending_ids or r['ID'] in guidance:
+                raise ValueError(f"Unknown or duplicate PB Guidance ID: {r['ID']}")
+            if r['Checked on']:
+                try:
+                    checked = date.fromisoformat(r['Checked on'])
+                except ValueError as error:
+                    raise ValueError(f"Invalid PB Guidance date for {r['ID']}; use YYYY-MM-DD") from error
+                if checked.isoformat() != r['Checked on']:
+                    raise ValueError(f"Invalid PB Guidance date for {r['ID']}; use YYYY-MM-DD")
+            guidance[r['ID']] = r
 
         codes = rows(book,'PB Codes',CODES)
         figures = rows(book,'PB Figures',FIGURES)
@@ -303,6 +352,8 @@ def generate(w05, output, template=TEMPLATE):
     active = sorted((r for r in pending if r['Status'] not in ('Verified','Closed','N/A')),
                     key=lambda r:(r['Priority'],r['ID']))
     active_ids = {r['ID'] for r in active}
+    if pending_id is not None and pending_id not in active_ids:
+        raise ValueError(f'Chosen pending item is not active: {pending_id}')
     for r in codes:
         if (r['Jurisdiction'] != meta['Jurisdiction'] or not r['Source'] or not validate_link(r['Source'])
                 or r['Type'] not in ('Normative','Municipal correction','Design decision')
@@ -339,10 +390,11 @@ def generate(w05, output, template=TEMPLATE):
 
     anchors = {p.text[2:-2]:p for p in doc.paragraphs if p.text.startswith('{{')}
     by_heading = {p.text:p for p in doc.paragraphs if p.style.name.startswith('Heading')}
+    narrative_cursor = {heading:p._p for heading,p in by_heading.items()}
     for heading, value in narrative:
-        p = by_heading[heading]
         line = doc.add_paragraph(value,'PB Field')
-        p._p.addnext(line._p)
+        narrative_cursor[heading].addnext(line._p)
+        narrative_cursor[heading] = line._p
     for name,p in by_heading.items():
         chapter = name.partition(' | ')[0]
         add_emoji(p, SUBSECTION_ICONS.get(name, CHAPTER_ICONS.get(chapter, 'appendix')), prefix=True)
@@ -350,6 +402,8 @@ def generate(w05, output, template=TEMPLATE):
     add_emoji(doc.paragraphs[2], 'summary', prefix=True)
     executive = anchors['EXEC']
     add(executive,meta['Summary'],icon='note')
+    field_table(executive, [(key,cell_text(meta[key]),'') for key in
+                           ('Case','Address','Jurisdiction','Scope','Revision','Date')])
     process = add(executive, '', 'PB Field')
     stages = [('evidence','Evidence'), ('brief','Property Brief'), ('handoff','Design Requirements'),
               ('plans','Architectural Design Brief'), ('review','Plan review')]
@@ -359,7 +413,9 @@ def generate(w05, output, template=TEMPLATE):
         add_emoji(process, icon)
         process.add_run(label)
     status_card(executive,'G1',meta['G1'],'verified' if meta['G1'].startswith('Released') else 'pending')
-    status_card(executive,'Open items',str(len(active)),'pending' if active else 'verified')
+    status_card(executive,'Registered open items',str(len(active)),'pending' if active else 'note')
+    add(executive,'The registered item count does not certify complete Property Brief content coverage. '
+        'Check applicable requirements, evidence and justified N/A items before delivery.','PB Field','review')
     if active:
         status_card(executive,'Next priority',f"{active[0]['ID']} · {active[0]['Missing']}",'priority')
     if measures:
@@ -373,37 +429,39 @@ def generate(w05, output, template=TEMPLATE):
             add(code_anchor,re.sub(r'^\d+ \| ','',r['System']),'Heading 2','codes')
             last = r['System']
         add(code_anchor,f"{r['ID']} · {r['Title']} · {r['Applicability']}",'PB Record',STATUS_ICONS[r['Applicability']])
-        add(code_anchor,f"{r['Type']} · {r['Jurisdiction']} · {r['Code']} · {r['Edition']} · {r['Section']} · Table: {r['Table']} · Amendment: {r['Amendment']}",'PB Field')
-        add(code_anchor,f"Trigger: {r['Trigger']} · Basis: {r['Rationale']}",'PB Field','why')
-        source = add(code_anchor,f"Consulted {r['Consulted']} · {r['Evidence ID']} · ",'PB Field','sources')
-        hyperlink(source,r['Source'],'Official source' if r['Type']=='Normative' else 'Authority lookup')
-        if r['Instruction']:
-            add(code_anchor,f"Show: {r['Instruction']}",'PB Field','plans')
-            add(code_anchor,f"Verify: {r['Verification']} · {r['Controls']} · {r['DR ID']}"+(f" · {r['Pending ID']}" if r['Pending ID'] else ''),'PB Field','review')
+        field_table(code_anchor, [(key,r[key],r[key] if key == 'Source' else '')
+                                  for key in CODES if key not in ('ID','Title','Applicability')])
     p = anchors['PENDING']
-    add(p,'Property Brief Pending Items | Before closing research','Heading 2','pending').paragraph_format.page_break_before = True
+    add(p,'Property Brief Pending Items | Before closing research','Heading 2','pending').paragraph_format.keep_with_next = True
     if not active:
-        add(p,'No open Property Brief items.','PB Field','verified')
+        add(p,'No open Property Brief items are registered. Content coverage still requires review.','PB Field','note')
     presentation = [f"**{meta['Case']} · {meta['Revision']}**",f"**G1:** {meta['G1']}",f"[Word](<{output.name}>)",
                     f"[Barra y textos copiables](<{output.with_suffix('.actions.html').name}>)",
-                    f"**Open Property Brief items ({len(active)})**"]
+                    f"**Pendientes registrados abiertos: {len(active)}**",
+                    'El total cuenta registros; no certifica que el Property Brief esté completo. '
+                    'El Word conserva el inventario y el W05 conserva el historial.']
     if not active:
-        presentation.append('No open Property Brief items.')
-    infos = [details(r,meta['Case'],meta['Revision'],actions) for r in active]
+        presentation.append('No hay pendientes abiertos registrados. ChatGPT debe cotejar la cobertura '
+                            'de los requisitos aplicables antes de presentar el informe.')
+    infos = [details(r,meta['Case'],meta['Revision'],actions,guidance) for r in active]
     for index,(r,info) in enumerate(zip(active,infos,strict=True)):
         label = f"{r['ID']} · {r['Status']} · {r['Missing']}"
         if index == 0:
             label += ' · Next priority'
         add(p,label,'PB Record','priority' if index == 0 else STATUS_ICONS[r['Status']])
-        fields = [f"{k}: {r[k]}" for k in ('Why','Evidence','Coordinator','Action')]
-        for key,field in zip(FIELD_ICONS,fields):
-            add(p,field,'PB Field',FIELD_ICONS[key]).paragraph_format.keep_with_next = field != fields[-1] or bool(r['Link'])
-        if r['Link']:
-            hyperlink(add(p,'','PB Field','sources'),r['Link'],'Official / evidence link')
-        if info[1]:
-            add(p,f"Access / dependency: {info[1]}",'PB Field','external')
-        presentation.append(f"- **{label}**  \n  "+'  \n  '.join(fields)+
-                            (f"  \n  [Official / evidence link]({r['Link']})" if r['Link'] else '')+'\n\n'+action_markdown(r,info))
+        records = [(key,r[key],r[key] if key == 'Link' else '')
+                   for key in PENDING if key not in ('ID','Status','Missing')]
+        if r['ID'] in actions:
+            records.extend(zip(('Route','Access / dependency','Copy text'),actions[r['ID']],('','','')))
+        if r['ID'] in guidance:
+            records.extend((key,guidance[r['ID']][key],'') for key in GUIDE_COLUMNS if key != 'ID')
+        field_table(p,records)
+    focus = next((i for i,r in enumerate(active) if r['ID'] == pending_id),0)
+    display_order = ([focus] + [i for i in range(len(active)) if i != focus]) if active else []
+    display_active = [active[i] for i in display_order]
+    display_infos = [infos[i] for i in display_order]
+    if display_active:
+        presentation.append(action_markdown(display_active[0],display_infos[0]))
     for f in figures:
         figure(anchors[f['Slot']],f,w05.parent,doc.sections[0])
     for anchor in anchors.values():
@@ -411,7 +469,7 @@ def generate(w05, output, template=TEMPLATE):
     def render(staged):
         doc.save(staged)
         staged.with_suffix('.handoff.tsv').write_text('\n'.join(handoff)+'\n',encoding='utf-8')
-        save_panel(staged.with_suffix('.actions.html'),output.name,meta,active,infos)
+        save_panel(staged.with_suffix('.actions.html'),output.name,meta,display_active,display_infos)
         staged.with_suffix('.chat.md').write_text('\n\n'.join(presentation)+'\n',encoding='utf-8')
     commit_outputs(output, render)
 
@@ -420,5 +478,6 @@ if __name__ == '__main__':
     cli.add_argument('w05',type=Path)
     cli.add_argument('output',type=Path)
     cli.add_argument('--template',type=Path,default=TEMPLATE)
+    cli.add_argument('--pending-id',help='Show one chosen active item without changing its status or priority')
     args = cli.parse_args()
-    generate(args.w05,args.output,args.template)
+    generate(args.w05,args.output,args.template,args.pending_id)

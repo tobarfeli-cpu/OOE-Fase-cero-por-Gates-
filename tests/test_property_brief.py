@@ -18,6 +18,7 @@ import unittest
 from unittest.mock import patch
 
 from docx import Document
+from docx.oxml.ns import qn
 from PIL import Image
 
 
@@ -27,6 +28,11 @@ SPEC = importlib.util.spec_from_file_location("property_brief_under_test", SCRIP
 brief = importlib.util.module_from_spec(SPEC)
 with patch.object(sys, "path", [str(SCRIPT.parent), *sys.path]):
     SPEC.loader.exec_module(brief)
+
+
+def word_text(path):
+    """Read body text in document order, including tables and hyperlink labels."""
+    return "\n".join(node.text or "" for node in Document(path).element.body.iter(qn("w:t")))
 
 
 class Sheet:
@@ -120,10 +126,10 @@ class PropertyBriefTests(unittest.TestCase):
     def set_code(self, name, value):
         self.sheets["PB Codes"][1][self.sheets["PB Codes"][0].index(name)] = value
 
-    def deliver(self):
+    def deliver(self, **options):
         book = Book(copy.deepcopy(self.sheets))
         with patch.object(brief, "load_workbook", return_value=book):
-            brief.generate(self.w05, self.output)
+            brief.generate(self.w05, self.output, **options)
         return book
 
     def output_state(self):
@@ -151,20 +157,24 @@ class PropertyBriefTests(unittest.TestCase):
         self.assert_input_unchanged()
 
     def test_valid_generation_produces_four_linked_outputs_and_keeps_input(self):
+        template_before = brief.TEMPLATE.read_bytes()
         book = self.deliver()
         self.assertTrue(book.closed)
         self.assertEqual(set(self.output_state()), {p.name for p in self.paths()})
-        text = "\n".join(p.text for p in Document(self.output).paragraphs)
+        text = word_text(self.output)
         chat = self.output.with_suffix(".chat.md").read_text(encoding="utf-8")
         panel = self.output.with_suffix(".actions.html").read_text(encoding="utf-8")
         for content in (text, chat, panel):
-            for marker in ("OOE-PR18-TEST_ONLY", "REV00_TEST_ONLY", "OPEN - pending Felipe decision - TEST_ONLY", "PB-01", "PB-02"):
+            for marker in ("OOE-PR18-TEST_ONLY", "REV00_TEST_ONLY", "OPEN - pending Felipe decision - TEST_ONLY", "PB-01"):
                 self.assertIn(marker, content)
+        for content in (text, panel):
+            self.assertIn("PB-02", content)
+        self.assertNotIn("PB-02", chat, "The chat must concentrate on one pending item")
         self.assertIn(self.output.name, chat)
         self.assertIn(self.output.with_suffix(".actions.html").name, chat)
         self.assertIn(self.output.name, panel)
-        self.assertIn("Desarrollar con ChatGPT", chat)
-        self.assertIn("Synthetic field evidence required", panel)
+        self.assertIn("Investigación de ChatGPT", chat)
+        self.assertNotIn("Solicitud para ChatGPT", chat)
         handoff = self.handoff_rows()
         self.assertEqual(len(handoff), 1)
         row = handoff[0]
@@ -172,22 +182,163 @@ class PropertyBriefTests(unittest.TestCase):
             self.assertEqual(row[field], expected)
             self.assertIn(expected, text)
         self.assert_input_unchanged()
+        self.assertEqual(brief.TEMPLATE.read_bytes(), template_before)
 
     def test_no_open_pending_items_does_not_release_g1(self):
         self.sheets["PB Pending"] = self.sheets["PB Pending"][:1]
         self.sheets["PB Actions"] = self.sheets["PB Actions"][:1]
         self.sheets["PB History"] = self.sheets["PB History"][:1]
         self.deliver()
-        word = "\n".join(p.text for p in Document(self.output).paragraphs)
+        word = word_text(self.output)
         chat = self.output.with_suffix(".chat.md").read_text(encoding="utf-8")
         panel = self.output.with_suffix(".actions.html").read_text(encoding="utf-8")
         for content in (word, chat, panel):
             self.assertIn("OPEN - pending Felipe decision - TEST_ONLY", content)
             self.assertNotIn("Released", content)
-        self.assertIn("No open Property Brief items.", word)
-        self.assertIn("Open Property Brief items (0)", chat)
-        self.assertIn("0 abiertos", panel)
+        self.assertIn("registered", word.lower())
+        self.assertIn("coverage", word.lower())
+        self.assertIn("No hay pendientes abiertos registrados.", chat)
+        self.assertIn("no certifica", chat)
+        self.assertIn("completo", chat)
+        self.assertIn("No hay pendientes abiertos registrados.", panel)
         self.assertEqual(len(self.handoff_rows()), 1)
+        self.assert_input_unchanged()
+
+    def complete_guidance(self, identifier="PB-02"):
+        guide = {
+            "ID": identifier, "Revision": "REV00_TEST_ONLY", "Checked on": "2026-12-10",
+            "Sources checked": "Synthetic W05 and https://example.invalid/external",
+            "Attempt": "Searched the TEST_ONLY record index using the known identifier.",
+            "Result": "Synthetic records require an account to retrieve the requested PDF.",
+            "Steps": "1. Open the synthetic record page.\n2. Search the known TEST_ONLY identifier.",
+            "Return evidence": "Return the synthetic PDF or a screenshot of the search result.",
+        }
+        self.sheets["PB Guidance"] = [list(brief.GUIDE_COLUMNS), [guide[key] for key in brief.GUIDE_COLUMNS]]
+        return guide
+
+    def test_table_presentation_preserves_input_content_links_and_evidence_image(self):
+        self.deliver()
+        document = Document(self.output)
+        text = word_text(self.output)
+        self.assertTrue(document.tables, "Comparable source fields should have a table presentation")
+        metadata = dict(self.sheets["PB Issue"])
+        for key in ("Case", "Revision", "Date", "Jurisdiction", "G1", "Address", "Scope", "Summary"):
+            with self.subTest(metadata=key):
+                self.assertIn(str(metadata[key]), text)
+        for sheet in ("PB Pending", "PB Actions", "PB Codes"):
+            for row in self.sheets[sheet][1:]:
+                for value in row:
+                    if value is not None and str(value):
+                        with self.subTest(sheet=sheet, value=value):
+                            self.assertIn(str(value), text)
+        links = {relationship.target_ref for relationship in document.part.rels.values()
+                 if relationship.is_external}
+        self.assertIn("https://example.invalid/design", links)
+        self.assertIn("https://example.invalid/research", links)
+        self.assertIn("https://example.invalid/external", links)
+        self.assertIn("https://example.invalid/evidence", links)
+        images = [relationship.target_part.blob for relationship in document.part.rels.values()
+                  if relationship.reltype.endswith('/image')]
+        self.assertIn((self.root / "evidence.png").read_bytes(), images)
+        row = self.handoff_rows()[0]
+        self.assertEqual(row, {
+            "DR ID": "DR-TEST-01", "Property Brief ID": "CODE-01", "Evidence": "EV-TEST-01",
+            "Design instruction": self.sheets["Design Requirements"][1][4],
+            "Planned verification": self.sheets["Design Requirements"][1][5],
+            "Controls": "AR-04 P05", "Acceptance evidence": "EV-TEST-01 / synthetic sheet",
+            "Applicability": "Confirmed",
+        })
+        self.assert_input_unchanged()
+
+    def test_multiple_narrative_rows_keep_their_original_order(self):
+        first = "FIRST: Existing structure inventory TEST_ONLY."
+        second = "SECOND: Distinct construction limitation TEST_ONLY."
+        self.sheets["PB Narrative"].extend([
+            ["1 | Property Snapshot", first], ["1 | Property Snapshot", second],
+        ])
+        self.deliver()
+        text = word_text(self.output)
+        self.assertLess(text.index(self.sheets["PB Narrative"][1][1]), text.index(first))
+        self.assertLess(text.index(first), text.index(second))
+        self.assert_input_unchanged()
+
+    def test_chosen_active_item_changes_only_chat_focus_not_word_inventory(self):
+        self.deliver(pending_id="PB-02")
+        text = word_text(self.output)
+        chat = self.output.with_suffix(".chat.md").read_text(encoding="utf-8")
+        panel = self.output.with_suffix(".actions.html").read_text(encoding="utf-8")
+        self.assertIn("PB-02", chat)
+        self.assertNotIn("PB-01", chat)
+        for marker in ("PB-01", "PB-02"):
+            self.assertIn(marker, text)
+            self.assertIn(marker, panel)
+        self.assertLess(text.index("PB-01"), text.index("PB-02"))
+        self.assertIn("OPEN - pending Felipe decision - TEST_ONLY", chat)
+        self.assert_input_unchanged()
+
+    def test_unknown_or_closed_focus_is_rejected_without_replacing_delivery(self):
+        before = self.old_delivery()
+        with self.assertRaisesRegex(ValueError, "not active"):
+            self.deliver(pending_id="PB-99")
+        self.sheets["PB Pending"][1][1] = "Closed"
+        self.sheets["PB History"][1][2] = "Closed"
+        with self.assertRaisesRegex(ValueError, "not active"):
+            self.deliver(pending_id="PB-01")
+        self.assertEqual(self.output_state(), before)
+        self.assert_input_unchanged()
+
+    def test_current_complete_guidance_enables_one_documented_external_request(self):
+        guide = self.complete_guidance()
+        self.deliver(pending_id="PB-02")
+        chat = self.output.with_suffix(".chat.md").read_text(encoding="utf-8")
+        text = word_text(self.output)
+        self.assertIn("Información por obtener", chat)
+        self.assertNotIn("PB-01", chat)
+        self.assertIn("https://example.invalid/external", chat)
+        self.assertIn("TEST_ONLY external data", chat)
+        for name in ("Checked on", "Sources checked", "Attempt", "Result", "Return evidence"):
+            self.assertIn(guide[name], chat)
+            self.assertIn(guide[name], text)
+        for step in guide["Steps"].splitlines():
+            self.assertIn(step, chat)
+            self.assertIn(step, text)
+        self.assert_input_unchanged()
+
+    def test_stale_or_empty_guidance_allows_draft_but_keeps_research_with_chatgpt(self):
+        for revision, attempt in (("REV_OLDER_TEST_ONLY", "Previous query"), ("REV00_TEST_ONLY", "")):
+            with self.subTest(revision=revision, attempt=attempt):
+                self.complete_guidance()
+                self.sheets["PB Guidance"][1][brief.GUIDE_COLUMNS.index("Revision")] = revision
+                self.sheets["PB Guidance"][1][brief.GUIDE_COLUMNS.index("Attempt")] = attempt
+                self.deliver(pending_id="PB-02")
+                chat = self.output.with_suffix(".chat.md").read_text(encoding="utf-8")
+                self.assertIn("Investigación de ChatGPT", chat)
+                self.assertNotIn("Información por obtener", chat)
+                self.assertNotIn("Datos para copiar", chat)
+                self.assertIn(revision, word_text(self.output))
+                self.assert_input_unchanged()
+
+    def test_invalid_guidance_id_or_date_is_rejected_before_publication(self):
+        for kind in ("unknown", "duplicate", "bad-date"):
+            with self.subTest(kind=kind):
+                self.complete_guidance()
+                if kind == "unknown":
+                    self.sheets["PB Guidance"][1][0] = "PB-99"
+                elif kind == "duplicate":
+                    self.sheets["PB Guidance"].append(list(self.sheets["PB Guidance"][1]))
+                else:
+                    self.sheets["PB Guidance"][1][brief.GUIDE_COLUMNS.index("Checked on")] = "2026-02-30"
+                self.assert_rejected("PB Guidance")
+
+    def test_after_recorded_verification_the_next_open_item_becomes_focus(self):
+        self.sheets["PB Pending"][1][1] = "Verified"
+        self.sheets["PB History"].append(["PB-01", "REV00_TEST_ONLY", "Verified"])
+        self.deliver()
+        chat = self.output.with_suffix(".chat.md").read_text(encoding="utf-8")
+        self.assertIn("PB-02", chat)
+        self.assertNotIn("PB-01", chat)
+        self.assertIn("Pendientes registrados abiertos: 1", chat)
+        self.assertIn("OPEN - pending Felipe decision - TEST_ONLY", chat)
         self.assert_input_unchanged()
 
     def test_duplicate_dr_reports_id_and_both_rows_before_output(self):
