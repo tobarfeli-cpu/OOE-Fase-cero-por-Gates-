@@ -28,3 +28,9 @@ La puesta en marcha interna se completó el 1 de diciembre de 2026 con la verifi
 ## Cómo retomar el trabajo
 
 Escribe «siguiente» en el chat de OOE. Codex consulta los registros, elige la primera tarea que puede avanzar y deja el resultado en la ficha correspondiente. Si falta una intervención de Felipe, le indica la acción concreta y la evidencia que hace falta. Para incorporar un documento que todavía carece de registro, usa «Nueva revisión de calidad» y añade su nombre o referencia.
+
+## G1 Property Brief · candidato hacia V4
+
+El [módulo Property Brief](01_Project_Execution/property_brief/README.md) genera el informe Word, la presentación en chat y el inventario de acciones desde el W05 designado. Consulta las instrucciones G1 antes de cerrar una investigación. Felipe decide el avance del expediente.
+
+La [instrucción de presentación y pendientes](01_Project_Execution/property_brief/PRESENTACION_Y_PENDIENTES.md), documentada el 10 de diciembre de 2026, conserva la definición técnica y usa tablas, gráficos e imágenes con sus fuentes, más emojis acompañados de texto. Durante la preparación, ChatGPT revisa la cobertura y trata de resolver cada faltante antes de solicitar ayuda. Cuando necesita a Felipe, presenta un solo ítem con el intento y la limitación registrados, enlace pertinente, instrucciones detalladas, texto copiable y evidencia de retorno. El inventario completo permanece en el informe y el W05; el conteo de pendientes registrados no certifica completitud ni libera G1.
