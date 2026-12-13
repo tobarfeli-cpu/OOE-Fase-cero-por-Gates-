@@ -5,16 +5,16 @@ from datetime import date
 import json
 from pathlib import Path
 
-from w05_boe_address_demo import diagnose_address, diagnose_street_drainage
+from w05_boe_address_demo import PROCEDURE_EVIDENCE, diagnose_procedure
 from w05_boe_reconciliation_dashboard import render_dashboard
 
 
-DEMONSTRATIONS = (diagnose_address, diagnose_street_drainage)
+DEFAULT_PROCEDURES = ('LA-BOE-03', 'LA-BOE-04')
 DISPOSITIONS = {'required', 'not_required', 'modified', 'clarification'}
 
 
-def _snapshot(path, cutoff, revision):
-    reports = [diagnose(path, cutoff, test_only=True) for diagnose in DEMONSTRATIONS]
+def _snapshot(path, cutoff, revision, procedure_ids):
+    reports = [diagnose_procedure(path, cutoff, identifier, test_only=True) for identifier in procedure_ids]
     metadata = ('project', 'jurisdiction', 'w05_sha256')
     snapshot = {key: reports[0][key] for key in metadata}
     if any(report[key] != snapshot[key] for report in reports for key in metadata):
@@ -23,11 +23,15 @@ def _snapshot(path, cutoff, revision):
     return snapshot
 
 
-def reconcile_revisions(before_path, after_path, cutoff, response, *, test_only=False):
+def reconcile_revisions(before_path, after_path, cutoff, response, *, procedure_ids=DEFAULT_PROCEDURES,
+                        test_only=False):
     if test_only is not True or response.get('kind') != 'SYNTHETIC_AUTHORITY_RESPONSE':
         raise ValueError('An explicit TEST_ONLY synthetic response is required')
-    before = _snapshot(before_path, cutoff, 'before')
-    after = _snapshot(after_path, cutoff, 'after')
+    if (not procedure_ids or len(set(procedure_ids)) != len(procedure_ids)
+            or any(identifier not in PROCEDURE_EVIDENCE for identifier in procedure_ids)):
+        raise ValueError('Select one or more distinct synthetic W05 procedures')
+    before = _snapshot(before_path, cutoff, 'before', procedure_ids)
+    after = _snapshot(after_path, cutoff, 'after', procedure_ids)
     context_keys = ('project', 'jurisdiction')
     if any(before[key] != after[key] for key in context_keys):
         raise ValueError('Revisions must share the project and jurisdiction')
@@ -56,9 +60,10 @@ def reconcile_revisions(before_path, after_path, cutoff, response, *, test_only=
         disposition = item['disposition'] if item else None
         if disposition == 'required' and current == 'EXCLUDED_IN_SIMULATION':
             classification = 'CONFLICT_REQUIRES_QA'
-        elif disposition == 'required':
-            classification = ('EXPECTED_CONFIRMED_IN_FIXTURE' if current == 'POTENTIAL_REVIEW'
-                              else 'NEW_IN_FIXTURE')
+        elif disposition == 'required' and current == 'POTENTIAL_REVIEW':
+            classification = 'EXPECTED_CONFIRMED_IN_FIXTURE'
+        elif disposition == 'required' and current is None:
+            classification = 'NEW_IN_FIXTURE'
         elif disposition == 'not_required':
             classification = 'NOT_REQUIRED_IN_FIXTURE'
         elif disposition == 'modified':
@@ -88,10 +93,12 @@ def main():
     parser.add_argument('--cutoff', type=date.fromisoformat, required=True)
     parser.add_argument('--test-only', action='store_true', required=True)
     parser.add_argument('--format', choices=('json', 'html'), default='json')
+    parser.add_argument('--procedure', action='append', choices=PROCEDURE_EVIDENCE,
+                        help='Select a procedure; repeat to evaluate several')
     args = parser.parse_args()
     response = json.loads(args.response_fixture.read_text(encoding='utf-8'))
     report = reconcile_revisions(args.before_workbook, args.after_workbook, args.cutoff, response,
-                                 test_only=args.test_only)
+                                 procedure_ids=args.procedure or DEFAULT_PROCEDURES, test_only=args.test_only)
     print(render_dashboard(report) if args.format == 'html' else json.dumps(report, indent=2, ensure_ascii=False))
 
 

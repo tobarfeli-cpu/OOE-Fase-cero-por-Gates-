@@ -10,6 +10,7 @@ from openpyxl import load_workbook
 from test_w05_boe_street_drainage_demo import CUTOFF, write_street_drainage_w05
 from w05_boe_reconciliation_demo import reconcile_revisions
 from w05_boe_reconciliation_dashboard import render_dashboard
+from w05_boe_address_demo import PROCEDURE_EVIDENCE
 
 
 def write_revisions(before, after):
@@ -116,6 +117,22 @@ class ReconciliationDemoTests(unittest.TestCase):
         ):
             with self.subTest(items=items), self.assertRaises(ValueError):
                 self.reconcile(dict(self.response, items=items))
+
+    def test_selected_procedures_distinguish_unresolved_from_new(self):
+        report = reconcile_revisions(self.before, self.after, CUTOFF, self.response,
+                                     procedure_ids=tuple(PROCEDURE_EVIDENCE), test_only=True)
+        rows = {row['procedure_id']: row for row in report['differences']}
+        self.assertEqual(set(rows), set(PROCEDURE_EVIDENCE))
+        self.assertEqual(rows['LA-BOE-17']['current_applicability'], 'INSUFFICIENT_INFORMATION')
+        self.assertEqual(rows['LA-BOE-17']['comparison'], 'CLARIFICATION_REQUIRED')
+        self.assertEqual(rows['LA-BOE-04']['comparison'], 'NOT_REQUIRED_IN_FIXTURE')
+        self.assertEqual(render_dashboard(report).count('data-item='), 5)
+
+    def test_rejects_invalid_procedure_selection(self):
+        for selection in ((), ('LA-BOE-03', 'LA-BOE-03'), ('LA-BOE-05',)):
+            with self.subTest(selection=selection), self.assertRaisesRegex(ValueError, 'distinct'):
+                reconcile_revisions(self.before, self.after, CUTOFF, self.response,
+                                    procedure_ids=selection, test_only=True)
 
     def test_dashboard_preserves_trace_and_escapes_fixture_text(self):
         self.response['items'][2]['reason'] = '<img src=x onerror=alert(1)>'

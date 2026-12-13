@@ -55,3 +55,17 @@ python -B scripts/w05_boe_reconciliation_demo.py antes.xlsx despues.xlsx respues
 ```
 
 Abrir el HTML en el navegador. Buscar por ítem o combinar los filtros de comparación y cambio de aplicabilidad. Abrir «Ver evidencia» en una fila para consultar las dos revisiones, Evidence IDs, hoja y fila, fuente BOE y referencia de la respuesta ficticia. Las huellas de las dos revisiones se muestran al pie de la tabla. La salida JSON se conserva como predeterminada. El dashboard lee el diagnóstico y no crea un registro operativo adicional.
+
+### Cobertura de las cinco reglas con W05 sintético
+
+El lector admite selección explícita de 03, 04, 11, 13 y 17. Cada regla requiere la presencia documentada de su ítem CSW y el hecho declarado en el catálogo. Los casos se basan en hallazgos sintéticos «Yes» o «No» con referencia y estado verificado. Una fila ausente deja el dato desconocido.
+
+| Ítem | Evidencia de CSW | Evidencia del hecho |
+|---|---|---|
+| 03 · Dirección | SIM-CSW-03 | SIM-SCOPE o SIM-ADDRESS |
+| 04 · Descarga a calle | SIM-CSW-04 | SIM-STREET-DRAINAGE |
+| 11 · Bicicletas en derecho de vía | SIM-CSW-11 | SIM-BICYCLE-ROW |
+| 13 · Descarga a servidumbre pluvial | SIM-CSW-13 | SIM-STORM-DRAIN-EASEMENT |
+| 17 · Cauces | SIM-CSW-17 | SIM-WATERCOURSE |
+
+Para evaluar un ítem, pasar `--procedure LA-BOE-11` al lector de demostración. En el comparador, repetir `--procedure` por cada ítem que deba evaluarse en las dos revisiones. La selección predeterminada sigue siendo 03 y 04. Si el fixture requiere un ítem evaluado con evidencia insuficiente, el dashboard pide aclaración. Un ítem requerido que queda fuera de la selección se muestra como nuevo en la comparación.
