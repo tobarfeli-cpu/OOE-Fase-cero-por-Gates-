@@ -74,7 +74,7 @@ def read_property_brief(path, cutoff, *, test_only=False):
                 sheets[title] = table(book[name], title, fields, errors)
     control = {row.get('Field'): row.get('Value') for row in sheets.get('Project Control', [])}
     issue = {row['Field']: row['Value'] for row in sheets.get('PB Issue', [])}
-    report['source_revision'] = issue.get('Revision') or control.get('Mode') or control.get('Current issue') or ''
+    report['source_revision'] = issue.get('Revision') or control.get('Current issue') or control.get('Mode') or ''
     # Keep compound parcel identity verbatim when the source combines address and APNs.
     report['context']['apn'] = control.get('APN') or control.get('Address/APN') or ''
     report['source_rows'] = sheets
