@@ -24,3 +24,23 @@ La revisión QA valida el respaldo del diagnóstico. Una simulación puede suste
 | Evidencia admisible en el día exacto de vencimiento | Evaluar el dato dentro del corte. |
 
 Las fechas opcionales vacías siguen admitidas en los fixtures sintéticos. Si se suministra una fecha, se comprueba el formato, su relación con el corte y la coherencia del intervalo. Un uso operativo exigiría acordar los campos de fecha obligatorios y validar un expediente autorizado. El próximo ensayo debe incluir cambio de alcance y una respuesta de autoridad identificada como fixture, con registro de diferencias e historial.
+
+## Ensayo de reevaluación y conciliación
+
+El [ensayo de conciliación](../../scripts/w05_boe_reconciliation_demo.py) lee dos versiones sintéticas del mismo W05. La descarga a calle de 04 pasa de candidata a excluida, mientras la condición de dirección de 03 permanece igual. El diagnóstico conserva las dos huellas, los resultados por revisión y sus referencias de evidencia. La respuesta de prueba identifica proyecto, jurisdicción y huella de la versión evaluada.
+
+| Diferencia del ensayo | Revisión QA |
+|---|---|
+| Ítem 03 previsto y requerido en el fixture | Cotejar la coincidencia y su referencia. |
+| Ítem 04 retirado tras el cambio y declarado no requerido en el fixture | Conservar el resultado anterior y la razón del cambio. |
+| Ítem 17 incorporado en el fixture | Registrar el nuevo candidato para investigación. |
+| Requisito del fixture que contradice una exclusión | Revisar la discrepancia antes de proponer un trámite. |
+| Ítem omitido o modificado en el fixture | Pedir aclaración cuando esté omitido y citar el cambio cuando esté modificado. |
+
+Para ejecutar el ensayo desde la raíz del repositorio:
+
+```bash
+python -B -m unittest discover -s tests -p test_w05_boe_reconciliation_demo.py
+```
+
+El comparador solo acepta respuestas identificadas como fixtures sintéticos. La salida mantiene la disposición municipal vacía y la publicación bloqueada. Conserva las dos revisiones como diagnóstico y deja al W05 designado como fuente del expediente.
