@@ -44,3 +44,14 @@ python -B -m unittest discover -s tests -p test_w05_boe_reconciliation_demo.py
 ```
 
 El comparador solo acepta respuestas identificadas como fixtures sintéticos. La salida mantiene la disposición municipal vacía y la publicación bloqueada. Conserva las dos revisiones como diagnóstico y deja al W05 designado como fuente del expediente.
+
+## Dashboard local del ensayo
+
+El mismo comparador genera un HTML autónomo y de solo lectura. Desde la raíz del repositorio, ejecutar con las dos revisiones sintéticas y el fixture:
+
+```bash
+python -B scripts/w05_boe_reconciliation_demo.py antes.xlsx despues.xlsx respuesta-fixture.json \
+  --cutoff 2026-12-13 --test-only --format html > revision-qa.html
+```
+
+Abrir el HTML en el navegador. Buscar por ítem o combinar los filtros de comparación y cambio de aplicabilidad. Abrir «Ver evidencia» en una fila para consultar las dos revisiones, Evidence IDs, hoja y fila, fuente BOE y referencia de la respuesta ficticia. Las huellas de las dos revisiones se muestran al pie de la tabla. La salida JSON se conserva como predeterminada. El dashboard lee el diagnóstico y no crea un registro operativo adicional.

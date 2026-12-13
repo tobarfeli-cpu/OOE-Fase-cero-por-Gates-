@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from w05_boe_address_demo import diagnose_address, diagnose_street_drainage
+from w05_boe_reconciliation_dashboard import render_dashboard
 
 
 DEMONSTRATIONS = (diagnose_address, diagnose_street_drainage)
@@ -86,11 +87,12 @@ def main():
     parser.add_argument('response_fixture', type=Path)
     parser.add_argument('--cutoff', type=date.fromisoformat, required=True)
     parser.add_argument('--test-only', action='store_true', required=True)
+    parser.add_argument('--format', choices=('json', 'html'), default='json')
     args = parser.parse_args()
     response = json.loads(args.response_fixture.read_text(encoding='utf-8'))
     report = reconcile_revisions(args.before_workbook, args.after_workbook, args.cutoff, response,
                                  test_only=args.test_only)
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    print(render_dashboard(report) if args.format == 'html' else json.dumps(report, indent=2, ensure_ascii=False))
 
 
 if __name__ == '__main__':

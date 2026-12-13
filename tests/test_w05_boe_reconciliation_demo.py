@@ -9,6 +9,7 @@ from openpyxl import load_workbook
 
 from test_w05_boe_street_drainage_demo import CUTOFF, write_street_drainage_w05
 from w05_boe_reconciliation_demo import reconcile_revisions
+from w05_boe_reconciliation_dashboard import render_dashboard
 
 
 def write_revisions(before, after):
@@ -115,3 +116,23 @@ class ReconciliationDemoTests(unittest.TestCase):
         ):
             with self.subTest(items=items), self.assertRaises(ValueError):
                 self.reconcile(dict(self.response, items=items))
+
+    def test_dashboard_preserves_trace_and_escapes_fixture_text(self):
+        self.response['items'][2]['reason'] = '<img src=x onerror=alert(1)>'
+        markup = render_dashboard(self.reconcile(self.response))
+        self.assertEqual(markup.count('data-item='), 3)
+        self.assertIn('Evidence Register, fila 3', markup)
+        self.assertIn('SIM-RESPONSE-01#3', markup)
+        self.assertIn('Fuente BOE · LA-BOE-04', markup)
+        self.assertIn('Sin evaluación en esta revisión.', markup)
+        self.assertIn('&lt;img src=x onerror=alert(1)&gt;', markup)
+        self.assertNotIn('<img src=x onerror=alert(1)>', markup)
+        self.assertIn('Publicación bloqueada', markup)
+
+    def test_dashboard_rejects_unblocked_report_and_unsafe_source(self):
+        report = self.reconcile(self.response)
+        with self.assertRaisesRegex(ValueError, 'blocked synthetic'):
+            render_dashboard(dict(report, publication='ENABLED'))
+        report['history'][0]['results']['LA-BOE-03']['source']['url'] = 'javascript:alert(1)'
+        with self.assertRaisesRegex(ValueError, 'HTTPS'):
+            render_dashboard(report)

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciliación de clearances · OOE</title>
+<style>
+:root{color-scheme:light;--ink:#182d35;--muted:#50636a;--line:#d5dfdf;--teal:#14615b;--paper:#f2f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.shell{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,42px)}
+header{background:#142f35;color:#fff;padding:32px 0 34px;border-bottom:5px solid #42938b}
+h1{font-size:clamp(1.85rem,4vw,2.65rem);line-height:1.15;margin:.35em 0}
+h2{font-size:1.18rem;margin:0 0 .7rem}
+h3{font-size:1rem;margin:1rem 0 .3rem}
+p{margin:.45rem 0}
+.brand{font-weight:750;letter-spacing:.08em;color:#b6e0d8}
+.context{color:#deecea;overflow-wrap:anywhere}
+.mode{display:inline-block;margin-top:12px;padding:4px 9px;border:1px solid #82ada7;border-radius:4px}
+main{padding-block:24px 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px}
+.stats div,.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.stats dd{font-size:1.7rem;font-weight:750;color:var(--teal);margin:0}
+.stats dt,.muted{color:var(--muted)}
+.filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
+.field{display:grid;gap:4px}.field label{font-weight:650}
+select,input,button{font:inherit;max-width:100%;min-height:42px;padding:6px 10px;border:1px solid #809998;border-radius:5px;background:#fff;color:var(--ink)}
+button,summary{cursor:pointer}
+a{color:#0d6157} :focus-visible{outline:3px solid #2b8479;outline-offset:3px}
+.scroll{overflow:auto} table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e8f0ee;white-space:nowrap}
+tbody th{background:white;color:var(--teal)}
+.width-detail{min-width:190px}
+summary{font-weight:650;color:var(--teal)}
+li,td,code{overflow-wrap:anywhere}
+ul{padding-left:1.2rem}
+.audit{margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:660px){.field{width:100%}.filters button{width:100%}.panel{padding:12px}table{min-width:680px}}
+</style>
+<header><div class="shell">
+<div class="brand">OOE · Clearances</div>
+<h1>Conciliación de clearances</h1>
+<p class="context">$project · $jurisdiction</p>
+<span class="mode">TEST_ONLY · Publicación bloqueada</span>
+</div></header>
+<main class="shell">
+<dl class="stats">
+<div><dt>Ítems comparados</dt><dd>$total</dd></div>
+<div><dt>Cambios de aplicabilidad</dt><dd>$changed</dd></div>
+<div><dt>Revisión QA pendiente</dt><dd>$pending</dd></div>
+</dl>
+<section class="panel" aria-labelledby="title">
+<h2 id="title">Diferencias y evidencias</h2>
+<p class="muted">Respuesta ficticia $response_id · $agency · $received_on</p>
+<div class="filters" hidden>
+<div class="field"><label for="search">Buscar ítem</label><input id="search" type="search" placeholder="LA-BOE-04"></div>
+<div class="field"><label for="comparison">Comparación</label><select id="comparison"><option value="">Todas</option>$options</select></div>
+<div class="field"><label for="changed">Aplicabilidad</label><select id="changed"><option value="">Todas</option><option value="yes">Cambió</option><option value="no">Se conserva</option></select></div>
+<button type="button" id="reset">Limpiar filtros</button>
+</div>
+<p id="count" role="status">$total ítems visibles</p>
+<div class="scroll" role="region" aria-label="Tabla de conciliación" tabindex="0">
+<table>
+<thead><tr><th scope="col">Ítem</th><th scope="col">Antes</th><th scope="col">Después</th><th scope="col">Comparación</th><th scope="col">QA</th><th scope="col">Evidencia</th></tr></thead>
+<tbody>$rows</tbody>
+</table>
+</div>
+<p id="empty" hidden>No hay ítems que coincidan con los filtros.</p>
+<details class="audit"><summary>Huellas de las revisiones W05</summary><ul>$hashes</ul></details>
+</section>
+<p class="muted">La disposición municipal permanece vacía. Las diferencias se revisan en QA.</p>
+</main>
+<script>
+const filters = document.querySelector('.filters');
+const search = document.getElementById('search');
+const comparison = document.getElementById('comparison');
+const changed = document.getElementById('changed');
+const rows = [...document.querySelectorAll('tbody tr')];
+function filterRows() {
+  const term = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const row of rows) {
+    const matches = row.dataset.item.toLowerCase().includes(term)
+      && (!comparison.value || row.dataset.comparison === comparison.value)
+      && (!changed.value || row.dataset.changed === changed.value);
+    row.hidden = !matches;
+    visible += Number(matches);
+  }
+  document.getElementById('count').textContent = visible === 1 ? '1 ítem visible' : visible + ' ítems visibles';
+  document.getElementById('empty').hidden = visible !== 0;
+}
+search.addEventListener('input', filterRows);
+comparison.addEventListener('change', filterRows);
+changed.addEventListener('change', filterRows);
+document.getElementById('reset').addEventListener('click', () => {
+  search.value = comparison.value = changed.value = '';
+  filterRows();
+  search.focus();
+});
+filters.hidden = false;
+filterRows();
+</script>
+</html>
