@@ -140,6 +140,12 @@ class PropertyBriefActionTests(unittest.TestCase):
                 guide['PB-01'][field] = value
                 self.assertFalse(self.info(guidance=guide).ready)
 
+    def test_future_guidance_cannot_authorize_intervention(self):
+        self.guidance['PB-01']['Checked on'] = '2099-01-01'
+        info = self.info()
+        self.assertFalse(info.ready)
+        self.assertIn('Investigación de ChatGPT', actions.action_markdown(self.row, info))
+
     def test_link_limitation_and_explicit_copy_are_required_for_intervention(self):
         for link in ('', 'javascript:alert(1)', 'https://', 'https://example.invalid/a b'):
             with self.subTest(link=link):

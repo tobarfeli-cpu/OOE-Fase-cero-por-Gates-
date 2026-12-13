@@ -61,8 +61,9 @@ def details(row, case, revision, actions, guidance=None):
                                for key in GUIDE_COLUMNS)
                 and _has_iso_date(guide.get('Checked on', ''))
                 and len(guide_steps(guide)) >= 2)
+    checked = complete and date.fromisoformat(guide['Checked on']) <= date.today()
     ready = bool(mode == 'External' and reason.strip() and copy.strip()
-                 and _has_web_link(row['Link']) and complete)
+                 and _has_web_link(row['Link']) and checked)
     if ready:
         label = '🧭 Información por obtener'
         prompt = ''
