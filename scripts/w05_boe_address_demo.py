@@ -40,7 +40,7 @@ def _diagnose(path, cutoff, procedure_id, uses, *, test_only):
 
     catalog = load_catalog()
     procedure = next(item for item in catalog['procedures'] if item['id'] == procedure_id)
-    projected, trace = project_evidence(view, uses)
+    projected, trace = project_evidence(view, uses, cutoff=cutoff.isoformat())
     facts = {}
     for use in uses:
         records = projected.get(use.field, [])

@@ -17,7 +17,8 @@ CUTOFF = date(2026, 12, 13)
 DRAINAGE = 'proposed_roof_or_site_drainage_to_street'
 
 
-def write_street_drainage_w05(path, finding):
+def write_street_drainage_w05(path, finding, *, dates=None):
+    dates = dates or {}
     with closing(Workbook()) as workbook:
         control = workbook.active
         control.title = 'Project Control'
@@ -29,18 +30,18 @@ def write_street_drainage_w05(path, finding):
         requirements.append(('DR ID', 'Requirement', 'Evidence ID'))
         requirements.append(('DR-01', 'Screen synthetic drainage to street', 'SIM-CSW-04'))
         evidence = workbook.create_sheet('Evidence Register')
-        evidence.append(('Evidence ID', 'Status', 'File / path', 'Parcel finding / result'))
+        evidence.append(('Evidence ID', 'Status', 'File / path', 'Parcel finding / result', *dates))
         evidence.append(('SIM-CSW-04', 'Verified', 'Synthetic CSW · item 04', 'Yes'))
         if finding is not None:
-            evidence.append(('SIM-STREET-DRAINAGE', 'Verified', 'Synthetic roof drainage plan', finding))
+            evidence.append(('SIM-STREET-DRAINAGE', 'Verified', 'Synthetic roof drainage plan', finding, *dates.values()))
         workbook.save(path)
 
 
 class StreetDrainageDemoTests(unittest.TestCase):
-    def check_workbook(self, finding):
+    def check_workbook(self, finding, *, dates=None):
         with TemporaryDirectory() as root:
             path = Path(root) / 'synthetic.xlsx'
-            write_street_drainage_w05(path, finding)
+            write_street_drainage_w05(path, finding, dates=dates)
             original = sha256(path.read_bytes()).hexdigest()
             report = diagnose_street_drainage(path, CUTOFF, test_only=True)
             self.assertEqual(sha256(path.read_bytes()).hexdigest(), original)
@@ -71,3 +72,26 @@ class StreetDrainageDemoTests(unittest.TestCase):
         self.assertEqual(report['result'], 'EXCLUDED_IN_SIMULATION')
         self.assertIs(report['facts'][DRAINAGE], False)
         self.assertEqual(report['missing_facts'], [])
+
+    def test_ineligible_dates_do_not_supply_drainage_fact(self):
+        for dates, reason in (
+            ({'Valid until': '2026-12-12'}, 'EXPIRED'),
+            ({'Effective date': '2026-12-14'}, 'NOT_YET_EFFECTIVE'),
+            ({'Access date': '2026-12-14'}, 'FUTURE_ACCESS'),
+            ({'Valid until': '2026-99-99'}, 'INVALID_DATE'),
+            ({'Effective date': '2026-12-12', 'Valid until': '2026-12-11'}, 'INVALID_DATE_RANGE'),
+        ):
+            with self.subTest(dates=dates):
+                report = self.check_workbook('Yes', dates=dates)
+                self.assertEqual(report['result'], 'INSUFFICIENT_INFORMATION')
+                self.assertEqual(report['missing_facts'], [DRAINAGE])
+                trace = report['evidence_trace'][1]
+                self.assertEqual(trace['location'], {'sheet': 'Evidence Register', 'row': 3})
+                self.assertEqual(trace['date_issue'], reason)
+
+    def test_evidence_is_eligible_on_exact_expiration_date(self):
+        today = CUTOFF.isoformat()
+        report = self.check_workbook('Yes', dates={
+            'Access date': today, 'Effective date': today, 'Valid until': today,
+        })
+        self.assertEqual(report['result'], 'POTENTIAL_REVIEW')

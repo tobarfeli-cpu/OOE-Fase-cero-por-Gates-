@@ -1,0 +1,26 @@
+# Revisión QA de clearances · Propuesta TEST_ONLY
+
+El W05 designado conserva el expediente. La ficha diagnóstica referencia su evidencia y la revisión del catálogo. Las demostraciones reproducibles de LA-BOE-03 y LA-BOE-04 leen W05 sintéticos y mantienen publication = BLOCKED.
+
+## Qué se revisa por clearance
+
+| Registro | Contenido | Responsable de revisión |
+|---|---|---|
+| Aplicabilidad preliminar | Jurisdicción, hechos, Evidence IDs, hoja y fila, fecha de corte, regla y fuente. Identificar datos faltantes, conflictos y motivo de exclusión. | QA1 revisa hechos de arquitectura y sus controles. QA2 revisa la jurisdicción, dependencias y coordinación. |
+| Progreso del trámite | Responsable, próximo paso, dependencia y evidencia de seguimiento. | Project Coordinator. |
+| Resultado de revisión QA | Revisor, fecha, hallazgo, referencia y acción. Registrar los ámbitos QA1 y QA2 por separado de las fases QA-1, QA-2 y QA-3. | Revisor asignado según alcance. |
+| Disposición de autoridad | Emisor, proyecto, número o referencia, fecha, documento y plazo o condición cuando conste. | La autoridad emite la disposición. OOE comprueba su correspondencia con el expediente. |
+
+La revisión QA valida el respaldo del diagnóstico. Una simulación puede sustentar una investigación posterior. En el prototipo, la disposición municipal queda vacía y la decisión de avance del Gate permanece en el sistema de calidad vigente.
+
+## Casos de aceptación
+
+| Caso | Resultado esperado |
+|---|---|
+| LA-BOE-03, ítem CSW presente y registro explícito de dirección nueva | Candidato preliminar con fuente y fila de evidencia. |
+| LA-BOE-04, ítem CSW presente y descarga documentada | Candidato preliminar con fuente y fila de evidencia. |
+| Dato clave ausente o evidencia inelegible por fecha | Información insuficiente cuando ningún otro hecho admisible satisface la regla. Conservar la fila y el motivo de fecha si existe registro. |
+| LA-BOE-04, evidencia explícita de que no hay descarga a calle | Exclusión en la simulación con evidencia rastreable. |
+| Evidencia admisible en el día exacto de vencimiento | Evaluar el dato dentro del corte. |
+
+Las fechas opcionales vacías siguen admitidas en los fixtures sintéticos. Si se suministra una fecha, se comprueba el formato, su relación con el corte y la coherencia del intervalo. Un uso operativo exigiría acordar los campos de fecha obligatorios y validar un expediente autorizado. El próximo ensayo debe incluir cambio de alcance y una respuesta de autoridad identificada como fixture, con registro de diferencias e historial.

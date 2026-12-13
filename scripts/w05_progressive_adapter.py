@@ -93,7 +93,22 @@ def iso_date(text):
         return None
 
 
-def project_evidence(view, uses):
+def _date_issue(raw_dates, parsed_dates, cutoff):
+    if any(raw and not parsed for raw, parsed in zip(raw_dates, parsed_dates)):
+        return 'INVALID_DATE'
+    consulted, effective, expires = parsed_dates
+    if effective and expires and effective > expires:
+        return 'INVALID_DATE_RANGE'
+    if consulted and consulted > cutoff:
+        return 'FUTURE_ACCESS'
+    if effective and effective > cutoff:
+        return 'NOT_YET_EFFECTIVE'
+    if expires and expires < cutoff:
+        return 'EXPIRED'
+    return None
+
+
+def project_evidence(view, uses, *, cutoff=None):
     """Project only selected rows; retain the original Evidence ID and cell address."""
     index = {}
     for row in view['source_rows'].get('Evidence Register', []):
@@ -120,22 +135,31 @@ def project_evidence(view, uses):
                 state = 'VERIFIED'
             elif status in OPEN:
                 state = 'PENDING'
+            trace_row = {'field': use.field, 'evidence_id': use.evidence_id, 'location': row['location'],
+                         'source_field': 'Parcel finding / result', 'revision': view['source_revision'],
+                         'recorded_status': row.get('Status', ''), 'projected_state': state,
+                         'observation_only': status != 'verified' and state == 'VERIFIED'}
+            trace.append(trace_row)
+            raw_dates = tuple(row.get(column) for column in ('Access date', 'Effective date', 'Valid until'))
+            dates = tuple(iso_date(value) for value in raw_dates)
+            if cutoff is not None and (issue := _date_issue(raw_dates, dates, cutoff)):
+                if state == 'CONFLICTING':
+                    dates = (None, None, None)
+                else:
+                    trace_row.update(date_issue=issue,
+                                     projected_state='EXPIRED' if issue == 'EXPIRED' else 'UNKNOWN')
+                    continue
             # There is no inference of exclusion from N/A or a negative map finding.
             evidence = Evidence(
                 project_id=view['project'], evidence_id=use.evidence_id, category=row.get('Category', ''),
                 field=use.field, value=finding or None, state=state, source='Evidence Register',
                 reference=raw_reference or '', document=row.get('File / path') or '',
-                consulted_on=iso_date(row.get('Access date')), effective_on=iso_date(row.get('Effective date')),
-                valid_until=iso_date(row.get('Valid until')), researcher=row.get('Owner') or '',
+                consulted_on=dates[0], effective_on=dates[1], valid_until=dates[2], researcher=row.get('Owner') or '',
                 source_revision=view['source_revision'], applicability=bindings,
                 dependencies=('apn', 'jurisdiction', 'scope'), sufficient=bool(finding and raw_reference),
                 consumers=('Clearance Agent',), update_reason='Read-only W05 projection',
             )
             projected.setdefault(use.field, []).append(evidence)
-            trace.append({'field': use.field, 'evidence_id': use.evidence_id, 'location': row['location'],
-                          'source_field': 'Parcel finding / result', 'revision': view['source_revision'],
-                          'recorded_status': row.get('Status', ''), 'projected_state': state,
-                          'observation_only': status != 'verified' and state == 'VERIFIED'})
         if not candidates:
             trace.append({'field': use.field, 'evidence_id': use.evidence_id, 'location': None,
                           'source_field': None, 'revision': view['source_revision'],
