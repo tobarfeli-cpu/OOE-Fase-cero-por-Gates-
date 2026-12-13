@@ -1,0 +1,2937 @@
+{
+  "catalog_id": "OOE-LA-BOE-CSW",
+  "revision": "REV00",
+  "mode": "TEST_ONLY",
+  "publication": "BLOCKED",
+  "consulted_on": "2026-12-13",
+  "seed_reference_count": 19,
+  "seed_reference_ids": [
+    "LA-BOE-00",
+    "LA-BOE-01",
+    "LA-BOE-02",
+    "LA-BOE-03",
+    "LA-BOE-04",
+    "LA-BOE-05",
+    "LA-BOE-06",
+    "LA-BOE-07",
+    "LA-BOE-08",
+    "LA-BOE-09",
+    "LA-BOE-10",
+    "LA-BOE-11",
+    "LA-BOE-12",
+    "LA-BOE-13",
+    "LA-BOE-14",
+    "LA-BOE-15",
+    "LA-BOE-16",
+    "LA-PLN-01",
+    "LA-PLN-02"
+  ],
+  "source_statuses": [
+    "DISCOVERED",
+    "SOURCE_ACCESSED",
+    "CONTENT_VERIFIED",
+    "APPLICABILITY_REVIEWED",
+    "HUMAN_APPROVED",
+    "SUPERSEDED",
+    "UNAVAILABLE"
+  ],
+  "scope": "Paginación pública del índice CSW; incluye referencias de contexto. ACOS y reglas de permisos derivados quedan fuera del catálogo ejecutable.",
+  "sources": [
+    {
+      "id": "LA-BOE-00",
+      "title": "00 - Clearance Summary Worksheet for Building Permit Application Clearances",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/00-clearance",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "daa1c73194eca5b79e59f7261bbab2d27762b1346fb5150598064f14c4f27cc6"
+    },
+    {
+      "id": "LA-BOE-01",
+      "title": "01 - Eng Process Fee Ord 176,300",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/01-eng",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "3d54dc69dfb5605599911279170b467f018d0cde7a636db018ac121167c1e0e3"
+    },
+    {
+      "id": "LA-BOE-02",
+      "title": "02 - Highway Dedication",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/02-highway",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "075f1574fa34da350251372cd6814bef6d77c8ed9ad296c32efa2ef033baff6b"
+    },
+    {
+      "id": "LA-BOE-03",
+      "title": "03 - Address Approval (Creation of Additional Units / New or Unrecognized Address)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/03-address",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "2842c96a4eb34d0266b14e84fee78387fc4d958d6f2a9e268e4580f48a649b33"
+    },
+    {
+      "id": "LA-BOE-04",
+      "title": "04 - Roof/Waste Drainage to Street",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/04-roofwaste",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "1846a4ce9791b4dde1a2220c35d9b779b594af568de57262583ef545b1cef9c3"
+    },
+    {
+      "id": "LA-BOE-05",
+      "title": "05 - Sewer Availability",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/05-sewer",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "33665421cf9d58575b47d7d5d9e88aec3c627df8c68e5f4af0006375b138b490"
+    },
+    {
+      "id": "LA-BOE-06",
+      "title": "06 - Work Adjacent to Public Way (E Permit Lateral Support)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/06-work",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "55fb37019b33625c23e162c7d485bc0e623b7ed84dce7f2897670643099c4170"
+    },
+    {
+      "id": "LA-BOE-07",
+      "title": "07 - Permit (Driveways, Curb Ramps, and Sidewalks)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/07-permit",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "98bd34e5e2837a8e44b7cb93bb48afa1edcde0c54570851c32ad91dcd20283a0"
+    },
+    {
+      "id": "LA-BOE-08",
+      "title": "08 - BHO / Hillside Ordinance (Sewer Connection)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/08-bho",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "f801f1ff763ce512a8012d43143dd4358a224b52eb4650fec81d5053dbbcc527"
+    },
+    {
+      "id": "LA-BOE-09",
+      "title": "09 - BHO / Hillside Ordinance (Street(s) Along Lot Frontage(s) Minimum 20' Wide)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/09-bho",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "5d1621dfb4f159c1374247cc744eff2b3ab32010a9227a08760a5a71d8ad4f02"
+    },
+    {
+      "id": "LA-BOE-10",
+      "title": "10 - BHO / Hillside Ordinance (Street Classification)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/10-bho",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "4de03cb9ba0088611659a8a60c59d37404b592b0f08ae8d242978c89a1f6a5d4"
+    },
+    {
+      "id": "LA-BOE-11",
+      "title": "11 - Bicycle Parking",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/11-bicycle",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "ca6c124ff8c44dc1d5c7f0fbfae0342eef2d4d5d6e807a361db4c0825cd15c1a"
+    },
+    {
+      "id": "LA-BOE-12",
+      "title": "12 - Encroachment in Public Way (R Permit)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/12",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "8c97ddb942e529cd704ebdd6e4fc9d3c7547b0c3863a85f9b33d2053ae641fc7"
+    },
+    {
+      "id": "LA-BOE-13",
+      "title": "13 - Drainage to Storm Drains",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/13-drainage",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "b9306345c5a1a93ac7d68278ea700e133462de645b730dfbdc964a129ed46826"
+    },
+    {
+      "id": "LA-BOE-14",
+      "title": "14 - Miscellaneous Approval(s)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/14",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "631e164dbd678ef4162ed9616b1b807b348945d5fae0792c12f02d3d25c65fdb"
+    },
+    {
+      "id": "LA-BOE-15",
+      "title": "15 - Miscellaneous: Early Construction for Small Lot Subdivision",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/15",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "45625395dbb0c4a97755ef6ea2d4deb5426919192fa7ae9a2deda279db57c8ea"
+    },
+    {
+      "id": "LA-BOE-16",
+      "title": "16 - Flood Clearance",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/16-flood",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "d3ec14e62d84f9addb7787d43005a4c39708f8620a4972044dbb3c2b629a1a94"
+    },
+    {
+      "id": "LA-BOE-17",
+      "title": "17 - Watercourse",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/17",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "9659a3706e39e02d0a4ae738d2b9a84d42a48dd11f2b3bbf1977ddc581848e2b"
+    },
+    {
+      "id": "LA-BOE-18",
+      "title": "18 - Street Width Determination (No Longer Used)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/18-street",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED",
+        "SUPERSEDED"
+      ],
+      "note": "El manual marca el ítem fuera de uso. Fecha y sustitución no identificadas.",
+      "sha256_response": "1ea47516e9b6d2a7303355d0b19db0302a985134d6ddeab95e5503b3099548fd"
+    },
+    {
+      "id": "LA-BOE-20",
+      "title": "20 - Marquee Approval",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/20-marquee",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "91a04615a6c3a58de0554f82e1b6330622ca84f53d2773fd22b10c0b382439e3"
+    },
+    {
+      "id": "LA-BOE-21",
+      "title": "21 - Street Frontage",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/21-street",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "f913eddb8392eca07cbe5fd9083b073102d267cda9ade361ff1b0caaa2372885"
+    },
+    {
+      "id": "LA-BOE-22",
+      "title": "22 - Low Impact Development (LID)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/22-low",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Contenido de ficha cotejado; vigencia y aplicación a expedientes pendientes.",
+      "sha256_response": "78b5e87a8f99f4c161c9e73bbbbc14583abb73afa8e85cbc6d91a2ef94c116e7"
+    },
+    {
+      "id": "INDEX",
+      "title": "Índice CSW, página 1",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "",
+      "sha256_response": "ce6289d5f76f6c88a773efecace407fde14b82845cdb05936daad38f8af75881"
+    },
+    {
+      "id": "INDEX2",
+      "title": "Índice CSW, página 2",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances?page=1",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "",
+      "sha256_response": "1b268ebd2979b4cfb1b6dafafe19e38b732b247895dae51caf99fa13986f65f0"
+    },
+    {
+      "id": "BOE-PARENT",
+      "title": "Building & Safety Clearances / Technical Procedures",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Identifica el índice CSW y el índice ACOS como categorías separadas.",
+      "sha256_response": "9f563214feebebb34ed0b4f9a3d0b347a37f98b4dce6132d22fe94fd53f17bc3"
+    },
+    {
+      "id": "LA-PLN-01",
+      "title": "ZIMAS",
+      "url": "https://planning.lacity.gov/zoning/zoning-search",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Referencia inicial ZIMAS, fuera de las fichas BOE.",
+      "sha256_response": "17abc84878ceb5fcdc67a5c0134c381ef9f9f43bdce3cf37df04a3bd92544737"
+    },
+    {
+      "id": "LA-PLN-02",
+      "title": "City Planning Case Filings",
+      "url": "https://planning.lacity.gov/project-review/case-filings",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Referencia inicial case filings, fuera de las fichas BOE.",
+      "sha256_response": "fd272cd891c0aa7a0e780ad860aa89332c61fdc9fc25771711bc60c28580e4e6"
+    },
+    {
+      "id": "BOE-ACOS",
+      "title": "Índice ACOS",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/acos-clearances",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "BOE-FOUNDATION",
+      "title": "Materiales de referencia",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/reference-foundational-materials",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "LADBS-HANDBOOK",
+      "title": "LADBS Clearance Handbook",
+      "url": "https://dbs.lacity.gov/sites/permit/files/efs/pdf/publications/clearance-handbook.pdf",
+      "http_status": 503,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "UNAVAILABLE"
+      ],
+      "note": "Acceso incompleto en esta consulta; revisar ruta o versión vigente."
+    },
+    {
+      "id": "BOE-FLOOD-DOC",
+      "title": "Flood Zone Clearance Requirements",
+      "url": "https://eng2.lacity.org/projects/fmp/pdf/FloodZoneClearanceRequirements.pdf",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "PDF descargado, 1 página. Enumera solicitud, CSW, planos y survey/secciones; la ficha 16 lo describe como página 7 del boletín. Confirmar vigencia."
+    },
+    {
+      "id": "BOE-CSR",
+      "title": "Portal CSR",
+      "url": "https://dscsr.lacity.org/",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "BOE-PORTAL",
+      "title": "Customer Portal",
+      "url": "https://engpermits.lacity.org/public/Home/Services",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "BOE-BICYCLE-PLAN",
+      "title": "BOE Standard Plan S-671-2",
+      "url": "https://apps.engineering.lacity.gov/techdocs/stdplans/s-600/S-671-2_B-4785%2006-28-19.pdf",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "BOE-LIDC-FILE",
+      "title": "Ficha legislativa LID",
+      "url": "https://cityclerk.lacity.org/lacityclerkconnect/index.cfm?fa=ccfi.viewrecord&cfnumber=22-0600-S54",
+      "http_status": 202,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "UNAVAILABLE"
+      ],
+      "note": "Acceso incompleto en esta consulta; revisar ruta o versión vigente."
+    },
+    {
+      "id": "LAMC-FEE",
+      "title": "LAMC §61.10",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-156569",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Respuesta HTTP 200. El cuerpo recuperado no permitió cotejar un importe aplicable en esta sesión."
+    },
+    {
+      "id": "LA-ADU-ORD",
+      "title": "Ord. 186481",
+      "url": "https://clkrep.lacity.org/onlinedocs/2016/16-1468_ORD_186481_12-19-2019.pdf",
+      "http_status": 503,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "UNAVAILABLE"
+      ],
+      "note": "Acceso incompleto en esta consulta; revisar ruta o versión vigente."
+    },
+    {
+      "id": "BOE-HILLSIDE",
+      "title": "Hillside Referral Form Preparation",
+      "url": "https://permitmanual.engineering.lacity.gov/other-boe-permitsprocesses/technical-procedures/05-hillside-referral-form-preparation",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "BOE-FEE-SCHEDULE",
+      "title": "Standard Fee Schedule",
+      "url": "https://permitmanual.engineering.lacity.gov/other-boe-permitsprocesses/purpose-definitions/current-fiscal-year-standard-fee-schedule",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "La ficha del manual dirige a engineering.lacity.gov/permits. La tasa aplicable y su importe no quedan corroborados por la sola redirección."
+    },
+    {
+      "id": "BOE-SOR",
+      "title": "LID Stormwater Observation Report Form",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/checklists-and-sample-documents/lid-stormwater-observation-report-sor",
+      "http_status": 403,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "UNAVAILABLE"
+      ],
+      "note": "Acceso incompleto en esta consulta; revisar ruta o versión vigente."
+    },
+    {
+      "id": "BOE-SEWER-PERMIT",
+      "title": "S-Permit Processing Procedures",
+      "url": "https://permitmanual.engineering.lacity.gov/sewer-s-permits/technical-procedures/01-s-permit-processing-procedures",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "BOE-DEDICATION-PROCESS",
+      "title": "Dedication Processing",
+      "url": "https://permitmanual.engineering.lacity.gov/other-boe-permitsprocesses/technical-procedures/01-dedication-processing",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Documento enlazado; revisión separada de la ficha."
+    },
+    {
+      "id": "RELATED-01",
+      "title": "00 - Processing Automated Certificate of Occupancy System (ACOS) and Temporary Certificate of Occupancy (TCO)",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/acos-clearances/00-processing-automated-certificate",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "1289bb7d54cee49f6646ce7820bfdf48c055411141fcec68babd7f8c0d1dd6a8"
+    },
+    {
+      "id": "RELATED-02",
+      "title": "01 - ACOS - Highway Dedication",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/acos-clearances/01-acos-highway-dedication",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "7b9cd982ac8115b5f1e3f7b9134eaba32825219813cf651d5d2a5c1d0f5e6928"
+    },
+    {
+      "id": "RELATED-03",
+      "title": "02 - ACOS - Open Permits",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/acos-clearances/02-acos-open-permits",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "431e6d75df967a04a981fe6aeec7aaddb6492a56305cd224b5cb170c331f3978"
+    },
+    {
+      "id": "RELATED-04",
+      "title": "03 - ACOS - Sewers",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/acos-clearances/03-acos-sewers",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "ad9681097c13c4b6502c9c31955fe8dcd0793001a534a82f74d048227a1cff8f"
+    },
+    {
+      "id": "RELATED-05",
+      "title": "04 - ACOS - Flood",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/acos-clearances/04-acos-flood",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "f3669a63d3f43ea826740b42ab64ff7aed3af47aaa61039cfa8c4134def176ff"
+    },
+    {
+      "id": "RELATED-06",
+      "title": "Municipal Code / Ordinances",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/reference-foundational-materials/municipal-code-ordinances",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "5cdac220a31652b4002905f5c589048bf27abf242b475765fb4602e18ee2a278"
+    },
+    {
+      "id": "RELATED-07",
+      "title": "Other City Dept. or Outside Agency References",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/reference-foundational-materials/other-city-dept-or-outside-agency-4",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "5dc25ad31b90064c99e0b8bd0fd0bf047877abc6f3da9dba46bf606976834523"
+    },
+    {
+      "id": "RELATED-08",
+      "title": "Historical Information",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/reference-foundational-materials/historical-information",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "8908e436af4784e1c1e256fd0b43e72ed0f677fca524e45dcf91b28027ab6a40"
+    },
+    {
+      "id": "RELATED-09",
+      "title": "Specific Area Plans",
+      "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/reference-foundational-materials/specific-area-plans",
+      "http_status": 200,
+      "consulted_on": "2026-12-13",
+      "states": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED"
+      ],
+      "note": "Inventario complementario ACOS o fundacional. Fuera de simulación CSW.",
+      "sha256_response": "b3eb24014f039a4955be3622b1391724cf5e7bb502b6c74751551ff3b3217596"
+    }
+  ],
+  "procedures": [
+    {
+      "id": "LA-BOE-00",
+      "official_clearance_name": "Clearance Summary Worksheet for Building Permit Application Clearances",
+      "official_code": "91.109.3 citada en manual",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "VERIFICACION_ADMINISTRATIVA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/00-clearance",
+      "source_id": "LA-BOE-00",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Plan Check and Inspection System (PCIS) Usage",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "Control de coordinación. El resumen menciona CPIO; verificar matriz de Section IV-F y el entorno ACOS por separado.",
+      "required_evidence": [
+        "CSW del expediente",
+        "Número de solicitud de Building Permit"
+      ],
+      "property_brief_fields": [
+        "permit_application",
+        "clearance_summary_worksheet"
+      ],
+      "w05_evidence_ids": [
+        "F09",
+        "F12"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE verifica requisitos de los ítems que le corresponden y documenta la disposición en PCIS. Contrastar el número y alcance de la solicitud de Building & Safety.",
+      "required_documents": [
+        "CSW del expediente",
+        "Número de solicitud de Building Permit"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Project Coordinator",
+      "design_impact": "Cotejar permit_application, clearance_summary_worksheet en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-01",
+      "official_clearance_name": "Eng Process Fee Ord 176,300",
+      "official_code": "LAMC 61.10; Ord. 176,300",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "PAGO_DE_TARIFA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/01-eng",
+      "source_id": "LA-BOE-01",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Eng Process Fee Ord 176,300",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "El manual distingue tarifa Hillside/non-Hillside. Confirmar importe y fecha vigente antes de presupuesto.",
+      "required_evidence": [
+        "Solicitud de Building Permit",
+        "Hillside designation",
+        "Constancia de pago cuando exista"
+      ],
+      "property_brief_fields": [
+        "permit_application",
+        "hillside_designation",
+        "documented_payment"
+      ],
+      "w05_evidence_ids": [
+        "C04",
+        "F09",
+        "F12"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "La tarifa se describe por solicitud, no por clearance. BOE verifica si el predio se encuentra en Hillside Area y documenta el pago en PCIS.",
+      "required_documents": [
+        "Solicitud de Building Permit",
+        "Hillside designation",
+        "Constancia de pago cuando exista"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "basis": "Per application, per BOE manual",
+        "amount": {
+          "value": "UNKNOWN",
+          "reason": "Importe y fecha vigente no corroborados con tarifario actual."
+        }
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Project Coordinator",
+      "design_impact": "Cotejar permit_application, hillside_designation, documented_payment en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-02",
+      "official_clearance_name": "Highway Dedication",
+      "official_code": "LAMC 12.37",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/02-highway",
+      "source_id": "LA-BOE-02",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Highway Dedication / BOE processing",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "El manual contempla posible waiver del Board con dedicación posterior. El sign-off de 12.37 tiene alcance distinto de condiciones discrecionales.",
+      "required_evidence": [
+        "Plano y linderos",
+        "Clasificación vial y frente",
+        "Solicitud de Building Permit"
+      ],
+      "property_brief_fields": [
+        "street_frontage",
+        "street_classification",
+        "legal_boundary",
+        "proposed_scope"
+      ],
+      "w05_evidence_ids": [
+        "A08",
+        "A09",
+        "C18",
+        "C20",
+        "F14"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE revisa frente, clasificación vial y aplicación de la cesión. Representar la nueva línea de propiedad si se determina una cesión y cotejar el permiso asociado.",
+      "required_documents": [
+        "Plano y linderos",
+        "Clasificación vial y frente",
+        "Solicitud de Building Permit"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Civil / Survey",
+      "design_impact": "Cotejar street_frontage, street_classification, legal_boundary, proposed_scope en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-03",
+      "official_clearance_name": "Address Approval (Creation of Additional Units / New or Unrecognized Address)",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "VERIFICACION_ADMINISTRATIVA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/03-address",
+      "source_id": "LA-BOE-03",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Address Approval",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "mode": "TEST_ONLY",
+        "prerequisites": [
+          {
+            "field": "csw_item_present",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-03",
+            "exception": "An absence must be explicitly verified",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "Eligible for scenario screening"
+          }
+        ],
+        "any_conditions": [
+          {
+            "field": "residential_addition_or_alteration_with_extra_units",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-03",
+            "exception": "See dossier-specific exceptions; manual review required",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "POTENTIAL_REVIEW"
+          },
+          {
+            "field": "new_or_unrecognized_address",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-03",
+            "exception": "See dossier-specific exceptions; manual review required",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "POTENTIAL_REVIEW"
+          }
+        ]
+      },
+      "exceptions": "La simulación solo reproduce las rutas de detección del manual. La dirección oficial resulta de la revisión BOE.",
+      "required_evidence": [
+        "Dirección existente",
+        "Solicitud y planos con unidades cuando correspondan"
+      ],
+      "property_brief_fields": [
+        "current_address",
+        "additional_units",
+        "scope",
+        "address_recognition"
+      ],
+      "w05_evidence_ids": [
+        "A01",
+        "A03",
+        "A10",
+        "B14",
+        "F09"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Revisar asignación cuando hay unidades adicionales en adición/alteración residencial, o dirección nueva o no reconocida. BOE comprueba dirección y registro de parcela antes de documentar la asignación.",
+      "required_documents": [
+        "Dirección existente",
+        "Solicitud y planos con unidades cuando correspondan"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Architecture / Coordinator",
+      "design_impact": "Cotejar current_address, additional_units, scope, address_recognition en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-04",
+      "official_clearance_name": "Roof/Waste Drainage to Street",
+      "official_code": "CBC R300 citado por el manual; edición por verificar",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/04-roofwaste",
+      "source_id": "LA-BOE-04",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Roof/Waste Drainage to Street",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "mode": "TEST_ONLY",
+        "prerequisites": [
+          {
+            "field": "csw_item_present",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-04",
+            "exception": "An absence must be explicitly verified",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "Eligible for scenario screening"
+          }
+        ],
+        "any_conditions": [
+          {
+            "field": "proposed_roof_or_site_drainage_to_street",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-04",
+            "exception": "See dossier-specific exceptions; manual review required",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "POTENTIAL_REVIEW"
+          }
+        ]
+      },
+      "exceptions": "Distinguir descarga a calle de conexión a red pluvial. No inferir aprobación por la sola existencia de descarga.",
+      "required_evidence": [
+        "Planos de cubierta/sitio y descarga propuesta",
+        "Planos LID aprobados por BOS cuando correspondan"
+      ],
+      "property_brief_fields": [
+        "roof_outfall",
+        "site_outfall",
+        "permit_type",
+        "lid_status"
+      ],
+      "w05_evidence_ids": [
+        "D09",
+        "F14",
+        "F18"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE revisa cómo se propone evacuar agua de cubierta o sitio a la calle y separa rutas de Building Permit y Grading Permit.",
+      "required_documents": [
+        "Planos de cubierta/sitio y descarga propuesta",
+        "Planos LID aprobados por BOS cuando correspondan"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "LA-BOE-22",
+          "reason": "Revisión LID según tipo de solicitud y aplicabilidad"
+        }
+      ],
+      "responsible_discipline": "Civil / Architecture",
+      "design_impact": "Cotejar roof_outfall, site_outfall, permit_type, lid_status en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-05",
+      "official_clearance_name": "Sewer Availability",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/05-sewer",
+      "source_id": "LA-BOE-05",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Sewer Availability",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "Según disponibilidad, el manual contempla alternativas y coordinación de S-Permit, mainline o sistema onsite.",
+      "required_evidence": [
+        "Dirección y lote",
+        "Datos de infraestructura sewer y conexión",
+        "Datos de uso y unidades"
+      ],
+      "property_brief_fields": [
+        "sewer_main",
+        "connection",
+        "existing_units",
+        "proposed_units"
+      ],
+      "w05_evidence_ids": [
+        "F15",
+        "F09",
+        "B14"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE comprueba disponibilidad de mainline y conexión con la información de NavigateLA. La disponibilidad no acredita conexión autorizada ni pago de Sewer Facility Charge.",
+      "required_documents": [
+        "Dirección y lote",
+        "Datos de infraestructura sewer y conexión",
+        "Datos de uso y unidades"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-S",
+          "reason": "Trámite independiente cuando BOE determina necesidad de conexión"
+        }
+      ],
+      "responsible_discipline": "Civil / Utilities",
+      "design_impact": "Cotejar sewer_main, connection, existing_units, proposed_units en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-06",
+      "official_clearance_name": "Work Adjacent to Public Way (E Permit Lateral Support)",
+      "official_code": "LAMC 62.02–62.04, 62.105–62.106 citadas",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/06-work",
+      "source_id": "LA-BOE-06",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing Building & Safety Clearances",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "Seguro, bond e inspection deposit no se incluyen en el paquete inicial según el manual. Confirmar condiciones finales.",
+      "required_evidence": [
+        "Plano y secciones de excavación / soporte",
+        "Lateral Support Review Acknowledgment Form cuando aplique",
+        "Survey cuando resulte necesario"
+      ],
+      "property_brief_fields": [
+        "excavation",
+        "public_way",
+        "lateral_support",
+        "adjacent_utilities"
+      ],
+      "w05_evidence_ids": [
+        "A13",
+        "C20",
+        "F14",
+        "F19"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Revisar excavación y obras adyacentes a vía pública, soporte lateral y posible impacto a infraestructura. Distinguir el clearance del E Permit.",
+      "required_documents": [
+        "Plano y secciones de excavación / soporte",
+        "Lateral Support Review Acknowledgment Form cuando aplique",
+        "Survey cuando resulte necesario"
+      ],
+      "forms": [
+        {
+          "name": "Lateral Support Review Acknowledgment Form",
+          "source_id": "LA-BOE-06",
+          "status": "NAMED_IN_MANUAL",
+          "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/06-work"
+        }
+      ],
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-E",
+          "reason": "Permiso independiente si se determina que corresponde soporte lateral"
+        }
+      ],
+      "responsible_discipline": "Structural / Civil",
+      "design_impact": "Cotejar excavation, public_way, lateral_support, adjacent_utilities en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-07",
+      "official_clearance_name": "Permit (Driveways, Curb Ramps, and Sidewalks)",
+      "official_code": "LAMC 62.104–62.109; excepciones y desviaciones citadas en ficha",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/07-permit",
+      "source_id": "LA-BOE-07",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Laws, Codes, and Regulations Concerning Clearances for Permit",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "Se citan LAMC 62.118 y 62.105.5. Las excepciones y desviaciones requieren revisión humana.",
+      "required_evidence": [
+        "Planos o croquis de driveway y acera",
+        "Dimensiones/pendiente y estándares aplicables"
+      ],
+      "property_brief_fields": [
+        "driveway_work",
+        "sidewalk_work",
+        "curb_ramp_work",
+        "public_way"
+      ],
+      "w05_evidence_ids": [
+        "B16",
+        "C18",
+        "F14"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE coteja accesos, rampas y aceras con planos, geometría e impactos en vía. La clase de permiso sigue la determinación aplicable a la obra.",
+      "required_documents": [
+        "Planos o croquis de driveway y acera",
+        "Dimensiones/pendiente y estándares aplicables"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-AB",
+          "reason": "Permiso de obra separado, clase A/B según alcance y determinación"
+        }
+      ],
+      "responsible_discipline": "Civil / Architecture",
+      "design_impact": "Cotejar driveway_work, sidewalk_work, curb_ramp_work, public_way en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-08",
+      "official_clearance_name": "BHO / Hillside Ordinance (Sewer Connection)",
+      "official_code": "LAMC 12.21.A.17(g) y 12.21.C.10(j) citadas",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/08-bho",
+      "source_id": "LA-BOE-08",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for BHO / Hillside Ordinance",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "El manual remite expresamente el tratamiento de conexión al ítem Sewer Availability.",
+      "required_evidence": [
+        "Hillside Referral Form",
+        "Ubicación de sewer mainline / wye y distancia"
+      ],
+      "property_brief_fields": [
+        "hillside_determination",
+        "sewer_main_distance",
+        "sewer_connection"
+      ],
+      "w05_evidence_ids": [
+        "C04",
+        "F15"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Leer sección Sewer Connection del Hillside Referral Form. Distinguir disponibilidad y rutas de conexión dentro o fuera de 200 ft según la ficha, sin automatizar la medición ni la excepción.",
+      "required_documents": [
+        "Hillside Referral Form",
+        "Ubicación de sewer mainline / wye y distancia"
+      ],
+      "forms": [
+        {
+          "name": "Hillside Referral Form",
+          "source_id": "BOE-HILLSIDE",
+          "status": "NAMED_IN_MANUAL",
+          "url": "https://permitmanual.engineering.lacity.gov/other-boe-permitsprocesses/technical-procedures/05-hillside-referral-form-preparation"
+        }
+      ],
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "LA-BOE-05",
+          "reason": "Cotejo de conexión en el mismo CSW"
+        }
+      ],
+      "responsible_discipline": "Civil / Utilities",
+      "design_impact": "Cotejar hillside_determination, sewer_main_distance, sewer_connection en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-09",
+      "official_clearance_name": "BHO / Hillside Ordinance (Street(s) Along Lot Frontage(s) Minimum 20' Wide)",
+      "official_code": "LAMC 12.21.A.17(e)(2–3), 12.21.C.10(b)(4)(i)(2–3), 12.24.X.21/.28 citadas",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/09-bho",
+      "source_id": "LA-BOE-09",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for BHO / Hillside Ordinance",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "LADBS determina aplicabilidad del ítem Hillside. Garantía de mejoras o decisión ZA requieren evidencia específica.",
+      "required_evidence": [
+        "Hillside Referral Form",
+        "Survey/topografía, límites y street plans cuando procedan"
+      ],
+      "property_brief_fields": [
+        "hillside_determination",
+        "roadway_width",
+        "access_route"
+      ],
+      "w05_evidence_ids": [
+        "C04",
+        "A13",
+        "C18"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Cotejar ancho de calle medido con Hillside Referral Form y, si es necesario, verificación de campo. La ficha usa 20 ft en las condiciones allí descritas.",
+      "required_documents": [
+        "Hillside Referral Form",
+        "Survey/topografía, límites y street plans cuando procedan"
+      ],
+      "forms": [
+        {
+          "name": "Hillside Referral Form",
+          "source_id": "BOE-HILLSIDE",
+          "status": "NAMED_IN_MANUAL",
+          "url": "https://permitmanual.engineering.lacity.gov/other-boe-permitsprocesses/technical-procedures/05-hillside-referral-form-preparation"
+        }
+      ],
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-AB",
+          "reason": "Posible B-Permit o garantía de mejoras según BOE"
+        }
+      ],
+      "responsible_discipline": "Civil / Survey",
+      "design_impact": "Cotejar hillside_determination, roadway_width, access_route en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-10",
+      "official_clearance_name": "BHO / Hillside Ordinance (Street Classification)",
+      "official_code": "LAMC 12.21.A.17(e) y 12.21.C.10(i) citadas",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/10-bho",
+      "source_id": "LA-BOE-10",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for BHO / Hillside Ordinance",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "La ficha distingue clasificación y tratamiento de mejoras. La condición de 20 ft no sustituye la clasificación vial.",
+      "required_evidence": [
+        "Hillside Referral Form",
+        "Medición vial y ROW"
+      ],
+      "property_brief_fields": [
+        "hillside_determination",
+        "street_classification",
+        "row_width"
+      ],
+      "w05_evidence_ids": [
+        "C04",
+        "C18",
+        "C20"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE identifica clasificación estándar/subestándar y ancho vial/ROW a partir del Hillside Referral Form para evaluar mejoras y dedicación.",
+      "required_documents": [
+        "Hillside Referral Form",
+        "Medición vial y ROW"
+      ],
+      "forms": [
+        {
+          "name": "Hillside Referral Form",
+          "source_id": "BOE-HILLSIDE",
+          "status": "NAMED_IN_MANUAL",
+          "url": "https://permitmanual.engineering.lacity.gov/other-boe-permitsprocesses/technical-procedures/05-hillside-referral-form-preparation"
+        }
+      ],
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "LA-BOE-02",
+          "reason": "Evaluar dedicación separadamente cuando se indique"
+        }
+      ],
+      "responsible_discipline": "Civil / Survey",
+      "design_impact": "Cotejar hillside_determination, street_classification, row_width en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-11",
+      "official_clearance_name": "Bicycle Parking",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/11-bicycle",
+      "source_id": "LA-BOE-11",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "BOE staff should verify the following",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "mode": "TEST_ONLY",
+        "prerequisites": [
+          {
+            "field": "csw_item_present",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-11",
+            "exception": "An absence must be explicitly verified",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "Eligible for scenario screening"
+          }
+        ],
+        "any_conditions": [
+          {
+            "field": "bicycle_parking_in_public_row",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-11",
+            "exception": "See dossier-specific exceptions; manual review required",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "POTENTIAL_REVIEW"
+          }
+        ]
+      },
+      "exceptions": "Si no se usa S-671-2, el manual indica Revocable Permit. La simulación solamente encola revisión de ubicación.",
+      "required_evidence": [
+        "Plano con racks/ruta peatonal y referencia del estándar"
+      ],
+      "property_brief_fields": [
+        "bicycle_parking_location",
+        "unobstructed_pedestrian_width",
+        "rack_standard"
+      ],
+      "w05_evidence_ids": [
+        "C20",
+        "F14"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Revisar plano cuando bicicletas se proponen en el ROW público. El manual pide ruta peatonal libre de al menos 5 ft y cotejo con Standard Plan S-671-2.",
+      "required_documents": [
+        "Plano con racks/ruta peatonal y referencia del estándar"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-R",
+          "reason": "Revocable Permit separado si corresponde por desviación del estándar"
+        }
+      ],
+      "responsible_discipline": "Architecture / Civil",
+      "design_impact": "Cotejar bicycle_parking_location, unobstructed_pedestrian_width, rack_standard en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-12",
+      "official_clearance_name": "Encroachment in Public Way (R Permit)",
+      "official_code": "LAMC 91.3201 y 91.3202; la ficha cita CBC 2016",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/12",
+      "source_id": "LA-BOE-12",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing Building & Safety Clearances",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "BOE distingue ninguna ocupación, ocupación permitida y casos que requieren R Permit. Actualizar la edición CBC citada antes de regla normativa.",
+      "required_evidence": [
+        "CSW",
+        "Planos y detalles de proyección/ROW"
+      ],
+      "property_brief_fields": [
+        "row_boundary",
+        "proposed_projection",
+        "potential_encroachment"
+      ],
+      "w05_evidence_ids": [
+        "A13",
+        "C20",
+        "F14"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Una ocupación real o posible del ROW se remite a BOE. Verificar planos, tipo de proyección y disposición de BOE. Mantener R Permit como flujo separado.",
+      "required_documents": [
+        "CSW",
+        "Planos y detalles de proyección/ROW"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-R",
+          "reason": "R Permit independiente cuando la ocupación lo requiera"
+        }
+      ],
+      "responsible_discipline": "Architecture / Civil",
+      "design_impact": "Cotejar row_boundary, proposed_projection, potential_encroachment en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-13",
+      "official_clearance_name": "Drainage to Storm Drains",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/13-drainage",
+      "source_id": "LA-BOE-13",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Drainage to Storm Drains",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "mode": "TEST_ONLY",
+        "prerequisites": [
+          {
+            "field": "csw_item_present",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-13",
+            "exception": "An absence must be explicitly verified",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "Eligible for scenario screening"
+          }
+        ],
+        "any_conditions": [
+          {
+            "field": "proposed_drainage_to_storm_drain_easement",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-13",
+            "exception": "See dossier-specific exceptions; manual review required",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "POTENTIAL_REVIEW"
+          }
+        ]
+      },
+      "exceptions": "Conexión y permisos asociados requieren determinación del caso. No confundir esta ruta con descarga a la calle.",
+      "required_evidence": [
+        "Solicitud Building/Grading",
+        "Planos y punto de descarga",
+        "Servidumbre/red y titular"
+      ],
+      "property_brief_fields": [
+        "discharge_destination",
+        "permit_type",
+        "storm_drain_easement",
+        "owner"
+      ],
+      "w05_evidence_ids": [
+        "D09",
+        "C20",
+        "F18"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE revisa métodos propuestos para descargar a un storm drain easement, incluso con distinto titular. El manual distingue Building/Grading y consulta la ubicación de servidumbres.",
+      "required_documents": [
+        "Solicitud Building/Grading",
+        "Planos y punto de descarga",
+        "Servidumbre/red y titular"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-STORM",
+          "reason": "Permiso Storm Drain Connection separado si BOE lo determina"
+        }
+      ],
+      "responsible_discipline": "Civil",
+      "design_impact": "Cotejar discharge_destination, permit_type, storm_drain_easement, owner en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-14",
+      "official_clearance_name": "Miscellaneous Approval(s)",
+      "official_code": "LAMC 91.109.3",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CONDICION_DE_APROBACION",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/14",
+      "source_id": "LA-BOE-14",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Permit",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "Discrecional por condición específica. No evaluable a partir de alcance genérico.",
+      "required_evidence": [
+        "Texto de condición del CSW",
+        "Solicitud y soporte pertinente"
+      ],
+      "property_brief_fields": [
+        "official_condition",
+        "permit_id",
+        "condition_scope"
+      ],
+      "w05_evidence_ids": [
+        "F09",
+        "F12"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Mecanismo para revisión de una condición específica remitida por LADBS. El manual indica verificar aplicabilidad y si exige permiso o tasa.",
+      "required_documents": [
+        "Texto de condición del CSW",
+        "Solicitud y soporte pertinente"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Coordinator / discipline by condition",
+      "design_impact": "Cotejar official_condition, permit_id, condition_scope en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-15",
+      "official_clearance_name": "Miscellaneous: Early Construction for Small Lot Subdivision",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CONDICION_DE_APROBACION",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/15",
+      "source_id": "LA-BOE-15",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "La ficha indica que los ítems 02 y 07 aparecen después y tienen su propia revisión.",
+      "required_evidence": [
+        "CSW/small lot file",
+        "Estado de dedicación o mapa registrado",
+        "Garantía de mejoras"
+      ],
+      "property_brief_fields": [
+        "subdivision_type",
+        "construction_stage",
+        "dedication_status",
+        "improvement_status"
+      ],
+      "w05_evidence_ids": [
+        "C18",
+        "F14",
+        "F12"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "La ficha anticipa revisión de dedicación/mejoras en early construction para small lot subdivision. BOE coteja expediente de cesión y mejoras garantizadas o completadas.",
+      "required_documents": [
+        "CSW/small lot file",
+        "Estado de dedicación o mapa registrado",
+        "Garantía de mejoras"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "LA-BOE-02",
+          "reason": "Ítem de dedicación posterior"
+        },
+        {
+          "id": "LA-BOE-07",
+          "reason": "Ítem de mejoras posterior"
+        }
+      ],
+      "responsible_discipline": "Civil / Coordinator",
+      "design_impact": "Cotejar subdivision_type, construction_stage, dedication_status, improvement_status en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-16",
+      "official_clearance_name": "Flood Clearance",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works / Clean Water Division",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/16-flood",
+      "source_id": "LA-BOE-16",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "BOE Counter Staff Responsibilities",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "Confirmar mapa y alcance con Clean Water. La ficha remite a lista complementaria de documentos.",
+      "required_evidence": [
+        "Solicitud LADBS y CSW",
+        "Site, floor, foundation, survey y cross-section/elevation plans en PDF según el PDF de Clean Water"
+      ],
+      "property_brief_fields": [
+        "flood_map",
+        "flood_zone",
+        "improvement_scope",
+        "csw"
+      ],
+      "w05_evidence_ids": [
+        "D05",
+        "D06",
+        "D08",
+        "F12"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "Clean Water Division emite la revisión de inundación. Counter staff da la ruta e instrucciones y no cambia el ítem en PCIS.",
+      "required_documents": [
+        "Solicitud LADBS y CSW",
+        "Site, floor, foundation, survey y cross-section/elevation plans en PDF según el PDF de Clean Water"
+      ],
+      "forms": [
+        {
+          "name": "Required documents for Flood Zone Clearance",
+          "source_id": "BOE-FLOOD-DOC",
+          "status": "LINKED_IN_MANUAL",
+          "url": "https://eng2.lacity.org/projects/fmp/pdf/FloodZoneClearanceRequirements.pdf"
+        }
+      ],
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": [
+        "eng.nfip@lacity.org",
+        "(213) 485-4820 · PDF Flood Zone Clearance Requirements"
+      ],
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Civil / Clean Water",
+      "design_impact": "Cotejar flood_map, flood_zone, improvement_scope, csw en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-17",
+      "official_clearance_name": "Watercourse",
+      "official_code": "LAMC 64.10",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/17",
+      "source_id": "LA-BOE-17",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing Building & Safety Clearances",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "mode": "TEST_ONLY",
+        "prerequisites": [
+          {
+            "field": "csw_item_present",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-17",
+            "exception": "An absence must be explicitly verified",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "Eligible for scenario screening"
+          }
+        ],
+        "any_conditions": [
+          {
+            "field": "actual_or_possible_watercourse_encroachment",
+            "operator": "eq",
+            "value": true,
+            "unit": "boolean",
+            "source_id": "LA-BOE-17",
+            "exception": "See dossier-specific exceptions; manual review required",
+            "unknown": "INSUFFICIENT_INFORMATION",
+            "expected": "POTENTIAL_REVIEW"
+          }
+        ]
+      },
+      "exceptions": "El manual contempla Not Required cuando BOE determina que el proyecto no se ubica dentro del watercourse.",
+      "required_evidence": [
+        "Solicitud Building Permit",
+        "Planos sometidos a LADBS",
+        "Parcel Profile / capa Watercourse"
+      ],
+      "property_brief_fields": [
+        "watercourse_encroachment",
+        "watercourse_map",
+        "permit_application"
+      ],
+      "w05_evidence_ids": [
+        "D08",
+        "D09",
+        "C20",
+        "F14"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "LADBS remite ocupación real o posible de Watercourse. BOE coteja planos, capa Watercourse y Parcel Profile. El Watercourse Disruption Permit se evalúa aparte.",
+      "required_documents": [
+        "Solicitud Building Permit",
+        "Planos sometidos a LADBS",
+        "Parcel Profile / capa Watercourse"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-W",
+          "reason": "Watercourse Disruption Permit independiente si corresponde"
+        }
+      ],
+      "responsible_discipline": "Civil",
+      "design_impact": "Cotejar watercourse_encroachment, watercourse_map, permit_application en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-18",
+      "official_clearance_name": "Street Width Determination (No Longer Used)",
+      "official_code": {
+        "value": "UNKNOWN",
+        "reason": "Ficha sin referencia normativa exacta identificada; numeración CSW es rótulo de manual."
+      },
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "VERIFICACION_ADMINISTRATIVA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/18-street",
+      "source_id": "LA-BOE-18",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "This Clearance Item is no longer used",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "INACTIVE_IN_MANUAL",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "No inferir sucesión automática por Street Frontage 21.",
+      "required_evidence": {
+        "value": "UNKNOWN",
+        "reason": "Sin paquete definido para ítem fuera de uso."
+      },
+      "property_brief_fields": [],
+      "w05_evidence_ids": [],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "El cuerpo oficial indica que el ítem ya no se usa. Conservar como referencia histórica desactivada.",
+      "required_documents": {
+        "value": "UNKNOWN",
+        "reason": "Ítem no usado."
+      },
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Project Coordinator",
+      "design_impact": "Sin efecto operativo en este catálogo.",
+      "project_stage": "Histórico",
+      "approval_evidence": "Ítem fuera de uso.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED",
+        "SUPERSEDED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-20",
+      "official_clearance_name": "Marquee Approval",
+      "official_code": "CBC 3202.3.1 y LAMC 91.3202 citados",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "CLEARANCE_MUNICIPAL",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/20-marquee",
+      "source_id": "LA-BOE-20",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "BOE staff should verify/collect",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "La ficha contempla casos permitidos sin R-Permit y casos sin ocupación real. Revisar edición aplicable.",
+      "required_evidence": [
+        "CSW",
+        "Planos sometidos a LADBS y geometría de marquee"
+      ],
+      "property_brief_fields": [
+        "marquee_geometry",
+        "row_projection",
+        "cbc_edition"
+      ],
+      "w05_evidence_ids": [
+        "C20",
+        "F12"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "BOE verifica cumplimiento de marquee bajo el CBC/LAMC citados y, si excede criterios, evalúa un R Permit separado.",
+      "required_documents": [
+        "CSW",
+        "Planos sometidos a LADBS y geometría de marquee"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "PERMIT-R",
+          "reason": "R Permit según determinación BOE"
+        }
+      ],
+      "responsible_discipline": "Architecture / Civil",
+      "design_impact": "Cotejar marquee_geometry, row_projection, cbc_edition en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-21",
+      "official_clearance_name": "Street Frontage",
+      "official_code": "LAMC 12.22 A.33(c)(4)(ii)(c) y Ord. 186481 citados",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/21-street",
+      "source_id": "LA-BOE-21",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Processing the BOE Clearance for Permit",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de vigencia de la ficha no acreditada."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "El manual describe al menos un frente para lote esquina/pasante. No automatizar el umbral sin validar régimen vigente.",
+      "required_evidence": [
+        "CSW y solicitud",
+        "Frentes, ancho libre, lote esquina/pasante y capas"
+      ],
+      "property_brief_fields": [
+        "adu_scope",
+        "hillside_designation",
+        "fire_overlay",
+        "frontage_unobstructed_width",
+        "corner_or_through"
+      ],
+      "w05_evidence_ids": [
+        "C04",
+        "D01",
+        "A13",
+        "C18"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "La ficha asocia revisión de ancho vial de 20 ft al contexto ADU Hillside/VHFHSZ y distingue lote de esquina o pasante. Se requiere cotejar texto vigente y aplicabilidad estatal/local al expediente.",
+      "required_documents": [
+        "CSW y solicitud",
+        "Frentes, ancho libre, lote esquina/pasante y capas"
+      ],
+      "forms": {
+        "value": "UNKNOWN",
+        "reason": "Formulario específico no acreditado en esta revisión."
+      },
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [
+        {
+          "id": "LA-BOE-02",
+          "reason": "Posible dedicación según determinación BOE"
+        },
+        {
+          "id": "PERMIT-AB",
+          "reason": "Posible garantía de mejoras"
+        }
+      ],
+      "responsible_discipline": "Civil / Planning",
+      "design_impact": "Cotejar adu_scope, hillside_designation, fire_overlay, frontage_unobstructed_width, corner_or_through en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    },
+    {
+      "id": "LA-BOE-22",
+      "official_clearance_name": "Low Impact Development (LID)",
+      "official_code": "Ord. 188125; Council File 22-0600-S54 citados",
+      "jurisdiction": "City of Los Angeles, CA",
+      "agency": "Bureau of Engineering",
+      "department": "Department of Public Works",
+      "procedure_type": "REVISION_TECNICA",
+      "rule_version": "REV00",
+      "source_url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/technical-procedures/clearance-summary-worksheet-clearances/22-low",
+      "source_id": "LA-BOE-22",
+      "official_document": "BOE Permits Manual · CSW Technical Procedures",
+      "section": "Laws, Codes and Regulations / LID design",
+      "revision_date": {
+        "value": "UNKNOWN",
+        "reason": "Fecha de revisión de la página no identificada."
+      },
+      "effective_date": {
+        "value": "2024-04-02",
+        "reason": "Fecha de la ordenanza 188125 según la ficha; vigencia actual por cotejar."
+      },
+      "consultation_date": "2026-12-13",
+      "applicability": "HUMAN_REVIEW_REQUIRED",
+      "trigger_conditions": {
+        "value": "UNKNOWN",
+        "reason": "Cotejar activador, alcance, vigencia y excepciones con revisión humana."
+      },
+      "exceptions": "No generalizar umbrales. Confirmar categoría, enmiendas, métodos y excepciones del caso.",
+      "required_evidence": [
+        "Planos coordinados, drenaje/BMPs y paquete técnico según aplicabilidad",
+        "Stormwater Observation Report Form para verificación cuando corresponda"
+      ],
+      "property_brief_fields": [
+        "project_type",
+        "impervious_area",
+        "stormwater_design",
+        "lid_applicability"
+      ],
+      "w05_evidence_ids": [
+        "D09",
+        "F18",
+        "F21"
+      ],
+      "mapping_status": "PROPOSED_OOE_ONLY",
+      "missing_information": [
+        "Vigencia local y aplicación al expediente",
+        "CSW y alcance específico",
+        "Confirmación del coordinador"
+      ],
+      "application_procedure": "La ficha cubre aplicabilidad, diseño, submittal y verificación LID. Distinguir revisión de plan y verificación de BMPs según alcance. El manual declara vigencia de Ord. 188125 desde 2024-04-02.",
+      "required_documents": [
+        "Planos coordinados, drenaje/BMPs y paquete técnico según aplicabilidad",
+        "Stormwater Observation Report Form para verificación cuando corresponda"
+      ],
+      "forms": [
+        {
+          "name": "Stormwater Observation Report Form",
+          "source_id": "BOE-SOR",
+          "status": "LINKED_IN_MANUAL",
+          "url": "https://permitmanual.engineering.lacity.gov/building-safety-clearances/checklists-and-sample-documents/lid-stormwater-observation-report-sor"
+        }
+      ],
+      "submission_portal": {
+        "value": "UNKNOWN",
+        "reason": "CSR sirve de contacto; validar canal formal específico antes de radicar."
+      },
+      "official_contacts": {
+        "value": "UNKNOWN",
+        "reason": "Contacto específico del trámite no acreditado."
+      },
+      "fees": {
+        "value": "UNKNOWN",
+        "reason": "Tarifa específica no verificada."
+      },
+      "processing_time": {
+        "value": "UNKNOWN",
+        "reason": "Plazo oficial vigente no acreditado."
+      },
+      "dependencies": [],
+      "responsible_discipline": "Civil / Stormwater",
+      "design_impact": "Cotejar project_type, impervious_area, stormwater_design, lid_applicability en la revisión de diseño.",
+      "project_stage": "Evaluación preliminar y verificación antes del permiso",
+      "approval_evidence": "Disposición del ítem en CSW/PCIS y documento del permiso derivado cuando corresponda.",
+      "review_status": [
+        "DISCOVERED",
+        "SOURCE_ACCESSED",
+        "CONTENT_VERIFIED"
+      ],
+      "next_review": "Coordinator: validar vigencia, excepciones y aplicación al caso.",
+      "enabled": false
+    }
+  ],
+  "related_processes": [
+    {
+      "id": "PERMIT-E",
+      "name": "E Permit · lateral support",
+      "type": "PERMISO_INDEPENDIENTE",
+      "enabled": false
+    },
+    {
+      "id": "PERMIT-S",
+      "name": "S Permit · sewer",
+      "type": "PERMISO_INDEPENDIENTE",
+      "enabled": false
+    },
+    {
+      "id": "PERMIT-AB",
+      "name": "A/B Permit · street improvements",
+      "type": "PERMISO_INDEPENDIENTE",
+      "enabled": false
+    },
+    {
+      "id": "PERMIT-R",
+      "name": "R Permit · revocable encroachment",
+      "type": "PERMISO_INDEPENDIENTE",
+      "enabled": false
+    },
+    {
+      "id": "PERMIT-STORM",
+      "name": "Storm Drain Connection permit",
+      "type": "PERMISO_INDEPENDIENTE",
+      "enabled": false
+    },
+    {
+      "id": "PERMIT-W",
+      "name": "Watercourse Disruption Permit",
+      "type": "PERMISO_INDEPENDIENTE",
+      "enabled": false
+    },
+    {
+      "id": "REF-CPIO",
+      "name": "Community Plan Implementation Overlay · Section IV-F",
+      "type": "CONDICION_DE_APROBACION",
+      "source_id": "LA-BOE-00",
+      "status": "MENTIONED_NO_STANDALONE_CSW_CARD",
+      "enabled": false
+    }
+  ]
+}
