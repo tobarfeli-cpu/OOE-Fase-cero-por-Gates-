@@ -87,3 +87,7 @@ python -B scripts/w05_boe_qa_links.py W05-SYN-QA.xlsx LA-BOE-04:SIM-01 \
 ```
 
 **Decisión para TEST_ONLY.** Ensayar estos campos opcionales dentro de las hojas existentes antes de considerar una hoja Clearance Log. La aprobación del formato y de las convenciones para expedientes operativos sigue pendiente del piloto autorizado. El diagnóstico mantiene publicación bloqueada y disposición municipal vacía.
+
+### Conflictos dentro del vínculo QA
+
+Una revisión puede indicar la revisión actual en Clearance revision y otra distinta en Rechecked issue. El lector muestra ese caso como conflicto de revisión y conserva ambas referencias. Una marca de Verified en Sheet Review requiere la revisión comprobada, el dato del revisor y fecha, y la referencia de cierre para presentarse como vigente. Si falta cualquiera, el dashboard muestra «Verificación sin respaldo documentado» y conserva el estado que estaba anotado en el libro. Un ID duplicado en la misma hoja, incluso en otra instancia, impide resolver la referencia. Estos controles no alteran la disposición de autoridad, los estados del W05 ni la decisión de Gate.

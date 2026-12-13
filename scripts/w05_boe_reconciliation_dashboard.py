@@ -51,6 +51,8 @@ QA_ALIGNMENT = {
     'CURRENT': 'Vigente',
     'OTHER_REVISION': 'Otra revisión',
     'INCOMPLETE_LINK': 'Vínculo incompleto',
+    'REVISION_CONFLICT': 'Conflicto de revisión',
+    'MISSING_VERIFICATION_EVIDENCE': 'Verificación sin respaldo documentado',
 }
 
 
@@ -66,6 +68,8 @@ def _qa_details(links):
                     row['clearance_revision'] or 'Sin revisión', row['recorded_status'] or 'Sin estado',
                     f"{location['sheet']}, fila {location['row']}",
                 )
+                if row['rechecked_issue'] and row['alignment'] == 'REVISION_CONFLICT':
+                    fields += (f"Revisión comprobada: {row['rechecked_issue']}",)
                 entries.append(f"<li>{escape(' · '.join(fields))}</li>")
         records = f"<ul>{''.join(entries)}</ul>" if entries else '<p>Sin registros vinculados.</p>'
         sections.append(f"<h3>QA · {escape(link['clearance_id'])}</h3>{records}")

@@ -181,3 +181,37 @@ class QaClearanceLinkTests(unittest.TestCase):
                           [link, link]):
                 with self.subTest(links=len(links)), self.assertRaisesRegex(ValueError, 'current W05'):
                     render_dashboard(report, qa_links=links)
+
+    def test_review_with_stale_recheck_or_missing_signoff_requires_attention(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'linked-qa.xlsx'
+            write_linked_qa_trial(path)
+            book = load_workbook(path)
+            try:
+                review = book['Sheet Review']
+                review['F2'] = 'SIM-REV00'
+                review['E3'] = 'Verified'
+                review['F3'] = 'SIM-REV01'
+                book.save(path)
+            finally:
+                book.close()
+            result = review_links(path, CUTOFF, CLEARANCE_ID, test_only=True)
+            rows = {row['record_id']: row for row in result['qa_reviews']}
+            self.assertEqual(rows['F01']['alignment'], 'REVISION_CONFLICT')
+            self.assertEqual(rows['F01']['rechecked_issue'], 'SIM-REV00')
+            self.assertEqual(rows['F02']['alignment'], 'MISSING_VERIFICATION_EVIDENCE')
+            self.assertEqual(rows['F02']['recorded_status'], 'Verified')
+            self.assertIsNone(result['municipal_disposition'])
+
+    def test_duplicate_identifier_across_clearance_instances_is_ambiguous(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'linked-qa.xlsx'
+            write_linked_qa_trial(path)
+            book = load_workbook(path)
+            try:
+                book['Sheet Review']['A5'] = 'F01'
+                book.save(path)
+            finally:
+                book.close()
+            with self.assertRaisesRegex(ValueError, 'Ambiguous linked'):
+                review_links(path, CUTOFF, CLEARANCE_ID, test_only=True)

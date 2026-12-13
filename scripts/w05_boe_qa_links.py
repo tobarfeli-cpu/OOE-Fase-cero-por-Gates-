@@ -1,5 +1,6 @@
 """Read explicit QA and coordination links from a synthetic W05."""
 import argparse
+from collections import Counter
 from datetime import date
 import json
 import re
@@ -11,26 +12,33 @@ from w05_reconciliation import REVIEW_ID
 
 def _links(rows, clearance_id, revision, *, identifiers, status_column, review=False):
     linked = []
-    seen = set()
-    for row in rows:
+    entries = [(row, next((row[key] for key in identifiers if row.get(key)), '')) for row in rows]
+    counts = Counter(identifier for _, identifier in entries)
+    for row, identifier in entries:
         if row.get('Clearance ID') != clearance_id:
             continue
-        identifier = next((row[key] for key in identifiers if row.get(key)), '')
         linked_revision = row.get('Clearance revision', '')
         scope = row.get('QA scope', '') if review else None
-        if not identifier or identifier in seen:
+        status = row.get(status_column, '')
+        rechecked_issue = row.get('Rechecked issue', '') if review else ''
+        if not identifier or counts[identifier] > 1:
             raise ValueError('Ambiguous linked QA or request identifier')
-        seen.add(identifier)
         if not linked_revision or (review and scope not in {'QA1', 'QA2'}):
             alignment = 'INCOMPLETE_LINK'
         elif linked_revision != revision:
             alignment = 'OTHER_REVISION'
+        elif rechecked_issue and rechecked_issue != linked_revision:
+            alignment = 'REVISION_CONFLICT'
+        elif (review and status.casefold() == 'verified' and not all((
+                rechecked_issue, row.get('Reviewer / date'), row.get('Closure evidence')))):
+            alignment = 'MISSING_VERIFICATION_EVIDENCE'
         else:
             alignment = 'CURRENT'
         linked.append({
             'record_id': identifier, 'location': row['location'],
             'clearance_revision': linked_revision, 'qa_scope': scope, 'alignment': alignment,
-            'recorded_status': row.get(status_column, ''), 'reviewer': row.get('Reviewer / date', ''),
+            'recorded_status': status, 'reviewer': row.get('Reviewer / date', ''),
+            'rechecked_issue': rechecked_issue,
         })
     return linked
 
