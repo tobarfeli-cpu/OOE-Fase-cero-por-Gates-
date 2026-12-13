@@ -7,8 +7,11 @@ import unittest
 from openpyxl import load_workbook
 
 from test_w05_boe_street_drainage_demo import CUTOFF, DRAINAGE, write_street_drainage_w05
+from test_w05_boe_reconciliation_demo import response_fixture
 from w05_boe_address_demo import diagnose_street_drainage
 from w05_boe_qa_links import review_links
+from w05_boe_reconciliation_demo import reconcile_revisions
+from w05_boe_reconciliation_dashboard import render_dashboard
 from w05_progressive_adapter import existing_pending, read_property_brief
 from w05_reconciliation import REVIEW_ID, REVIEW_REFS
 
@@ -156,3 +159,25 @@ class QaClearanceLinkTests(unittest.TestCase):
                         book.close()
                     with self.assertRaises(ValueError):
                         review_links(path, CUTOFF, CLEARANCE_ID, test_only=True)
+
+    def test_dashboard_displays_only_qa_links_from_current_snapshot(self):
+        with TemporaryDirectory() as directory:
+            before = Path(directory) / 'before.xlsx'
+            after = Path(directory) / 'after.xlsx'
+            write_street_drainage_w05(before, 'No')
+            write_linked_qa_trial(after)
+            response = response_fixture(after)
+            report = reconcile_revisions(before, after, CUTOFF, response, test_only=True)
+            link = review_links(after, CUTOFF, CLEARANCE_ID, test_only=True)
+            html = render_dashboard(report, qa_links=[link])
+            for label in ('QA1 · F01 · Vigente', 'QA2 · F02 · Vigente', 'QA2 · F03 · Otra revisión',
+                          'QA1 · F06 · Vínculo incompleto', 'Solicitud · SIM-QA2-01 · Vigente'):
+                self.assertIn(label, html)
+            self.assertNotIn('F04', html)
+            self.assertNotIn('F05', html)
+            self.assertNotIn('SIM-QA2-02', html)
+            self.assertNotIn('QA1 · F01', render_dashboard(report))
+            for links in ([dict(link, w05_sha256='stale')], [dict(link, municipal_disposition='approved')],
+                          [link, link]):
+                with self.subTest(links=len(links)), self.assertRaisesRegex(ValueError, 'current W05'):
+                    render_dashboard(report, qa_links=links)

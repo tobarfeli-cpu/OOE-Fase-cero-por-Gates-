@@ -69,3 +69,9 @@ El lector admite selección explícita de 03, 04, 11, 13 y 17. Cada regla requie
 | 17 · Cauces | SIM-CSW-17 | SIM-WATERCOURSE |
 
 Para evaluar un ítem, pasar `--procedure LA-BOE-11` al lector de demostración. En el comparador, repetir `--procedure` por cada ítem que deba evaluarse en las dos revisiones. La selección predeterminada sigue siendo 03 y 04. Si el fixture requiere un ítem evaluado con evidencia insuficiente, el dashboard pide aclaración. Un ítem requerido que queda fuera de la selección se muestra como nuevo en la comparación.
+
+### Vínculos QA por instancia dentro del dashboard
+
+Para incluir los registros vinculados al W05 de la segunda revisión, agregar `--clearance-id LA-BOE-04:SIM-01` al comando de salida HTML. Repetir la opción para mostrar varias instancias evaluadas. Los vínculos deben coincidir con la huella, el proyecto y el diagnóstico de la revisión actual mostrada.
+
+Dentro de «Ver evidencia» se muestran el ámbito QA1 o QA2 y el estado registrado, la revisión y la fila de origen. Los resultados de otras revisiones y los vínculos incompletos tienen indicación visible. Las solicitudes del Request Log se presentan como solicitudes de coordinación. La columna QA de la tabla resume la revisión de la diferencia de conciliación; permanece independiente de esos registros vinculados.

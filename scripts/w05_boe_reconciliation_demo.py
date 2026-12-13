@@ -7,6 +7,7 @@ from pathlib import Path
 
 from w05_boe_address_demo import PROCEDURE_EVIDENCE, diagnose_procedure
 from w05_boe_reconciliation_dashboard import render_dashboard
+from w05_boe_qa_links import review_links
 
 
 DEFAULT_PROCEDURES = ('LA-BOE-03', 'LA-BOE-04')
@@ -95,11 +96,20 @@ def main():
     parser.add_argument('--format', choices=('json', 'html'), default='json')
     parser.add_argument('--procedure', action='append', choices=PROCEDURE_EVIDENCE,
                         help='Select a procedure; repeat to evaluate several')
+    parser.add_argument('--clearance-id', action='append', default=[],
+                        help='Add explicit QA links for a synthetic clearance instance to HTML')
     args = parser.parse_args()
+    if args.clearance_id and args.format != 'html':
+        parser.error('--clearance-id requires --format html')
     response = json.loads(args.response_fixture.read_text(encoding='utf-8'))
     report = reconcile_revisions(args.before_workbook, args.after_workbook, args.cutoff, response,
                                  procedure_ids=args.procedure or DEFAULT_PROCEDURES, test_only=args.test_only)
-    print(render_dashboard(report) if args.format == 'html' else json.dumps(report, indent=2, ensure_ascii=False))
+    if args.format == 'html':
+        links = [review_links(args.after_workbook, args.cutoff, identifier, test_only=True)
+                 for identifier in args.clearance_id]
+        print(render_dashboard(report, qa_links=links))
+    else:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
 if __name__ == '__main__':

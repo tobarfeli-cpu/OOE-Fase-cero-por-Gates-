@@ -47,7 +47,32 @@ def _trace(label, report):
             f"Fuente BOE · {escape(source['id'])}</a>")
 
 
-def _row(item, before, after):
+QA_ALIGNMENT = {
+    'CURRENT': 'Vigente',
+    'OTHER_REVISION': 'Otra revisión',
+    'INCOMPLETE_LINK': 'Vínculo incompleto',
+}
+
+
+def _qa_details(links):
+    sections = []
+    for link in links:
+        entries = []
+        for group, label in (('qa_reviews', 'Revisión QA'), ('coordination_requests', 'Solicitud')):
+            for row in link[group]:
+                location = row['location']
+                fields = (
+                    row['qa_scope'] or label, row['record_id'], QA_ALIGNMENT[row['alignment']],
+                    row['clearance_revision'] or 'Sin revisión', row['recorded_status'] or 'Sin estado',
+                    f"{location['sheet']}, fila {location['row']}",
+                )
+                entries.append(f"<li>{escape(' · '.join(fields))}</li>")
+        records = f"<ul>{''.join(entries)}</ul>" if entries else '<p>Sin registros vinculados.</p>'
+        sections.append(f"<h3>QA · {escape(link['clearance_id'])}</h3>{records}")
+    return ''.join(sections)
+
+
+def _row(item, before, after, qa_links):
     identifier = item['procedure_id']
     comparison = item['comparison']
     changed = 'yes' if item['applicability_changed'] else 'no'
@@ -63,17 +88,30 @@ def _row(item, before, after):
         f'<td>{COMPARISON[comparison]}</td><td>{qa}</td>'
         f'<td class="width-detail"><details><summary>Ver evidencia</summary>'
         f"{_trace('Antes', before.get(identifier))}{_trace('Después', after.get(identifier))}"
-        f'<h3>Respuesta ficticia</h3>{note}</details></td></tr>'
+        f'<h3>Respuesta ficticia</h3>{note}{_qa_details(qa_links)}</details></td></tr>'
     )
 
 
-def render_dashboard(report):
+def render_dashboard(report, *, qa_links=()):
     fixture = report['fixture']
     if (report['mode'] != 'TEST_ONLY' or report['publication'] != 'BLOCKED'
             or fixture['kind'] != 'SYNTHETIC_AUTHORITY_RESPONSE' or report['municipal_disposition'] is not None
             or any(item['municipal_disposition'] is not None for item in report['differences'])):
         raise ValueError('Dashboard accepts only blocked synthetic reconciliations')
     before, after = report['history']
+    links_by_procedure = {}
+    seen = set()
+    for link in qa_links:
+        diagnosis = link['diagnosis']
+        procedure_id = diagnosis['procedure_id']
+        clearance_id = link['clearance_id']
+        if (clearance_id in seen or diagnosis != after['results'].get(procedure_id)
+                or link['project'] != after['project'] or link['w05_sha256'] != after['w05_sha256']
+                or link['mode'] != 'TEST_ONLY' or link['publication'] != 'BLOCKED'
+                or link['municipal_disposition'] is not None):
+            raise ValueError('QA links must uniquely match a diagnosis from the current W05 snapshot')
+        seen.add(clearance_id)
+        links_by_procedure.setdefault(procedure_id, []).append(link)
     items = report['differences']
     comparisons = dict.fromkeys(item['comparison'] for item in items)
     return Template(TEMPLATE.read_text(encoding='utf-8')).substitute(
@@ -83,7 +121,8 @@ def render_dashboard(report):
         changed=sum(item['applicability_changed'] for item in items),
         pending=sum(item['qa_review_required'] for item in items),
         options=''.join(f'<option value="{escape(key)}">{COMPARISON[key]}</option>' for key in comparisons),
-        rows=''.join(_row(item, before['results'], after['results']) for item in items),
+        rows=''.join(_row(item, before['results'], after['results'],
+                          links_by_procedure.get(item['procedure_id'], ())) for item in items),
         hashes=''.join(f'<li>{label}: <code>{escape(snapshot["w05_sha256"])}</code></li>'
                        for label, snapshot in (('Antes', before), ('Después', after))),
     )
