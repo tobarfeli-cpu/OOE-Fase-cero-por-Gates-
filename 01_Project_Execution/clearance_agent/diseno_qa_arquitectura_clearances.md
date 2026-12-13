@@ -74,3 +74,16 @@ El [ensayo de registros QA](../../tests/test_w05_boe_qa_registers.py) utiliza un
 La prueba detectó que Project Control.Mode podía ocultar Current issue al formar la referencia de revisión. El lector ahora da precedencia a la revisión de PB Issue, seguida de Current issue, con Mode como respaldo para los libros sintéticos existentes. En el ensayo, la evidencia queda trazada a SIM-REV01.
 
 **Decisión para esta fase.** Las hojas existentes bastan para conservar los tres resultados del ensayo sin una hoja Clearance Log. El ámbito QA1 y el ámbito QA2 se identificaron por el papel de los registros de prueba. Antes de automatizar una asociación en expedientes reales, se requiere un vínculo explícito por clearance y revisión. Compartir un Evidence ID por sí solo puede ayudar a recuperar registros, pero no valida que correspondan al mismo trámite. Se mantiene pendiente decidir cómo persistir ese identificador si el modelo existente resulta insuficiente en un piloto autorizado.
+
+## Ensayo de vínculo a instancia y revisión
+
+La [prueba de vínculo explícito](../../tests/test_w05_boe_qa_registers.py) añade campos opcionales únicamente al W05 sintético. Sheet Review y Request Log pueden declarar Clearance ID y Clearance revision. Sheet Review agrega QA scope con QA1 o QA2. El identificador de ensayo contiene el procedimiento y la instancia, por ejemplo `LA-BOE-04:SIM-01`. El proyecto viene del W05 y la revisión vigente de PB Issue o de Current issue en Project Control. Mode no suple la revisión en este ensayo.
+
+El [lector de vínculos](../../scripts/w05_boe_qa_links.py) recupera únicamente filas ligadas al identificador exacto. Una fila de otra revisión se conserva visible como histórica. Una fila con vínculos incompletos se muestra con esa condición. Las filas que solo comparten Evidence ID o pertenecen a otra instancia no se asocian al clearance. Los identificadores ambiguos bloquean la lectura del conjunto vinculado. Una solicitud de coordinación mantiene el estado registrado sin convertirse en una revisión QA2.
+
+```bash
+python -B scripts/w05_boe_qa_links.py W05-SYN-QA.xlsx LA-BOE-04:SIM-01 \
+  --cutoff 2026-12-13 --test-only
+```
+
+**Decisión para TEST_ONLY.** Ensayar estos campos opcionales dentro de las hojas existentes antes de considerar una hoja Clearance Log. La aprobación del formato y de las convenciones para expedientes operativos sigue pendiente del piloto autorizado. El diagnóstico mantiene publicación bloqueada y disposición municipal vacía.

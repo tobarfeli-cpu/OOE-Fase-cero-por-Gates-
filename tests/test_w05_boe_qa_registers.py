@@ -8,6 +8,7 @@ from openpyxl import load_workbook
 
 from test_w05_boe_street_drainage_demo import CUTOFF, DRAINAGE, write_street_drainage_w05
 from w05_boe_address_demo import diagnose_street_drainage
+from w05_boe_qa_links import review_links
 from w05_progressive_adapter import existing_pending, read_property_brief
 from w05_reconciliation import REVIEW_ID, REVIEW_REFS
 
@@ -82,3 +83,76 @@ class ExistingQaRegistersTests(unittest.TestCase):
             self.assertEqual(gate['Decision'], '')
             self.assertEqual(gate['Municipal disposition'], '')
             self.assertNotIn('Clearance Log', view['sheets'])
+
+
+CLEARANCE_ID = 'LA-BOE-04:SIM-01'
+
+
+def write_linked_qa_trial(path):
+    write_qa_trial(path)
+    book = load_workbook(path)
+    try:
+        review = book['Sheet Review']
+        review['I1'], review['J1'], review['K1'] = 'Clearance ID', 'Clearance revision', 'QA scope'
+        review['I2'], review['J2'], review['K2'] = CLEARANCE_ID, 'SIM-REV01', 'QA1'
+        review.append(('F02', None, EVIDENCE_ID, 'Coordination still open', 'Pending', None, None, None,
+                       CLEARANCE_ID, 'SIM-REV01', 'QA2'))
+        review.append(('F03', None, EVIDENCE_ID, 'Previous review', 'Verified', None, None, None,
+                       CLEARANCE_ID, 'SIM-REV00', 'QA2'))
+        review.append(('F04', None, EVIDENCE_ID, 'Other clearance instance', 'Verified', None, None, None,
+                       'LA-BOE-04:SIM-02', 'SIM-REV01', 'QA1'))
+        review.append(('F05', None, EVIDENCE_ID, 'Unscoped evidence', 'Verified'))
+        review.append(('F06', None, EVIDENCE_ID, 'Missing revision', 'Verified', None, None, None,
+                       CLEARANCE_ID, None, 'QA1'))
+        requests = book['Request Log']
+        requests['I1'], requests['J1'] = 'Clearance ID', 'Clearance revision'
+        requests['I2'], requests['J2'] = CLEARANCE_ID, 'SIM-REV01'
+        requests.append(('SIM-QA2-02', EVIDENCE_ID, None, 'Agency confirmation'))
+        book.save(path)
+    finally:
+        book.close()
+
+
+class QaClearanceLinkTests(unittest.TestCase):
+    def test_only_explicit_instance_and_revision_links_are_current(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'linked-qa.xlsx'
+            write_linked_qa_trial(path)
+            before = sha256(path.read_bytes()).hexdigest()
+            result = review_links(path, CUTOFF, CLEARANCE_ID, test_only=True)
+            self.assertEqual(sha256(path.read_bytes()).hexdigest(), before)
+            self.assertEqual(result['w05_sha256'], before)
+            self.assertEqual(result['revision'], 'SIM-REV01')
+            self.assertEqual(result['diagnosis']['result'], 'POTENTIAL_REVIEW')
+            reviews = {r['record_id']: r for r in result['qa_reviews']}
+            self.assertEqual(set(reviews), {'F01', 'F02', 'F03', 'F06'})
+            self.assertEqual((reviews['F01']['qa_scope'], reviews['F01']['alignment'],
+                              reviews['F01']['recorded_status']), ('QA1', 'CURRENT', 'Verified'))
+            self.assertEqual((reviews['F02']['qa_scope'], reviews['F02']['alignment'],
+                              reviews['F02']['recorded_status']), ('QA2', 'CURRENT', 'Pending'))
+            self.assertEqual(reviews['F03']['alignment'], 'OTHER_REVISION')
+            self.assertEqual(reviews['F06']['alignment'], 'INCOMPLETE_LINK')
+            request, = result['coordination_requests']
+            self.assertEqual(request['record_id'], 'SIM-QA2-01')
+            self.assertEqual(request['alignment'], 'CURRENT')
+            self.assertIsNone(request['qa_scope'])
+            self.assertIsNone(result['municipal_disposition'])
+            self.assertEqual(result['publication'], 'BLOCKED')
+
+    def test_rejects_ambiguous_ids_and_missing_revision(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'linked-qa.xlsx'
+            for case in ('duplicate', 'missing revision'):
+                with self.subTest(case=case):
+                    write_linked_qa_trial(path)
+                    book = load_workbook(path)
+                    try:
+                        if case == 'duplicate':
+                            book['Sheet Review']['A3'] = 'F01'
+                        else:
+                            book['Project Control']['B5'] = None
+                        book.save(path)
+                    finally:
+                        book.close()
+                    with self.assertRaises(ValueError):
+                        review_links(path, CUTOFF, CLEARANCE_ID, test_only=True)
